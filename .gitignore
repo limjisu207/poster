@@ -1,0 +1,6 @@
+# API 키 등 비밀 값
+오늘뭐먹지/config.js
+.env
+
+# Claude Code 로컬 설정
+.claude/
