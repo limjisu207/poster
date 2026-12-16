@@ -102,6 +102,8 @@
   .pcard dd.pain { color: var(--text-primary); }
   .pcard .est { color: var(--text-secondary); font-size: 12px; }
   .pcard hr { border: 0; border-top: 1px solid var(--grid); grid-column: 1 / -1; margin: 4px 0; width: 100%; }
+  .notice { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #fff4e0; border: 1px solid #f2c27a; color: #5a3b00; font-size: 14px; line-height: 1.6; }
+  .notice b { margin-right: 6px; }
   .pnote { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
   @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
   footer { color: var(--text-secondary); font-size: 13px; margin-top: 28px; }
@@ -159,6 +161,7 @@
     </div>
     <h1>오름 감귤연구소 소비자 설문 리포트</h1>
     <p id="summary-line"></p>
+    <p class="notice"><b>연습용 가상 데이터</b> 이 리포트는 AI로 만든 가상의 응답 50건을 분석한 자료입니다. 실제 소비자 조사 결과가 아니므로, 숫자는 방향을 잡는 참고로만 쓰고 실제 설문으로 다시 확인해야 합니다.</p>
   </header>
 
   <section class="kpis" id="kpis"></section>
@@ -175,7 +178,7 @@
 
     <div class="insight"><div class="no">2</div><div>
       <h3>스탬프 이벤트는 관심이 높지만, 참여 문턱을 낮춰야 합니다</h3>
-      <p class="line"><span class="tag ev">근거</span><span>참여 의향은 <b>82%</b>지만, 그중 가장 큰 층이 "기회가 되면" <b>44%</b>로 "꼭 참여" 38%보다 많습니다.</span></p>
+      <p class="line"><span class="tag ev">근거</span><span>참여 의향은 <b>82%</b>지만, 그중 가장 큰 층이 "기회가 되면" <b>44%</b>로 "꼭 참여" 38%보다 많습니다. 참여 "의향"은 실제 참여보다 높게 나오기 쉽습니다.</span></p>
       <p class="line"><span class="tag app">앱 반영</span><span>회원가입 없이 QR만 찍으면 바로 첫 스탬프와 연구원 스티커를 주고, 가입은 배지를 받을 때 요청합니다.</span></p>
     </div></div>
 
@@ -186,15 +189,15 @@
     </div></div>
 
     <div class="insight"><div class="no">4</div><div>
-      <h3>외국인 여행객과 외국인 선물 수요가 있습니다</h3>
-      <p class="line"><span class="tag ev">근거</span><span>주관식 <b>4건(12%)</b>이 영어·일본어·중국어 안내를 요청했고, 그중 1건은 알리페이 결제를 원했습니다.</span></p>
-      <p class="line"><span class="tag app">앱 반영</span><span>한국어·영어·일본어·중국어 전환 버튼을 넣고, 온라인 주문에 해외 간편결제를 붙입니다.</span></p>
+      <h3>외국어 안내 요청이 있어, 외국인 수요는 따로 확인해 볼 만합니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>주관식 <b>4건(12%)</b>이 영어·일본어·중국어 안내를 요청했고, 그중 1건은 알리페이 결제를 원했습니다. 4건뿐이라 수요가 있다고 단정하기는 이릅니다.</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>1차로 영어 안내부터 넣고, 일본어·중국어와 해외 간편결제는 실제 이용자를 보고 추가합니다.</span></p>
     </div></div>
 
     <div class="insight"><div class="no">5</div><div>
-      <h3>오름 보호 기금은 구매 이유가 되고, 공개하면 신뢰가 커집니다</h3>
-      <p class="line"><span class="tag ev">근거</span><span>기금이 구매에 긍정적이라는 응답이 <b>82%</b>이고, "더 사고 싶어진다"가 <b>48%</b>로 가장 많습니다. 사용 내역 공개 요청도 1건 있었습니다.</span></p>
-      <p class="line"><span class="tag app">앱 반영</span><span>"내가 지킨 오름" 화면에 내 구매로 쌓인 기금과 전체 누적 금액·사용처를 보여 줍니다.</span></p>
+      <h3>오름 보호 기금은 구매에 좋은 영향을 줄 가능성이 있습니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>기금이 구매에 긍정적이라는 응답이 <b>82%</b>이고, "더 사고 싶어진다"가 <b>48%</b>로 가장 많습니다. 다만 "좋은 일"을 묻는 질문은 좋게 답하기 쉬워 실제보다 높게 나왔을 수 있고, 사용 내역 공개 요청은 1건뿐입니다.</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>라벨과 앱에 "한 병당 500원 적립"을 보여 주고, 누적 금액·사용처 공개 화면은 2차로 만듭니다.</span></p>
     </div></div>
   </section>
 
@@ -210,7 +213,7 @@
           <dt>동행</dt><dd>혼자</dd>
           <dt>연령</dt><dd>20대 7명, 30대 4명, 40대 이상 2명</dd>
           <dt>이동 수단</dt><dd>대중교통·도보 <span class="est">(추정: 주관식에서 2명이 "뚜벅이"라고 밝힘)</span></dd>
-          <dt>눈에 띄는 점</dt><dd>맛·품질과 이야기·의미를 각 54%가 골라 "맛과 이야기"를 가장 중시. 스탬프 참여 의향 77%</dd>
+          <dt>눈에 띄는 점</dt><dd>13명 중 맛·품질 7명, 이야기·의미 7명이 골라 "맛과 이야기"를 가장 중시. 스탬프 참여 의향 13명 중 10명</dd>
           <hr>
           <dt>가장 큰 불편</dt><dd class="pain">혼자 먹기엔 양이 많고 들고 다니기 부담됨 (택배 요청 2건, 100ml 소용량 1건)</dd>
           <dt>원하는 기능</dt><dd>앱에서 바로 <b>택배 발송 주문</b>, 그리고 영어·중국어 안내 (외국어 요청 3건)</dd>
@@ -221,11 +224,11 @@
         <div class="who">친구·연인과 여행하는 응답자, 가장 큰 그룹</div>
         <dl>
           <dt>동행</dt><dd>친구·연인</dd>
-          <dt>연령</dt><dd>20대 14명(74%), 30대 4명, 10대 1명</dd>
+          <dt>연령</dt><dd>20대 14명, 30대 4명, 10대 1명</dd>
           <dt>이동 수단</dt><dd><span class="est">설문에 없어 확인 안 됨</span></dd>
-          <dt>눈에 띄는 점</dt><dd>디자인·패키지를 47%가 골라 가장 중시하지만, 디자인 점수는 3.5점으로 네 그룹 중 가장 낮음. 스탬프 참여 의향 95%</dd>
+          <dt>눈에 띄는 점</dt><dd>19명 중 9명이 디자인·패키지를 골라 가장 중시하지만, 디자인 점수는 3.5점으로 네 그룹 중 가장 낮음. 스탬프 참여 의향 19명 중 18명</dd>
           <hr>
-          <dt>가장 큰 불편</dt><dd class="pain">여행 동선에서 사기 어렵고 가격이 부담됨 (공항 면세점 요청 3건, 1만 원 미만 희망 47%로 가장 높음)</dd>
+          <dt>가장 큰 불편</dt><dd class="pain">여행 동선에서 사기 어렵고 가격이 부담됨 (공항 면세점 요청 3건, 1만 원 미만 희망 19명 중 9명)</dd>
           <dt>원하는 기능</dt><dd><b>데이트 코스로 묶은 스탬프 투어</b>와 커플용 2병 세트 (코스 요청 2건)</dd>
         </dl>
       </div>
@@ -236,7 +239,7 @@
           <dt>동행</dt><dd>가족(아이 동반 포함)</dd>
           <dt>연령</dt><dd>30대 6명, 40대 이상 5명</dd>
           <dt>이동 수단</dt><dd><span class="est">설문에 없어 확인 안 됨</span></dd>
-          <dt>눈에 띄는 점</dt><dd>가격을 82%가 골라 가장 중시하고, 3종 세트 선호 45%. 1만 5천 원 이상도 괜찮다는 응답이 36%로 가장 높고, 디자인 점수 4.3점으로 가장 높음</dd>
+          <dt>눈에 띄는 점</dt><dd>11명 중 9명이 가격을 골라 가장 중시하고, 3종 세트 선호 5명. 1만 5천 원 이상도 괜찮다는 응답 4명, 디자인 점수 4.3점으로 네 그룹 중 가장 높음</dd>
           <hr>
           <dt>가장 큰 불편</dt><dd class="pain">유리병이 무거워 가방에 넣기 부담됨 (2건)</dd>
           <dt>원하는 기능</dt><dd><b>아이와 함께하는 스탬프 투어</b>, 저당 제품, 세트 여러 개 구매 할인</dd>
@@ -247,16 +250,16 @@
         <div class="who">단체·패키지 여행 4명, 아직 제주에 가 본 적 없는 3명</div>
         <dl>
           <dt>동행</dt><dd>단체·패키지, 또는 방문 경험 없음</dd>
-          <dt>연령</dt><dd>40대 이상 4명(57%), 30대 2명, 20대 1명</dd>
+          <dt>연령</dt><dd>40대 이상 4명, 30대 2명, 20대 1명</dd>
           <dt>이동 수단</dt><dd>관광버스 <span class="est">(추정: 단체·패키지 4명 기준, 미방문 3명은 해당 없음)</span></dd>
-          <dt>눈에 띄는 점</dt><dd>스탬프에 "관심 없다" 57%로 유일하게 과반. 대신 오름 보호 기금에 "더 사고 싶어진다" 71%로 가장 높음</dd>
+          <dt>눈에 띄는 점</dt><dd>7명 중 4명이 스탬프에 "관심 없다"로, 유일하게 절반을 넘음. 대신 7명 중 5명이 오름 보호 기금에 "더 사고 싶어진다"</dd>
           <hr>
           <dt>가장 큰 불편</dt><dd class="pain">라벨 글씨가 작아 읽기 어려움 (2건), 단체 동선에서 살 곳이 없음 (관광버스 기념품점 요청 1건)</dd>
           <dt>원하는 기능</dt><dd>여행 전 <b>온라인 스토어 미리 주문</b>(2건)과 큰 글씨 보기</dd>
         </dl>
       </div>
     </div>
-    <p class="pnote">그룹별 인원이 7~19명으로 적어서, 경향을 보는 참고 자료로만 쓰세요. 이동 수단은 설문에서 묻지 않아 주관식과 여행 방식으로 추정했습니다. 다음 설문에 "주로 어떻게 이동하나요?(렌터카/대중교통/관광버스 등)" 문항을 넣으면 확인할 수 있습니다.</p>
+    <p class="pnote">그룹별 인원이 7~19명으로 적어서, 한두 명만 달라도 비율이 크게 바뀝니다. 그래서 그룹 안의 결과는 퍼센트 대신 인원수로 적었고, 경향을 보는 참고 자료로만 쓰세요. 이동 수단은 설문에서 묻지 않아 주관식과 여행 방식으로 추정했습니다. 다음 설문에 "주로 어떻게 이동하나요?(렌터카/대중교통/관광버스 등)" 문항을 넣으면 확인할 수 있습니다.</p>
   </section>
 
   <section class="card" id="q-age"><h2><span class="qno">Q1</span>연령대</h2><div class="meta"></div><div class="chart"></div>
@@ -299,18 +302,19 @@
     <div class="analysis">
       <p>1만~1만 5천 원이 50%로 가장 많고, 1만 원 미만까지 합치면 82%가 1만 5천 원 이하를 기대합니다.</p>
       <p>2만 원 이상은 4%뿐이라, 프리미엄 가격보다 부담 없는 가격대가 맞습니다.</p>
+      <p>단, 이 문항은 250ml 기준입니다. 기획한 150ml 8,900원을 250ml로 환산하면 약 1만 4,800원으로 기대 가격대의 위쪽 끝이라, 150ml 기준으로 다시 물어봐야 합니다.</p>
     </div></section>
 
   <section class="card" id="q-stamp"><h2><span class="qno">Q8</span>디지털 스탬프 이벤트 참여 의향</h2><div class="meta"></div><div class="chart"></div>
     <div class="analysis">
       <p>"꼭 참여" 38%와 "기회가 되면" 44%를 합쳐 82%가 참여 의향을 보였습니다.</p>
-      <p>가장 큰 층이 "기회가 되면"이라, 첫 스탬프 보상처럼 참여 문턱을 낮추는 장치가 필요합니다.</p>
+      <p>가장 큰 층이 "기회가 되면"이라, 첫 스탬프 보상처럼 참여 문턱을 낮추는 장치가 필요합니다. 참여 의향은 실제 참여보다 높게 나오기 쉬워, 출시 뒤 실제 참여율로 확인해야 합니다.</p>
     </div></section>
 
   <section class="card" id="q-fund"><h2><span class="qno">Q9</span>오름 보호 기금이 구매에 주는 영향</h2><div class="meta"></div><div class="chart"></div>
     <div class="analysis">
       <p>"더 사고 싶어진다" 48%, "조금 긍정적이다" 34%로 82%가 긍정적입니다.</p>
-      <p>기금은 구매 이유가 되므로 라벨에 잘 보이게 하고, 사용 내역을 공개하면 신뢰가 커집니다.</p>
+      <p>다만 좋은 일을 묻는 질문은 좋게 답하기 쉬워 실제보다 높게 나왔을 수 있습니다. 라벨에 기금을 표시하되, 효과는 실제 판매로 확인해야 합니다.</p>
     </div></section>
 
   <section class="card" id="q-open"><h2><span class="qno">Q10</span>더 좋아지려면 필요한 것 (주관식)</h2><div class="meta"></div><div class="chart"></div>
@@ -321,7 +325,7 @@
     <div class="groups" id="groups"></div>
   </section>
 
-  <footer>자료: 구글 폼 응답(docs/설문결과.xlsx). 비율은 응답자 수 기준이며, Q3은 복수 응답이라 합계가 100%를 넘습니다.<span class="no-print"> 그래프 위에 마우스를 올리면 값이 보입니다.</span></footer>
+  <footer>자료: AI로 만든 가상 응답 50건(docs/설문결과.xlsx). 실제 소비자 조사 결과가 아닙니다. 비율은 응답자 수 기준이며, Q3은 복수 응답이라 합계가 100%를 넘습니다.<span class="no-print"> 그래프 위에 마우스를 올리면 값이 보입니다.</span></footer>
 </div>
 <div class="tip" id="tip"></div>
 
@@ -473,7 +477,7 @@ function stack(id, items, colors) {
   const date = `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`;
   const openN = ROWS.filter(r => r.open).length;
   document.getElementById('summary-line').textContent =
-    `구글 폼 응답 ${N}명 · 객관식 9문항 + 주관식 1문항(응답 ${openN}명) · 수집일 ${date}`;
+    `AI로 만든 가상 응답 ${N}건 · 객관식 9문항 + 주관식 1문항(응답 ${openN}건) · 생성일 ${date}`;
   const young = ROWS.filter(r => r.age === '20대' || r.age === '30대').length;
   const avg = ROWS.reduce((s, r) => s + r.design, 0) / N;
   const stampYes = ROWS.filter(r => r.stamp !== '관심 없다').length;
