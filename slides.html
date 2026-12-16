@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 감귤연구소 · 발표자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4E4; --paper:#FFFDF8; --ink:#2E2E2E; --sub:#5A5A5A; --line:#E5DCC8;
+    --orange:#B85A0E; --orange2:#F28C28; --orange-soft:#F8E6CF; --green:#3F6B44; --green-soft:#E4EBDD;
+    --red:#C2362B; --red-soft:#F7E0DC;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#1E1D1B;overflow:hidden;font-family:"IBM Plex Sans KR",sans-serif;color:var(--ink)}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .serif{font-family:"Gowun Batang",serif}
+
+  /* 무대: 1280x720을 화면에 맞게 줄이고 늘림 */
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+  .slide{position:absolute;inset:0;background:var(--cream);padding:58px 72px 54px;display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s ease,transform .45s ease,visibility .45s;overflow:hidden}
+  .slide.on{opacity:1;visibility:visible;transform:none}
+  .slide.prev{transform:translateX(-30px)}
+  .slide.dark{background:var(--green);color:#FBF4E4}
+  .slide.ink{background:var(--ink);color:#FBF4E4}
+
+  /* 등장 효과 */
+  .slide .rise{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .slide.on .rise{opacity:1;transform:none}
+  .slide.on .rise.d1{transition-delay:.1s}.slide.on .rise.d2{transition-delay:.2s}.slide.on .rise.d3{transition-delay:.3s}
+  .slide.on .rise.d4{transition-delay:.4s}.slide.on .rise.d5{transition-delay:.5s}.slide.on .rise.d6{transition-delay:.6s}
+  @media (prefers-reduced-motion:reduce){ .slide,.slide .rise{transition:none} }
+
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+  .dark .eyebrow,.ink .eyebrow{color:#F6C892}
+  h1,h2{font-family:"Gowun Batang",serif;font-weight:700;margin:0;letter-spacing:-.01em}
+  h2{font-size:42px;line-height:1.25;margin:10px 0 6px}
+  h2 em{font-style:normal;color:var(--orange)}
+  .dark h2 em,.ink h2 em{color:#F6C892}
+  .lead{font-size:19px;color:var(--sub);margin:4px 0 0;line-height:1.55}
+  .dark .lead,.ink .lead{color:#E4EBDD}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:#9A9080}
+  .dark .foot,.ink .foot{color:#B8C4B0}
+  .foot .mono{letter-spacing:.06em}
+  .note{font-size:13px;color:var(--sub)}
+  .dark .note{color:#CFD9C8}
+  .pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 11px;border-radius:999px;background:var(--orange);color:#fff}
+  .pill.g{background:var(--green)} .pill.l{background:var(--paper);color:var(--sub);border:1px solid var(--line)}
+  .pill.r{background:var(--red)}
+
+  /* 표지 */
+  .cover{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;height:100%}
+  .cover h1{font-size:76px;line-height:1.12}
+  .cover h1 span{color:var(--orange)}
+  .cover .logo{width:100%;max-width:470px;border-radius:24px;justify-self:center;box-shadow:0 20px 50px rgba(80,50,10,.15)}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+
+  /* 공통 박스 */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .box h3{margin:0 0 6px;font-size:20px}
+  .box p{margin:0;font-size:15.5px;line-height:1.55;color:var(--sub)}
+  .dark .box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+  .dark .box p{color:#E4EBDD}
+  .big{font-family:"Gowun Batang",serif;font-size:64px;font-weight:700;color:var(--orange);line-height:1}
+  .big small{font-size:26px}
+  .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:15px;flex:none}
+
+  /* 목차 */
+  .toc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;margin-top:22px}
+  .toc a{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .2s,transform .2s}
+  .toc a:hover{border-color:var(--orange);transform:translateY(-2px)}
+  .toc b{display:block;font-size:18px}
+  .toc small{color:var(--sub);font-size:13px}
+
+  /* 막대 */
+  .bars{display:flex;flex-direction:column;gap:12px}
+  .bar{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;font-size:16px}
+  .bar .tr{height:30px;background:#EDE4D0;border-radius:8px;overflow:hidden}
+  .bar .fl{height:100%;width:0;background:var(--orange2);border-radius:8px;transition:width 1s cubic-bezier(.2,.7,.2,1) .3s}
+  .bar .fl.g{background:var(--green)} .bar .fl.m{background:#CFC6B2}
+  .slide.on .bar .fl{width:var(--w)}
+  .bar b{font-variant-numeric:tabular-nums;text-align:right}
+
+  /* 제품 */
+  .prod{border-top:3px solid var(--ink);padding-top:14px}
+  .prod.main{border-color:var(--orange)}
+  .prod .mono{color:var(--orange);font-size:15px}
+  .prod h3{font-family:"Gowun Batang",serif;font-size:30px;margin:6px 0 6px}
+  .prod p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.5}
+
+  /* 이미지 */
+  .shot{border-radius:16px;box-shadow:0 14px 34px rgba(60,40,10,.16);display:block;max-width:100%;max-height:100%;object-fit:contain}
+  .imgrow{display:flex;gap:22px;align-items:center;justify-content:center;flex:1;min-height:0}
+  .imgrow figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+  .imgrow figure img{flex:1;min-height:0}
+  .imgrow figcaption{font-size:14px;color:var(--sub);font-weight:500}
+
+  /* 색 견본 */
+  .sw{display:flex;gap:14px}
+  .sw div{flex:1;border-radius:14px;height:96px;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;border:1px solid var(--line)}
+  .sw b{font-size:15px}
+
+  /* 표 */
+  table{border-collapse:collapse;width:100%;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  th{font-size:13.5px;color:var(--sub);font-weight:700;background:rgba(0,0,0,.025)}
+  td b{color:var(--ink)}
+
+  /* 페르소나 */
+  .pcard{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+  .avatar{width:200px;height:200px;border-radius:50%;background:var(--orange-soft);display:grid;place-items:center;font-family:"Gowun Batang",serif;font-size:72px;color:var(--orange);font-weight:700;position:relative}
+  .avatar.g{background:var(--green-soft);color:var(--green)}
+  .avatar small{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:16px;line-height:1.5}
+  .kv dt{font-weight:700;color:var(--orange)}
+  .kv dd{margin:0;color:var(--ink)}
+  .timeline{display:flex;gap:10px;margin-top:18px}
+  .timeline div{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;position:relative}
+  .timeline div b{display:block;color:var(--green);font-size:13px}
+  .timeline div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--orange2);font-weight:700}
+
+  /* 기능 */
+  .tier{border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+  .tier h3{margin:0 0 4px;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+  .tier.must{background:var(--paper);border:2.5px solid var(--orange)}
+  .tier.nice{border:2px dashed #BDB29A}
+  .tier.later{background:#EFE7D6}
+  .feat{display:flex;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.4}
+  .feat .mono{color:var(--orange);font-size:13px;flex:none;width:22px}
+  .feat small{color:var(--sub)}
+
+  /* 메뉴 구조 */
+  .tree{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+  .tnode{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:16px 18px}
+  .tnode h3{margin:0 0 10px;font-size:21px;display:flex;align-items:center;gap:8px}
+  .tnode ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+  .tnode li{font-size:14.5px;padding:6px 10px;border-radius:9px;background:var(--cream);border:1.5px solid var(--ink)}
+  .tnode li.nice{border-style:dashed;border-color:#BDB29A;background:transparent;color:var(--sub)}
+  .tnode li .mono{color:var(--orange);font-size:12px;margin-right:4px}
+  .tnode.center{border-color:var(--orange);box-shadow:0 0 0 4px var(--orange-soft)}
+  .langbar{background:var(--green-soft);border:1.5px solid var(--green);border-radius:12px;padding:8px 14px;font-size:15px;margin-bottom:16px;display:flex;justify-content:space-between}
+
+  /* 흐름 */
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:8px}
+  .step{flex:1;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 12px;font-size:14px;line-height:1.45;position:relative;margin-right:26px}
+  .step:last-child{margin-right:0}
+  .step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:18px;height:2px;background:var(--ink)}
+  .step:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 5px);border:6px solid transparent;border-left-color:var(--ink)}
+  .step b{display:block;font-size:15px;margin-bottom:3px}
+  .step.bad{border-color:var(--red);background:var(--red-soft)}
+  .step.bad b{color:var(--red)}
+  .step .tag{position:absolute;top:-11px;left:10px;font-size:11px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:0 8px}
+  .step.ok{border-color:var(--green);background:var(--green-soft)}
+  .step.ok b{color:var(--green)}
+  .step.ok .tag{background:var(--green)}
+  .fixlist{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:22px}
+  .fix{display:flex;gap:10px;font-size:15px;line-height:1.45;align-items:flex-start}
+  .fix .no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+  .fix i{font-style:normal;color:var(--green);font-weight:700}
+
+  /* 와이어프레임 */
+  .wf-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;flex:1;min-height:0}
+  .wf{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .wf-phone{background:#2E2E2E;border-radius:26px;padding:8px 7px 4px;width:100%}
+  .wf-screen{background:#FBF4E4;border-radius:19px;padding:9px 9px 6px;height:400px;overflow:hidden;font-size:11px;line-height:1.4;color:#2E2E2E}
+  .wf-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .wf-top b{font-size:14px;font-family:"Gowun Batang",serif}
+  .globe{font-size:10px;border:1px solid #CFC6B2;border-radius:999px;padding:0 6px;background:#fff}
+  .wf-weather{background:#E4EBDD;border-radius:8px;padding:5px 7px;margin-bottom:7px;font-size:10.5px}
+  .wf-chips{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+  .wf-chips i,.wf-seg i,.wf-stock i{font-style:normal}
+  .wf-chips i{border:1.3px solid #2E2E2E;border-radius:999px;padding:0 6px;font-size:10px;font-weight:700}
+  .wf-chips i.on{background:#2E2E2E;color:#fff}
+  .wf-seg{display:flex;background:#EDE4D0;border-radius:8px;padding:2px;margin-bottom:7px}
+  .wf-seg i{flex:1;text-align:center;border-radius:6px;padding:1px 0;font-size:10px;color:#5A5A5A}
+  .wf-seg i.on{background:#fff;color:#2E2E2E;font-weight:700}
+  .wf-card{background:#fff;border:1.3px solid #2E2E2E;border-radius:9px;padding:6px 8px;margin-bottom:6px}
+  .wf-card.soft{border:1.3px dashed #CFC6B2;background:transparent}
+  .wf-t{font-weight:700;font-size:11.5px;display:flex;justify-content:space-between;gap:4px}
+  .wf-t span{font-weight:400;color:#5A5A5A}
+  .wf-d{color:#5A5A5A;font-size:10.5px}
+  .wf-d b{color:#B85A0E}
+  .wf-d.center{text-align:center;margin:6px 0}
+  .wf-route{display:flex;align-items:center;gap:4px;margin:4px 0 2px;font-weight:700;flex-wrap:wrap}
+  .wf-route span{background:#E4EBDD;border-radius:6px;padding:1px 5px}
+  .wf-route em{color:#F28C28;font-style:normal}
+  .wf-btn{background:#B85A0E;color:#fff;border-radius:10px;text-align:center;font-weight:700;padding:7px;margin-top:4px}
+  .wf-btn.ghost{background:transparent;color:#2E2E2E;border:1.3px solid #2E2E2E;font-weight:600}
+  .wf-btn.big{font-size:12.5px;padding:9px 6px;margin:0 0 8px}
+  .wf-btn small{display:block;font-weight:400;font-size:10px;opacity:.9}
+  .wf-hero{display:flex;gap:8px;align-items:center;margin-bottom:7px}
+  .wf-hero svg{width:64px;flex:none}
+  .wf-hero div{display:flex;flex-direction:column}
+  .wf-hero b{font-size:14px;font-family:"Gowun Batang",serif}
+  .wf-hero small{color:#B85A0E;font-size:9.5px}
+  .wf-link{color:#B85A0E;font-weight:700}
+  .wf-list{margin-bottom:6px}
+  .wf-list div{display:flex;justify-content:space-between;border-bottom:1px solid #E5DCC8;padding:3px 2px}
+  .wf-list span{color:#5A5A5A}
+  .wf-cam{background:#2E2E2E;border-radius:10px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#E4EBDD;margin-bottom:8px}
+  .wf-qr{width:64px;height:64px;border:3px solid #F28C28;border-radius:8px;animation:scan 2s ease-in-out infinite}
+  @keyframes scan{50%{transform:scale(1.08)}}
+  .wf-stamp{display:flex;gap:8px;align-items:center;background:#fff;border:1.3px solid #2E2E2E;border-radius:9px;padding:7px;margin-bottom:6px}
+  .wf-seal{width:44px;height:44px;flex:none;border-radius:50%;border:3px solid #F28C28;display:grid;place-items:center;font-weight:800;color:#B85A0E;font-size:10.5px;transform:rotate(-12deg)}
+  .wf-board{display:flex;justify-content:space-around;margin:10px 0 12px}
+  .wf-dot{width:52px;height:52px;border-radius:50%;border:2px dashed #CFC6B2;display:grid;place-items:center;text-align:center;font-weight:800;font-size:11px;line-height:1.1;color:#5A5A5A}
+  .wf-dot.got{border:3px solid #F28C28;background:#fff;color:#B85A0E}
+  .wf-dot small{font-weight:400;font-size:9px}
+  .wf-bar{height:6px;background:#EDE4D0;border-radius:6px;overflow:hidden}
+  .wf-bar i{display:block;height:100%;background:#F28C28}
+  .wf-shop{background:#fff;border:1.3px solid #2E2E2E;border-radius:9px;padding:6px 8px;margin-bottom:6px}
+  .wf-stock{display:flex;gap:3px;margin:4px 0 2px}
+  .wf-stock i{flex:1;text-align:center;background:#E4EBDD;border-radius:5px;font-size:9.5px;padding:1px 0}
+  .wf-stock i.out{background:#F3E1D3;color:#B85A0E;text-decoration:line-through}
+  .wf-tab{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;color:#fff;padding:5px 2px 2px}
+  .wf-tab i{font-style:normal;text-align:center;font-size:9px;line-height:1.2;opacity:.5}
+  .wf-tab i.on{opacity:1;color:#F6C892}
+  .wf-tab i.q{justify-self:center;width:30px;height:30px;border-radius:50%;background:#F28C28;display:grid;place-items:center;font-weight:800;font-size:10px;opacity:1;color:#fff}
+  .wf-tab i.q.on{box-shadow:0 0 0 2px #F6C892}
+  .wf-cap{font-weight:700;font-size:15px}
+  .wf-cap span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;margin-right:5px}
+
+  /* 큰 화면 1개 + 설명 */
+  .screen-detail{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center;flex:1;min-height:0}
+  .screen-detail ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .screen-detail li{font-size:16.5px;line-height:1.45;padding-left:22px;position:relative}
+  .screen-detail li::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--orange2)}
+  .screen-detail li small{color:var(--sub)}
+
+  /* 마무리 */
+  .links{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .links a{color:#FBF4E4;font-size:18px;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.35);width:fit-content}
+  .links a:hover{color:#F6C892}
+
+  /* 조작 UI */
+  #ui{position:fixed;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:8px 14px;color:#CFC6B2;font-size:13px;z-index:5;opacity:.35;transition:opacity .25s}
+  #ui:hover{opacity:1}
+  #ui button{background:#2E2E2E;color:#FBF4E4;border:1px solid #4A4842;border-radius:8px;padding:5px 12px;font:inherit;cursor:pointer}
+  #ui button:hover{border-color:var(--orange2)}
+  #prog{position:fixed;left:0;top:0;height:4px;background:var(--orange2);z-index:6;transition:width .35s ease}
+  #count{font-family:"IBM Plex Mono",monospace;order:-1;margin-right:6px}
+  body.grid-mode{overflow:auto}
+  body.grid-mode #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:20px 20px 70px}
+  body.grid-mode .slide{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;width:1280px;height:720px;zoom:.25;cursor:pointer;border-radius:30px}
+  body.grid-mode .slide .rise{opacity:1;transform:none}
+  body.grid-mode .slide .bar .fl{width:var(--w)}
+  @media print{
+    html,body{overflow:visible;background:#fff}
+    #ui,#prog{display:none}
+    #stage{position:static;transform:none!important;width:auto;height:auto}
+    .slide{position:relative;opacity:1;visibility:visible;transform:none;page-break-after:always;width:1280px;height:720px}
+    .slide .rise{opacity:1;transform:none}
+    .slide .bar .fl{width:var(--w)}
+    @page{size:1280px 720px;margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+
+<!-- 1 표지 -->
+<section class="slide" data-title="표지">
+  <div class="cover">
+    <div>
+      <div class="eyebrow rise">Jeju Content AI Bootcamp 3기 · 기업과제 DDA · BRAND</div>
+      <h1 class="rise d1" style="margin-top:18px">오름 감귤<br><span>연구소</span></h1>
+      <p class="lead rise d2" style="font-size:22px;margin-top:18px">오름마다 다른 맛의 감귤 청을 사고,<br>앱 "연구 노트"로 오름 스탬프를 모으며 제주를 수집하는 브랜드</p>
+      <div class="meta-row rise d3"><span class="pill">로고·패키지</span><span class="pill g">2030 개별 여행객</span><span class="pill l">중간평가 · 2026.12.16</span></div>
+    </div>
+    <img class="logo rise d2" src="assets/brand/logo.png" alt="오름 감귤연구소 로고: 초록 오름 위로 귤 단면이 해처럼 떠오름">
+  </div>
+</section>
+
+<!-- 2 목차 -->
+<section class="slide" data-title="목차">
+  <div class="eyebrow">Contents</div>
+  <h2>오늘 발표 순서</h2>
+  <p class="lead">브랜드를 정하고, 설문으로 사람을 찾고, 그 사람에게 맞는 앱을 설계했습니다.</p>
+  <div class="toc">
+    <a href="#3" class="rise d1"><span class="num">1</span><span><b>문제와 기회</b><small>왜 이 브랜드인가</small></span></a>
+    <a href="#5" class="rise d1"><span class="num">2</span><span><b>브랜드 디자인</b><small>로고 · 패키지 · 홍보물</small></span></a>
+    <a href="#11" class="rise d2"><span class="num">3</span><span><b>설문 조사</b><small>50건 · 인사이트 5</small></span></a>
+    <a href="#14" class="rise d2"><span class="num">4</span><span><b>페르소나</b><small>핵심 한서윤 · 보조 유키</small></span></a>
+    <a href="#18" class="rise d3"><span class="num">5</span><span><b>기능과 메뉴</b><small>13개 → 꼭 필요 6</small></span></a>
+    <a href="#21" class="rise d3"><span class="num">6</span><span><b>이용 흐름과 화면</b><small>비 오는 둘째 날 아침</small></span></a>
+  </div>
+  <div class="foot"><span class="mono">OREUM CITRUS LAB</span><span>← → 또는 스페이스로 넘기기 · G 전체 보기</span></div>
+</section>
+
+<!-- 3 문제 -->
+<section class="slide" data-title="문제">
+  <div class="eyebrow">01 · Problem</div>
+  <h2>제주 감귤 기념품은 <em>어디서나 비슷합니다</em></h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="box rise d1"><div class="big">40<small>%</small></div><h3 style="margin-top:12px">"식상하다"</h3><p>기존 감귤 기념품에 대한 답 중 가장 많음. "만족한다"는 12%뿐</p></div>
+      <div class="box rise d2"><div class="big">27<small>%</small></div><h3 style="margin-top:12px">사는 곳·받는 방법</h3><p>주관식 33건 중 9건. 공항 면세점, 택배, 온라인 요청</p></div>
+      <div class="box rise d3"><div class="big">44<small>%</small></div><h3 style="margin-top:12px">"기회가 되면"</h3><p>오름 스탬프 참여 의향 82% 중 가장 큰 층. 관심은 있지만 문턱이 높음</p></div>
+    </div>
+    <p class="note rise d4" style="margin-top:22px">※ 설문은 AI로 만든 가상 응답 50건으로 한 연습용 조사입니다. 숫자는 방향을 잡는 참고로만 씁니다.</p>
+  </div>
+</section>
+
+<!-- 4 해결 -->
+<section class="slide dark" data-title="해결 아이디어">
+  <div class="eyebrow">01 · Idea</div>
+  <h2>기념품에 <em>오름 하나</em>를 붙이면,<br>"어디서 샀는지" 기억에 남습니다</h2>
+  <div class="body">
+    <div class="grid4">
+      <div class="box rise d1"><h3>① 기억</h3><p>제품마다 특정 오름 + 연구 번호 No.01~03, 라벨 뒷면에 오름 이야기</p></div>
+      <div class="box rise d2"><h3>② 사고 받기</h3><p>공항·제휴 카페 판매, 앱에서 판매처별 재고, 집·숙소·공항으로 택배</p></div>
+      <div class="box rise d3"><h3>③ 참여</h3><p>가입 없이 QR만 찍으면 첫 스탬프. 동행에 맞춘 코스와 날씨·숙소·맛집</p></div>
+      <div class="box rise d4"><h3>④ 읽기</h3><p>라벨 글씨를 키우고, 앱에 🌐 언어 변경 버튼 (한국어·영어부터)</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono">SOLUTION</span><span>오름 감귤연구소</span></div>
+</section>
+
+<!-- 5 브랜드 콘셉트 / 제품 -->
+<section class="slide" data-title="제품 3종">
+  <div class="eyebrow">02 · Brand</div>
+  <h2>세 오름, <em>세 가지 맛</em></h2>
+  <p class="lead">오름마다 다른 귤로 만든 청 3종(150ml)과 3종 세트. 단품 8,900원, 세트 2만 4천 원 (가안)</p>
+  <div class="body">
+    <div class="grid3">
+      <div class="prod rise d1"><span class="mono">No.01</span><h3>한라봉 청</h3><p>새별오름 · 노을 지는 억새 언덕</p></div>
+      <div class="prod main rise d2"><span class="mono">No.02 · 대표 제품</span><h3>천혜향 청</h3><p>용눈이오름 · 굽이치는 아침 능선<br><b style="color:var(--orange)">가장 사고 싶은 청 1위 (34%)</b></p></div>
+      <div class="prod rise d3"><span class="mono">No.03</span><h3>저당 감귤 청</h3><p>다랑쉬오름 · 해 뜨는 분화구<br><b style="color:var(--green)">선호가 가장 낮아(14%) 저당 요청에 맞춰 바꿈</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 로고 -->
+<section class="slide" data-title="로고">
+  <div class="eyebrow">02 · Logo</div>
+  <h2>오름 위로 <em>귤이 떠오르는</em> 로고</h2>
+  <div class="body">
+    <div class="grid2" style="align-items:center">
+      <img class="shot rise d1" src="assets/brand/logo.png" alt="오름 감귤연구소 로고" style="max-height:400px;margin:0 auto">
+      <div class="rise d2">
+        <dl class="kv">
+          <dt>모양</dt><dd>초록 <b>오름</b> 능선 위로 <b>귤 단면</b>이 해처럼 떠오름</dd>
+          <dt>뜻</dt><dd>"오름에서 뜨는 감귤" = 오름마다 다른 맛을 연구한다</dd>
+          <dt>이름</dt><dd>오름 감귤연구소 · OREUM CITRUS LAB</dd>
+          <dt>쓰는 곳</dt><dd>병 라벨, 포스터, SNS, 앱 아이콘, 스탬프 도장</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 색·글꼴 -->
+<section class="slide" data-title="색과 글꼴">
+  <div class="eyebrow">02 · Color & Type</div>
+  <h2>크림 바탕에 <em>감귤 주황</em>과 오름 초록</h2>
+  <div class="body" style="gap:28px">
+    <div class="sw rise d1">
+      <div style="background:#FBF4E4"><b>크림</b><span class="mono">#FBF4E4</span>바탕·라벨</div>
+      <div style="background:#2E2E2E;color:#fff"><b>먹색</b><span class="mono">#2E2E2E</span>제목·본문</div>
+      <div style="background:#B85A0E;color:#fff"><b>감귤 주황</b><span class="mono">#B85A0E</span>강조·연구 번호</div>
+      <div style="background:#F28C28;color:#fff"><b>밝은 주황</b><span class="mono">#F28C28</span>귤 단면·도장</div>
+      <div style="background:#3F6B44;color:#fff"><b>오름 초록</b><span class="mono">#3F6B44</span>스탬프·안내 띠</div>
+    </div>
+    <div class="grid3 rise d2">
+      <div class="box"><div class="serif" style="font-size:40px;font-weight:700">오름마다</div><p>Gowun Batang · 큰 제목</p></div>
+      <div class="box"><div style="font-size:28px;font-weight:700;margin:6px 0">제주의 오름을 맛으로</div><p>IBM Plex Sans KR · 본문·안내</p></div>
+      <div class="box"><div class="mono" style="font-size:30px;color:var(--orange);margin:6px 0">No.02</div><p>IBM Plex Mono · 연구 번호·영문 꼬리표</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 패키지 -->
+<section class="slide" data-title="패키지">
+  <div class="eyebrow">02 · Package</div>
+  <h2>오름마다 <em>다른 그림 라벨</em></h2>
+  <div class="body" style="flex-direction:row;gap:30px;align-items:center">
+    <img class="shot rise d1" src="assets/brand/package.webp" alt="제품 3종 패키지와 사용 장면" style="max-width:640px">
+    <div class="rise d2" style="flex:1">
+      <dl class="kv" style="grid-template-columns:96px 1fr">
+        <dt>용기</dt><dd>150ml 유리병, 금색 뚜껑</dd>
+        <dt>앞면</dt><dd>오름 실루엣 + 그 오름의 귤 + 하늘. 3종이 한 줄로 서면 이어지는 풍경</dd>
+        <dt>뒷면</dt><dd>그 오름의 이야기와 연구 번호 <small class="note">(기획 단계)</small></dd>
+        <dt>장면</dt><dd>오름에서 병을 들고 찍는 인증샷까지 고려</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 9 포스터 -->
+<section class="slide" data-title="포스터">
+  <div class="eyebrow">02 · Poster</div>
+  <h2>포스터 · <em>"오름마다 다른 맛"</em></h2>
+  <div class="body" style="flex-direction:row;gap:36px;align-items:center">
+    <img class="shot rise d1" src="assets/brand/poster.png" alt="오름 감귤연구소 포스터" style="max-height:520px">
+    <div class="rise d2" style="flex:1">
+      <ul style="font-size:18px;line-height:1.8;padding-left:20px;margin:0">
+        <li>큰 제목 한 줄로 브랜드 약속을 전달</li>
+        <li>제품 3종 사진, No.02 천혜향 청을 대표로 표시</li>
+        <li>QR 첫 스탬프부터 연구원 스티커, 3개면 배지</li>
+        <li>판매처와 택배 발송 안내</li>
+        <li>"이 한 병이 오름을 지킵니다" · 오름 보호 기금</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 SNS -->
+<section class="slide" data-title="SNS 카드">
+  <div class="eyebrow">02 · SNS</div>
+  <h2>SNS 카드 3장 · <em>넘겨 보는 연구 기록</em></h2>
+  <div class="imgrow" style="margin-top:14px">
+    <figure class="rise d1"><img class="shot" src="assets/brand/sns1.png" alt="SNS 1 브랜드 소개"><figcaption>1. 브랜드 소개</figcaption></figure>
+    <figure class="rise d2"><img class="shot" src="assets/brand/sns2.png" alt="SNS 2 제품 3종"><figcaption>2. 세 오름, 세 가지 맛</figcaption></figure>
+    <figure class="rise d3"><img class="shot" src="assets/brand/sns3.png" alt="SNS 3 스탬프 참여 방법"><figcaption>3. 가입 없이 QR 스탬프</figcaption></figure>
+  </div>
+</section>
+
+<!-- 11 설문 개요 -->
+<section class="slide" data-title="설문 개요">
+  <div class="eyebrow">03 · Survey</div>
+  <h2>설문 <em>10문항 · 50건</em></h2>
+  <p class="lead">구글 폼(객관식 9, 주관식 1). AI로 만든 가상 응답으로 연습 분석 → 리포트·Excel·Word</p>
+  <div class="body">
+    <div class="grid2">
+      <div class="box rise d1">
+        <h3>누구와 여행했나 (Q2)</h3>
+        <div class="bars" style="margin-top:12px">
+          <div class="bar"><span>친구·연인</span><div class="tr"><div class="fl" style="--w:76%"></div></div><b>38%</b></div>
+          <div class="bar"><span>혼자</span><div class="tr"><div class="fl g" style="--w:52%"></div></div><b>26%</b></div>
+          <div class="bar"><span>가족</span><div class="tr"><div class="fl g" style="--w:44%"></div></div><b>22%</b></div>
+          <div class="bar"><span>단체·첫 방문</span><div class="tr"><div class="fl m" style="--w:28%"></div></div><b>14%</b></div>
+        </div>
+      </div>
+      <div class="box rise d2">
+        <h3>오름 스탬프 참여 의향 (Q8)</h3>
+        <div class="bars" style="margin-top:12px">
+          <div class="bar"><span>기회가 되면</span><div class="tr"><div class="fl" style="--w:88%"></div></div><b>44%</b></div>
+          <div class="bar"><span>꼭 참여</span><div class="tr"><div class="fl" style="--w:76%"></div></div><b>38%</b></div>
+          <div class="bar"><span>관심 없다</span><div class="tr"><div class="fl m" style="--w:36%"></div></div><b>18%</b></div>
+        </div>
+        <p class="note" style="margin-top:14px">참여 의향 82%. 다만 "의향"은 실제보다 높게 나오기 쉬움</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>응답자의 76%가 2030</span><span>리포트: report.html</span></div>
+</section>
+
+<!-- 12 인사이트 -->
+<section class="slide" data-title="인사이트">
+  <div class="eyebrow">03 · Insights</div>
+  <h2>설문에서 찾은 <em>핵심 인사이트 5</em></h2>
+  <div class="body">
+    <table class="rise d1">
+      <tr><th style="width:40px">#</th><th>인사이트</th><th style="width:310px">근거</th><th style="width:330px">앱 반영</th></tr>
+      <tr><td><span class="num">1</span></td><td><b>가장 큰 불편은 "어디서, 어떻게 사느냐"</b></td><td>주관식의 27%, 공항 면세점 3건</td><td>판매처 지도·재고, 택배</td></tr>
+      <tr><td><span class="num">2</span></td><td><b>스탬프는 관심이 높지만 문턱을 낮춰야 함</b></td><td>의향 82%, 최대 층 "기회가 되면" 44%</td><td>가입 없이 QR 한 번으로 첫 스탬프</td></tr>
+      <tr><td><span class="num">3</span></td><td><b>오름은 "누구와 가는 코스"로 소개</b></td><td>동행 여행 60%, 코스 요청 4건</td><td>데이트·아이와·혼자·비 오는 날 코스</td></tr>
+      <tr><td><span class="num">4</span></td><td><b>외국인 수요는 따로 확인할 만함</b></td><td>외국어 요청 4건(12%)</td><td>🌐 언어 변경, 영어부터</td></tr>
+      <tr><td><span class="num">5</span></td><td><b>오름 보호 기금은 구매에 좋은 영향 가능</b></td><td>긍정 82%, "더 사고 싶다" 48%</td><td>"한 병당 500원 적립" 표시</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 13 그룹 -->
+<section class="slide" data-title="응답자 그룹">
+  <div class="eyebrow">03 · Groups</div>
+  <h2>동행에 따라 <em>네 그룹</em>으로 나눔</h2>
+  <div class="body">
+    <div class="grid4">
+      <div class="box rise d1" style="border:2.5px solid var(--orange)"><span class="pill">핵심</span><h3 style="margin-top:10px">데이트 코스 수집가</h3><div class="big" style="font-size:44px;margin:6px 0">19<small>명</small></div><p>친구·연인. 20대 14명. 디자인 중시 9명, 스탬프 의향 18명</p></div>
+      <div class="box rise d2"><h3>혼자 걷는 뚜벅이 연구원</h3><div class="big" style="font-size:44px;margin:6px 0;color:var(--green)">13<small>명</small></div><p>맛·이야기를 각 7명이 중시. 택배·소용량 요청</p></div>
+      <div class="box rise d3"><h3>가족 선물 담당</h3><div class="big" style="font-size:44px;margin:6px 0;color:var(--green)">11<small>명</small></div><p>9명이 가격을 가장 중시. 3종 세트 선호 5명</p></div>
+      <div class="box rise d4"><h3>단체·첫 방문 여행객</h3><div class="big" style="font-size:44px;margin:6px 0;color:#9A9080">7<small>명</small></div><p>40대 이상 4명. 스탬프보다 오름 보호 기금에 반응</p></div>
+    </div>
+    <p class="note rise d5" style="margin-top:18px">그룹 인원이 7~19명으로 적어, 그룹 안의 결과는 비율 대신 인원수로 적었습니다.</p>
+  </div>
+</section>
+
+<!-- 14 페르소나 전체 -->
+<section class="slide" data-title="페르소나 5명">
+  <div class="eyebrow">04 · Persona</div>
+  <h2>그룹마다 한 명, <em>그리고 외국인 한 명</em></h2>
+  <div class="body">
+    <table class="rise d1">
+      <tr><th style="width:60px"></th><th>페르소나</th><th>그룹</th><th>앱에서 가장 중요한 기능</th></tr>
+      <tr><td><span class="pill">핵심</span></td><td><b>한서윤 (26)</b> 화장품 회사 마케터</td><td>데이트 코스 수집가 · 19명</td><td>데이트 코스 + 스탬프</td></tr>
+      <tr><td>2</td><td><b>박도현 (29)</b> IT 회사 개발자</td><td>혼자 걷는 뚜벅이 연구원 · 13명</td><td>택배로 받기 + 오름 이야기</td></tr>
+      <tr><td>3</td><td><b>김민정 (37)</b> 두 아이의 엄마</td><td>가족 선물 담당 · 11명</td><td>세트 가격 + 아이와 함께 코스</td></tr>
+      <tr><td>4</td><td><b>이정숙 (58)</b> 동네 약국 약사</td><td>단체·첫 방문 여행객 · 7명</td><td>큰 글씨 + 판매처 찾기</td></tr>
+      <tr><td><span class="pill g">보조</span></td><td><b>사토 유키 (28)</b> 오사카 회사원</td><td>외국인 여행자 · 외국어 요청 4건</td><td>언어 변경 + 영문 오름 이름</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 15 한서윤 -->
+<section class="slide" data-title="핵심 페르소나 한서윤">
+  <div class="eyebrow">04 · Core Persona</div>
+  <h2>핵심 페르소나 · <em>한서윤</em></h2>
+  <div class="body">
+    <div class="pcard">
+      <div class="avatar rise d1">서윤<small class="pill">26 · 데이트 코스 수집가</small></div>
+      <div class="rise d2">
+        <dl class="kv">
+          <dt>여행 상황</dt><dd>남자친구와 2박 3일. 렌터카로 카페·사진 명소를 돌고 SNS에 올림</dd>
+          <dt>가장 불편한 순간</dt><dd>마지막 날 공항에서, 찜해 둔 귤 청이 시내 가게에만 있을 때</dd>
+          <dt>바라는 것</dt><dd>스탬프를 데이트 코스와 묶어 주기, 공항 판매처 바로 찾기, 사진 예쁜 병</dd>
+        </dl>
+        <div class="timeline">
+          <div><b>여행 전날 밤 · 집</b>코스 탭으로 일정 짜기</div>
+          <div><b>둘째 날 · 용눈이오름 입구</b>QR 찍고 둘이 인증샷</div>
+          <div><b>출국 전 · 공항</b>판매처 지도로 천혜향 청 찾기</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>근거: 친구·연인 19명 중 스탬프 의향 18명, 디자인 중시 9명, 공항 면세점 요청 3건</span><span class="mono">PERSONA 01</span></div>
+</section>
+
+<!-- 16 나머지 셋 -->
+<section class="slide" data-title="페르소나 2~4">
+  <div class="eyebrow">04 · Personas</div>
+  <h2>다른 세 사람이 <em>앱에 주는 것</em></h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="box rise d1"><h3>박도현 (29) · 뚜벅이</h3><p><b>불편:</b> 마음에 든 청을 유리병 무게 때문에 못 삼<br><b>필요:</b> 산 곳에서 바로 택배, 오름 이야기, 소용량·저당</p></div>
+      <div class="box rise d2"><h3>김민정 (37) · 가족</h3><p><b>불편:</b> 친척 선물 여러 세트, 할인도 없고 무거움<br><b>필요:</b> 가입 없는 첫 스탬프 + 아이 스티커, 아이와 함께 코스, 세트 할인</p></div>
+      <div class="box rise d3"><h3>이정숙 (58) · 단체</h3><p><b>불편:</b> 버스 출발 10분 전, 라벨 글씨가 작아 못 읽음<br><b>필요:</b> 병 QR → 큰 글씨 설명, "한 병당 500원 오름 보호"</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 유키 -->
+<section class="slide" data-title="보조 페르소나 유키">
+  <div class="eyebrow">04 · Sub Persona</div>
+  <h2>보조 페르소나 · <em>사토 유키</em></h2>
+  <div class="body">
+    <div class="pcard">
+      <div class="avatar g rise d1">ユキ<small class="pill g">28 · 오사카 회사원</small></div>
+      <div class="rise d2">
+        <dl class="kv">
+          <dt>여행 상황</dt><dd>친구와 2박 3일. 운전하지 않아 버스·택시. 한국어는 못 읽고 영어는 조금</dd>
+          <dt>가장 불편한 순간</dt><dd>앱이 모두 한국어이고, 오름 이름도 한글뿐이라 지도 앱에서 못 찾을 때</dd>
+          <dt>바라는 것</dt><dd>언어 변경 버튼, 영문 오름 이름과 길 찾기, 해외 집 대신 숙소·공항에서 받기</dd>
+        </dl>
+        <p class="note" style="margin-top:14px">설문 그룹이 아니라 외국어 안내 요청 4건(12%)을 바탕으로 가정한 인물입니다. 실제 수요는 따로 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 기능 우선순위 -->
+<section class="slide" data-title="기능 우선순위">
+  <div class="eyebrow">05 · Features</div>
+  <h2>기능 13개를 <em>세 단계</em>로</h2>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px">
+      <div class="tier must rise d1"><h3>꼭 필요 <span class="pill">6개 · 1차</span></h3>
+        <div class="feat"><span class="mono">01</span><span>가입 없이 오름 스탬프 <small>· I2 44%</small></span></div>
+        <div class="feat"><span class="mono">02</span><span>누구와 가는 오름 코스 <small>· 비 오는 날 포함</small></span></div>
+        <div class="feat"><span class="mono">03</span><span>판매처 지도·재고 확인 <small>· I1 27%</small></span></div>
+        <div class="feat"><span class="mono">04</span><span>택배로 보내기 <small>· 집·숙소·공항</small></span></div>
+        <div class="feat"><span class="mono">05</span><span>여행 정보 <small>· 날씨·숙소·맛집</small></span></div>
+        <div class="feat"><span class="mono">06</span><span>🌐 언어 변경 <small>· 한국어·영어부터</small></span></div>
+      </div>
+      <div class="tier nice rise d2"><h3>있으면 좋음 <span class="pill l">3개 · 2차</span></h3>
+        <div class="feat"><span class="mono">07</span><span>인증샷 카드</span></div>
+        <div class="feat"><span class="mono">08</span><span>읽기 쉬운 제품 안내</span></div>
+        <div class="feat"><span class="mono">09</span><span>내가 지킨 오름</span></div>
+      </div>
+      <div class="tier later rise d3"><h3>나중에 <span class="pill l">4개</span></h3>
+        <div class="feat"><span class="mono">10</span><span>여행 전 온라인 주문</span></div>
+        <div class="feat"><span class="mono">11</span><span>오름 이야기 노트</span></div>
+        <div class="feat"><span class="mono">12</span><span>선물 세트 담기</span></div>
+        <div class="feat"><span class="mono">13</span><span>해외 결제</span></div>
+      </div>
+    </div>
+    <p class="note rise d4" style="margin-top:16px">기준: 핵심 페르소나 한서윤에게 가장 중요한가 → 설문 근거가 있는가. 재고 확인, 숙소·맛집은 설문에서 묻지 않은 <b>기획 결정</b>입니다.</p>
+  </div>
+</section>
+
+<!-- 19 메뉴 구조 -->
+<section class="slide" data-title="메뉴 구조 A안">
+  <div class="eyebrow">05 · Menu</div>
+  <h2>여행 순서대로 <em>탭 3개</em> (최종 A안)</h2>
+  <div class="body">
+    <div class="langbar rise d1"><span>🌐 <b>언어 변경</b> · 모든 화면 오른쪽 위</span><span class="mono" style="color:var(--green)">꼭 필요 06</span></div>
+    <div class="tree">
+      <div class="tnode rise d2"><h3>⛰ 코스</h3><ul>
+        <li><span class="mono">02</span>누구와 가요? (+ 비 오는 날)</li>
+        <li>이동 수단 · 추천 오름 순서</li>
+        <li>오늘 일정에 담기</li>
+        <li><span class="mono">05</span>여행 정보 (날씨·숙소·맛집)</li>
+        <li>코스 근처 판매처·재고</li></ul></div>
+      <div class="tnode center rise d3"><h3><span class="num" style="width:34px;height:34px;font-size:12px">QR</span> 스탬프</h3><ul>
+        <li><span class="mono">01</span>QR 찍기 (가입 없이)</li>
+        <li>스탬프 판 · 배지</li>
+        <li>이메일로도 가입</li>
+        <li class="nice"><span class="mono">07</span>인증샷 카드</li>
+        <li class="nice"><span class="mono">09</span>내가 지킨 오름</li></ul></div>
+      <div class="tnode rise d4"><h3>🍊 사기·받기</h3><ul>
+        <li><span class="mono">03</span>판매처 지도·재고</li>
+        <li>코스에 넣기</li>
+        <li><span class="mono">04</span>택배 (집·숙소·출국 공항)</li>
+        <li>주문 확인</li>
+        <li class="nice"><span class="mono">08</span>읽기 쉬운 제품 안내</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:12px">실선 = 꼭 필요 · 점선 = 있으면 좋음</p>
+  </div>
+</section>
+
+<!-- 20 A vs B -->
+<section class="slide" data-title="A안 B안 비교">
+  <div class="eyebrow">05 · Compare</div>
+  <h2>A안 탭 3개 vs B안 <em>제주 지도 한 장</em></h2>
+  <div class="body">
+    <table class="rise d1">
+      <tr><th style="width:120px"></th><th>A안 · 여행 순서대로 탭 3개 <span class="pill">최종</span></th><th>B안 · 제주 지도 한 장</th></tr>
+      <tr><td><b>장점</b></td><td>할 일이 있는 탭만 열면 돼 처음 써도 쉬움. QR이 가운데 큰 버튼이라 첫 스탬프까지 한 번. 택배가 제자리에 있음</td><td>오름·판매처·코스가 한 화면이라 동선 짜기가 빠름. 찍은 오름이 섬 지도에 채워져 수집 재미가 큼</td></tr>
+      <tr><td><b>단점</b></td><td>코스 → 판매처로 가려면 탭을 오감. 목록 위주라 수집 재미는 덜함</td><td>핀·칩·버튼이 많아 처음엔 복잡. QR·택배가 핀 안에 숨어 문턱이 높아짐. 지도 개발 부담</td></tr>
+      <tr><td><b>잘 맞는 사람</b></td><td>처음 쓰는 사람, 가족·단체 (김민정, 이정숙)</td><td>렌터카로 여러 곳을 도는 사람 (한서윤)</td></tr>
+    </table>
+    <div class="box rise d2" style="margin-top:18px;background:var(--orange-soft);border-color:var(--orange-soft)"><p style="color:var(--ink);font-size:16.5px"><b>A안 선택 이유:</b> 가입 없는 첫 스탬프(I2)와 택배(I1)를 가장 빨리 찾게 하는 것이 먼저입니다. A안의 단점(탭 오가기)은 코스 화면의 "근처 판매처"와 "코스에 넣기"로 보완했습니다.</p></div>
+  </div>
+</section>
+
+<!-- 21 이용 흐름 -->
+<section class="slide" data-title="이용 흐름 (개선 전)">
+  <div class="eyebrow">06 · User Flow</div>
+  <h2>여행 둘째 날 아침, <em>비가 옵니다</em></h2>
+  <p class="lead">한서윤이 앱을 열어 오늘 일정을 정할 때까지. 처음 메뉴(꼭 필요 4개)로 따라가 보니 다섯 군데에서 헤맸습니다.</p>
+  <div class="body">
+    <div class="flow rise d1">
+      <div class="step bad"><span class="tag">헤맴 ①</span><b>앱 열기</b>어제 마지막에 본 스탬프 탭이 열림</div>
+      <div class="step bad"><span class="tag">헤맴 ②</span><b>가도 되나?</b>비 오는데 오름에 가도 되는지 정보가 없음</div>
+      <div class="step bad"><span class="tag">헤맴 ③</span><b>코스 고르기</b>데이트 코스는 맑은 날 기준, 대안이 없음</div>
+      <div class="step bad"><span class="tag">헤맴 ④</span><b>판매처 확인</b>코스 ↔ 사기 탭을 오가다 길을 잃음</div>
+      <div class="step bad"><span class="tag">헤맴 ⑤</span><b>일정 확정</b>정한 일정을 둘 곳이 없음</div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 이용 흐름 개선 -->
+<section class="slide" data-title="이용 흐름 (개선 후)">
+  <div class="eyebrow">06 · User Flow</div>
+  <h2>다섯 군데 헤맴을 <em>모두 화면에 반영</em></h2>
+  <div class="body">
+    <div class="flow rise d1">
+      <div class="step ok"><span class="tag">해결 ①</span><b>항상 코스로 열림</b>오름 입구에서만 "지금 QR 찍기" 띠</div>
+      <div class="step ok"><span class="tag">해결 ②</span><b>날씨 한 줄</b>"오전 비, 오후 갬 · 미끄러움 주의"</div>
+      <div class="step ok"><span class="tag">해결 ③</span><b>비 오는 날 칩</b>동행 칩 옆에 비 오는 날 코스</div>
+      <div class="step ok"><span class="tag">해결 ④</span><b>근처 판매처·재고</b>코스 안에서 보고 "코스에 넣기"</div>
+      <div class="step ok"><span class="tag">해결 ⑤</span><b>오늘 일정에 담기</b>다음에 열면 맨 위에 표시</div>
+    </div>
+    <p class="note rise d2" style="margin-top:22px">여행 정보(⑤ 기능)는 이 흐름에서 나왔고, "꼭 필요"가 4개에서 6개로 늘어난 이유입니다.</p>
+  </div>
+</section>
+
+<!-- 23 외국인 흐름 -->
+<section class="slide" data-title="외국인 흐름">
+  <div class="eyebrow">06 · Foreign Traveler</div>
+  <h2>유키가 같은 흐름을 따라가면 <em>어디서 막힐까</em></h2>
+  <div class="body">
+    <div class="fixlist rise d1">
+      <div class="fix"><span class="no">1</span><span>화면이 모두 한국어 → <i>모든 화면 🌐 언어 변경</i></span></div>
+      <div class="fix"><span class="no">2</span><span>오름 이름이 한글뿐 → <i>영문 이름 + 지도 앱 길 찾기</i></span></div>
+      <div class="fix"><span class="no">3</span><span>차가 없음 → <i>이동 수단 차 / 버스·택시 선택</i></span></div>
+      <div class="fix"><span class="no">4</span><span>해외 집으로 택배 불가 → <i>숙소·출국 공항에서 받기</i></span></div>
+      <div class="fix"><span class="no">5</span><span>한국 휴대폰 인증 → <i>이메일로도 가입</i></span></div>
+      <div class="fix"><span class="no">6</span><span>해외 결제 → <i>나중에 (실제 이용자를 보고)</i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 화면 5개 -->
+<section class="slide" data-title="처음 만들 화면 5개">
+  <div class="eyebrow">06 · Screens</div>
+  <h2>처음 만들 <em>화면 5개</em> (와이어프레임)</h2>
+  <div class="wf-row" id="wf" style="margin-top:14px"></div>
+</section>
+
+<!-- 25 화면 흐름 -->
+<section class="slide" data-title="화면 연결">
+  <div class="eyebrow">06 · Screen Map</div>
+  <h2>화면은 이렇게 <em>이어집니다</em></h2>
+  <div class="body">
+    <svg viewBox="0 0 1120 330" style="width:100%" class="rise d1" role="img" aria-label="화면 연결도: 코스에서 오름 상세, QR 스탬프, 내 스탬프로 이어지고, 코스와 오름 상세에서 사기·받기로 가며, 사기·받기에서 코스에 넣기로 코스로 돌아옴">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E2E2E"/></marker>
+      <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B85A0E"/></marker></defs>
+      <g font-family="IBM Plex Sans KR" font-size="17" font-weight="700" text-anchor="middle">
+        <rect x="10" y="40" width="190" height="70" rx="16" fill="#FFFDF8" stroke="#B85A0E" stroke-width="3"/><text x="105" y="72">1 코스</text><text x="105" y="94" font-size="12.5" font-weight="400" fill="#5A5A5A">첫 화면 · 항상 여기서 열림</text>
+        <rect x="300" y="40" width="190" height="70" rx="16" fill="#FFFDF8" stroke="#2E2E2E" stroke-width="2"/><text x="395" y="72">2 오름 상세</text><text x="395" y="94" font-size="12.5" font-weight="400" fill="#5A5A5A">탐방 안내 · 숙소·맛집</text>
+        <rect x="590" y="40" width="190" height="70" rx="16" fill="#FFFDF8" stroke="#2E2E2E" stroke-width="2"/><text x="685" y="72">3 QR 스탬프</text><text x="685" y="94" font-size="12.5" font-weight="400" fill="#5A5A5A">가입 없이 첫 도장</text>
+        <rect x="880" y="40" width="190" height="70" rx="16" fill="#FFFDF8" stroke="#2E2E2E" stroke-width="2"/><text x="975" y="72">4 내 스탬프</text><text x="975" y="94" font-size="12.5" font-weight="400" fill="#5A5A5A">스탬프 판 · 배지</text>
+        <rect x="300" y="220" width="190" height="70" rx="16" fill="#FFFDF8" stroke="#2E2E2E" stroke-width="2"/><text x="395" y="252">5 사기·받기</text><text x="395" y="274" font-size="12.5" font-weight="400" fill="#5A5A5A">판매처 재고 · 택배</text>
+      </g>
+      <g stroke="#2E2E2E" stroke-width="2" fill="none" marker-end="url(#ar)">
+        <path d="M200 75H296"/><path d="M490 75H586"/><path d="M780 75H876"/>
+        <path d="M80 110V255H296"/><path d="M395 110V216"/>
+      </g>
+      <path d="M490 255H640Q660 255 660 235V175Q660 160 640 160H140Q120 160 120 140V114" stroke="#B85A0E" stroke-width="2.5" stroke-dasharray="7 5" fill="none" marker-end="url(#ao)"/>
+      <g font-family="IBM Plex Sans KR" font-size="13" fill="#5A5A5A">
+        <text x="248" y="64" text-anchor="middle">오름 누름</text><text x="538" y="64" text-anchor="middle">입구에서 QR</text><text x="828" y="64" text-anchor="middle">도장 확인</text>
+        <text x="180" y="245" text-anchor="middle">근처 판매처</text><text x="402" y="170" text-anchor="start">재고</text>
+        <text x="560" y="276" fill="#B85A0E" font-weight="700">"코스에 넣기" → 코스로</text>
+      </g>
+    </svg>
+    <p class="note">모든 화면: 오른쪽 위 🌐 언어 변경 · 아래 탭 바(코스 · 가운데 QR · 사기·받기)</p>
+  </div>
+</section>
+
+<!-- 26 기대 효과 -->
+<section class="slide dark" data-title="기대 효과">
+  <div class="eyebrow">Impact</div>
+  <h2>기대 효과</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="box rise d1"><h3>기억</h3><p>오름 모양과 귤 맛이 한 이미지로 묶여 "어디서 샀는지" 기억에 남음</p></div>
+      <div class="box rise d2"><h3>재방문</h3><p>빈 스탬프 칸이 다음 여행에서 다른 오름을 찾아갈 이유가 됨</p></div>
+      <div class="box rise d3"><h3>구매 증가</h3><p>택배·재고 확인으로 짐 부담 없이 사고, 여행 뒤에도 다시 주문</p></div>
+      <div class="box rise d4"><h3>오름 보호</h3><p>한 병당 500원 적립을 공개해, 구매가 곧 오름 보호가 됨</p></div>
+      <div class="box rise d5"><h3>여행 중 사용</h3><p>날씨·숙소·맛집·재고를 보니 스탬프 찍을 때만이 아니라 여행 내내 앱을 엶</p></div>
+      <div class="box rise d6"><h3>확장성</h3><p>오름은 368개. 계절 한정판이나 새 오름 맛으로 계속 늘릴 수 있음</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 한계와 다음 -->
+<section class="slide" data-title="한계와 다음 계획">
+  <div class="eyebrow">Next</div>
+  <h2>솔직한 한계와 <em>기말까지 할 일</em></h2>
+  <div class="body">
+    <div class="grid2">
+      <div class="box rise d1"><h3>한계</h3><p>· 설문은 <b>AI 가상 응답 50건</b>이라 실제와 다를 수 있음<br>· 가격은 250ml 기준으로 물어 150ml로 다시 확인 필요<br>· 참여 의향·기금처럼 "좋은 일" 질문은 높게 나오기 쉬움<br>· 재고·숙소·맛집은 <b>기획 결정</b>, QR 설치는 <b>가정</b></p></div>
+      <div class="box rise d2" style="border:2.5px solid var(--orange)"><h3>기말까지</h3><p><b>1. 화면 5개 디자인</b> · 브랜드 색·글꼴로 실제 앱 화면<br><b>2. 실제 설문·인터뷰</b> · 150ml 가격, 이동 수단, 외국인 수요, 재고·숙소·맛집 필요성<br><b>3. 홍보물 보완</b> · 앱 기능 한 줄 추가, 투명 로고, 판매처 이름 통일</p></div>
+    </div>
+    <div class="flow rise d3" style="margin-top:24px">
+      <div class="step ok"><b>기획</b>완료</div><div class="step ok"><b>브랜드 디자인</b>완료</div><div class="step ok"><b>설문 분석</b>완료 (가상)</div><div class="step ok"><b>페르소나·앱 설계</b>완료</div><div class="step"><b>화면 디자인</b>다음</div><div class="step"><b>실제 검증</b>다음</div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 마무리 -->
+<section class="slide ink" data-title="마무리">
+  <div class="cover" style="grid-template-columns:1fr 360px">
+    <div>
+      <div class="eyebrow">Thank you</div>
+      <h1 class="rise d1" style="font-size:64px;margin-top:16px">이 한 병이<br>오름을 지킵니다</h1>
+      <div class="links rise d2">
+        <a href="index.html">전체 자료 한 페이지 보기 →</a>
+        <a href="report.html">설문 리포트 →</a>
+        <a href="flow.html">메뉴 구조와 이용 흐름 →</a>
+      </div>
+    </div>
+    <img class="logo rise d2" src="assets/brand/logo.png" alt="오름 감귤연구소 로고" style="max-width:340px">
+  </div>
+</section>
+
+</div>
+
+<div id="ui">
+  <button id="bPrev" aria-label="이전 슬라이드">←</button>
+  <button id="bNext" aria-label="다음 슬라이드">→</button>
+  <button id="bGrid">전체 보기 (G)</button>
+  <button id="bFull">전체 화면 (F)</button>
+  <span id="count"></span>
+</div>
+
+<script>
+// 와이어프레임 5개
+(function(){
+  const tab = a => '<div class="wf-tab"><i'+(a===0?' class="on"':'')+'>⛰<br>코스</i><i class="q'+(a===1?' on':'')+'">QR</i><i'+(a===2?' class="on"':'')+'>🍊<br>사기·받기</i></div>';
+  const top = t => '<div class="wf-top"><b>'+t+'</b><span class="globe">🌐 EN</span></div>';
+  const S = [
+    {n:'1', name:'코스', tab:0, html: top('코스')+
+      '<div class="wf-weather">☔ 오전 비 → 오후 갬 · 오름 길 미끄러움 주의</div>'+
+      '<div class="wf-chips"><i class="on">데이트</i><i>아이와</i><i>혼자</i><i>비 오는 날</i></div>'+
+      '<div class="wf-seg"><i class="on">🚗 차</i><i>🚌 버스·택시</i></div>'+
+      '<div class="wf-card"><div class="wf-t">오늘의 추천 코스</div><div class="wf-route"><span>① 새별</span><em>→</em><span>② 용눈이</span></div><div class="wf-d">스탬프 2곳 · 약 3시간</div></div>'+
+      '<div class="wf-card soft"><div class="wf-d">근처 제휴 카페 <b>천혜향 3병</b></div></div>'+
+      '<div class="wf-btn">오늘 일정에 담기</div>'},
+    {n:'2', name:'오름 상세', tab:0, html: top('← 오름 상세')+
+      '<div class="wf-hero"><svg viewBox="0 0 200 60"><path d="M0 60 C50 10 150 10 200 60Z" fill="#3F6B44"/><circle cx="100" cy="22" r="13" fill="#F28C28"/></svg><div><small>No.02</small><b>용눈이오름</b><small>Yongnuni Oreum</small></div></div>'+
+      '<div class="wf-card"><div class="wf-t">오늘 탐방</div><div class="wf-d">오후 갬 · 40분 · 미끄러움 주의</div></div>'+
+      '<div class="wf-card"><div class="wf-t">QR 위치</div><div class="wf-d">주차장 쪽 입구 <span class="wf-link">길 찾기 ↗</span></div></div>'+
+      '<div class="wf-seg"><i class="on">🏠 숙소</i><i>🍜 맛집</i></div>'+
+      '<div class="wf-list"><div>오름뷰 게스트하우스 <span>1.2km</span></div><div>종달리 민박 <span>3km</span></div></div>'+
+      '<div class="wf-card soft"><div class="wf-d">천혜향 청 <b>3병 남음</b> →</div></div>'},
+    {n:'3', name:'QR 스탬프', tab:1, html: top('QR 스탬프')+
+      '<div class="wf-cam"><div class="wf-qr"></div><small>오름 입구 QR을 비춰 주세요</small></div>'+
+      '<div class="wf-stamp"><div class="wf-seal">No.02</div><div><b>용눈이오름 연구 완료!</b><div class="wf-d">가입 없이 바로 찍혔어요</div></div></div>'+
+      '<div class="wf-card soft"><div class="wf-d">판매처에서 이 화면을 보여 주면 <b>연구원 스티커</b></div></div>'+
+      '<div class="wf-d center">QR이 안 찍히면 <u>입구 번호 입력</u></div>'},
+    {n:'4', name:'내 스탬프', tab:1, html: top('내 스탬프')+
+      '<div class="wf-board"><div class="wf-dot got">01<br><small>새별</small></div><div class="wf-dot got">02<br><small>용눈이</small></div><div class="wf-dot">03<br><small>다랑쉬</small></div></div>'+
+      '<div class="wf-bar"><i style="width:66%"></i></div><div class="wf-d center"><b>2 / 3</b> · 1곳 더 모으면 배지</div>'+
+      '<div class="wf-card"><div class="wf-t">다음 오름: 다랑쉬</div><div class="wf-d">저당 감귤 청의 오름</div></div>'+
+      '<div class="wf-btn ghost">배지 받을 때만 가입 (이메일 가능)</div>'},
+    {n:'5', name:'사기·받기', tab:2, html: top('사기·받기')+
+      '<div class="wf-btn big">📦 택배로 보내기<small>집 · 숙소 · 출국 공항</small></div>'+
+      '<div class="wf-shop"><div class="wf-t">📌 제주공항 <span>1.2km</span></div><div class="wf-stock"><i>한라봉 5</i><i class="out">천혜향 0</i><i>저당 2</i></div></div>'+
+      '<div class="wf-shop"><div class="wf-t">제휴 카페 <span>3km</span></div><div class="wf-stock"><i>한라봉 3</i><i>천혜향 3</i><i>저당 1</i></div><div class="wf-link">＋ 코스에 넣기</div></div>'+
+      '<div class="wf-d center">주문 확인 · 배송 상태</div>'},
+  ];
+  document.getElementById('wf').innerHTML = S.map((s,i)=>'<div class="wf rise d'+(i+1)+'"><div class="wf-phone"><div class="wf-screen">'+s.html+'</div>'+tab(s.tab)+'</div><div class="wf-cap"><span>'+s.n+'</span>'+s.name+'</div></div>').join('');
+})();
+
+// 슬라이드 넘기기
+const slides=[...document.querySelectorAll('.slide')];
+const stage=document.getElementById('stage');
+let cur=0;
+function fit(){
+  if(document.body.classList.contains('grid-mode')) return;
+  const s=Math.min(innerWidth/1280, innerHeight/720);
+  stage.style.transform='translate(-50%,-50%) scale('+s+')';
+}
+function show(n, push){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((el,i)=>{el.classList.toggle('on',i===cur);el.classList.toggle('prev',i<cur);});
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length+' · '+slides[cur].dataset.title;
+  document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+  if(push!==false) history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){ const n=parseInt(location.hash.slice(1),10); show(isNaN(n)?0:n-1,false); }
+function toggleGrid(force){
+  const on = force!==undefined ? force : !document.body.classList.contains('grid-mode');
+  document.body.classList.toggle('grid-mode',on);
+  if(on){ stage.style.transform='none'; slides[cur].scrollIntoView({block:'center'}); } else { fit(); show(cur); }
+}
+addEventListener('resize',fit);
+addEventListener('hashchange',fromHash);
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea')) return;
+  const k=e.key;
+  if(k==='g'||k==='G'){toggleGrid();return;}
+  if(k==='f'||k==='F'){fullscreen();return;}
+  if(document.body.classList.contains('grid-mode')){ if(k==='Escape') toggleGrid(false); return; }
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();show(cur+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();show(cur-1);}
+  else if(k==='Home') show(0); else if(k==='End') show(slides.length-1);
+});
+slides.forEach((el,i)=>el.addEventListener('click',e=>{
+  if(document.body.classList.contains('grid-mode')){ cur=i; toggleGrid(false); return; }
+  if(e.target.closest('a,button')) return;
+  const x=e.clientX/innerWidth; show(cur+(x<.25?-1:1));
+}));
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{ if(tx===null||document.body.classList.contains('grid-mode'))return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); tx=null; });
+function fullscreen(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+document.getElementById('bPrev').onclick=()=>show(cur-1);
+document.getElementById('bNext').onclick=()=>show(cur+1);
+document.getElementById('bGrid').onclick=()=>toggleGrid();
+document.getElementById('bFull').onclick=fullscreen;
+// 목차 링크
+document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(parseInt(a.getAttribute('href').slice(1),10)-1);}));
+fit(); fromHash();
+</script>
+</body>
+</html>
