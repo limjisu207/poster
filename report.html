@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 감귤연구소 설문 리포트</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f6f0e2;
+    --surface-1: #ffffff;
+    --border: #e6e0d2;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #ececec;
+    --accent: #f28c28;
+    --series-1: #257de0;
+    --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-5: #ee7fac;
+    --ord-strong: #1757ac; --ord-mid: #6aabf1; --ord-none: #c9c9c9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #121212;
+      --surface-1: #191919;
+      --border: #2e2e2e;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #2c2c2c;
+      --series-1: #338ced;
+      --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b;
+      --ord-strong: #84b9f3; --ord-mid: #2370cd; --ord-none: #4a4a4a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--text-primary);
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+  header .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; font-size: 13px; }
+  header h1 { margin: 4px 0 8px; font-size: 30px; line-height: 1.3; }
+  header p { margin: 0; color: var(--text-secondary); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .kpi .num { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi .lab { color: var(--text-secondary); font-size: 13px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-top: 20px; }
+  .card h2 { margin: 0 0 2px; font-size: 18px; line-height: 1.4; }
+  .card .meta { color: var(--text-secondary); font-size: 13px; margin-bottom: 14px; }
+  .qno { color: var(--accent); margin-right: 6px; }
+  .chart { width: 100%; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { fill: var(--text-primary); font-size: 13px; font-family: inherit; }
+  .chart text.sub { fill: var(--text-secondary); }
+  .analysis { margin: 14px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 0 8px 8px 0; font-size: 15px; }
+  .analysis p { margin: 0; }
+  .analysis p + p { margin-top: 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--text-primary); margin-top: 8px; }
+  .legend span.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+  .legend .v { color: var(--text-secondary); margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .donut-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; }
+  .donut-row svg { width: 220px; max-width: 100%; margin: 0 auto; }
+  .donut-row .legend { flex-direction: column; gap: 8px; font-size: 14px; }
+  details.tbl { margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
+  details.tbl summary { cursor: pointer; }
+  details.tbl table { border-collapse: collapse; margin-top: 6px; color: var(--text-primary); }
+  details.tbl td, details.tbl th { border-bottom: 1px solid var(--grid); padding: 4px 12px 4px 0; text-align: left; font-variant-numeric: tabular-nums; }
+  .groups { margin-top: 16px; display: grid; gap: 10px; }
+  .group { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .group h3 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; gap: 12px; }
+  .group h3 .c { color: var(--text-secondary); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .group ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .group li .dup { color: var(--text-secondary); font-size: 12px; margin-left: 4px; }
+  .tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1); font-size: 13px; padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .1s; z-index: 10; white-space: nowrap; }
+  .hit { cursor: default; }
+  .hit:hover + .mark, .mark.on { filter: brightness(1.08); }
+  .insights h2 { margin: 0 0 4px; font-size: 20px; }
+  .insights .meta { margin-bottom: 16px; }
+  .insight { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--grid); }
+  .insight:first-of-type { border-top: 0; padding-top: 4px; }
+  .insight .no { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+  .insight h3 { margin: 4px 0 8px; font-size: 16px; line-height: 1.45; }
+  .insight .line { margin: 0; font-size: 14px; display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
+  .insight .line + .line { margin-top: 4px; }
+  .insight .tag { font-size: 12px; font-weight: 700; border-radius: 4px; padding: 1px 0; text-align: center; height: fit-content; margin-top: 2px; }
+  .tag.ev { background: var(--grid); color: var(--text-secondary); }
+  .tag.app { background: color-mix(in srgb, var(--series-1) 16%, transparent); color: var(--series-1); }
+  .insight .line b { font-variant-numeric: tabular-nums; }
+  .personas h2 { margin: 0 0 4px; font-size: 20px; }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .pcard { border: 1px solid var(--border); border-radius: 12px; padding: 16px; border-top: 4px solid var(--c); }
+  .pcard .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .pcard h3 { margin: 0; font-size: 16px; }
+  .pcard .ratio { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pcard .ratio small { font-size: 13px; font-weight: 400; color: var(--text-secondary); margin-left: 4px; }
+  .pcard .who { color: var(--text-secondary); font-size: 13px; margin: 2px 0 10px; }
+  .pcard dl { margin: 0; display: grid; grid-template-columns: 76px 1fr; gap: 6px 10px; font-size: 14px; }
+  .pcard dt { color: var(--text-secondary); font-size: 13px; padding-top: 1px; }
+  .pcard dd { margin: 0; }
+  .pcard dd.pain { color: var(--text-primary); }
+  .pcard .est { color: var(--text-secondary); font-size: 12px; }
+  .pcard hr { border: 0; border-top: 1px solid var(--grid); grid-column: 1 / -1; margin: 4px 0; width: 100%; }
+  .pnote { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+  @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+  footer { color: var(--text-secondary); font-size: 13px; margin-top: 28px; }
+  header .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .print-btn {
+    flex: none; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+    background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 700;
+  }
+  .print-btn:hover { filter: brightness(1.06); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  a.print-btn { text-decoration: none; display: inline-block; line-height: 1.6; }
+  .btn-word { background: #2b579a; }
+  .btn-excel { background: #217346; }
+
+  /* ---------- 인쇄·PDF (A4) ---------- */
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    :root {
+      color-scheme: light;
+      --page: #ffffff; --surface-1: #ffffff; --border: #dddddd;
+      --text-primary: #191919; --text-secondary: #555555; --grid: #e6e6e6;
+      --series-1: #257de0;
+      --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-5: #ee7fac;
+      --ord-strong: #1757ac; --ord-mid: #6aabf1; --ord-none: #c9c9c9;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .no-print, .tip, details.tbl { display: none !important; }
+    .card { margin-top: 12px; padding: 18px; break-inside: avoid; page-break-inside: avoid; }
+    .chart, .analysis, .kpis, .kpi, .insight, .pcard, .group, .donut-row, .legend { break-inside: avoid; page-break-inside: avoid; }
+    /* 한 쪽보다 긴 카드는 항목 사이에서만 나뉘게 함 */
+    .card.insights, .card.personas, #q-open { break-inside: auto; page-break-inside: auto; }
+    .card h2, .insights h2, .personas h2, .card .meta { break-after: avoid; page-break-after: avoid; }
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .donut-row { grid-template-columns: 200px 1fr; }
+    .pgrid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .donut-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div class="eyebrow">OREUM CITRUS LAB · SURVEY REPORT</div>
+      <div class="actions no-print">
+        <a class="print-btn btn-word" href="report.docx" download="report.docx">Word로 받기</a>
+        <a class="print-btn btn-excel" href="report.xlsx" download="report.xlsx">Excel로 받기</a>
+        <button type="button" class="print-btn" id="print-btn">PDF로 저장</button>
+      </div>
+    </div>
+    <h1>오름 감귤연구소 소비자 설문 리포트</h1>
+    <p id="summary-line"></p>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card insights" id="insights">
+    <h2>핵심 인사이트 5</h2>
+    <div class="meta">아래 문항별 결과에서 뽑은 결론입니다. 인사이트마다 근거가 되는 숫자와, 디지털 스탬프 앱에 어떻게 반영할지를 붙였습니다.</div>
+
+    <div class="insight"><div class="no">1</div><div>
+      <h3>가장 큰 불편은 "어디서, 어떻게 사느냐"입니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>주관식 33건 중 <b>9건(27%)</b>이 판매처·구매 방법으로 가장 많고, 공항 면세점 3건, 온라인 스토어·택배가 각 2건입니다.</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>앱 첫 화면에 "가까운 판매처 지도"와 "택배로 받기·온라인 주문" 버튼을 둡니다.</span></p>
+    </div></div>
+
+    <div class="insight"><div class="no">2</div><div>
+      <h3>스탬프 이벤트는 관심이 높지만, 참여 문턱을 낮춰야 합니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>참여 의향은 <b>82%</b>지만, 그중 가장 큰 층이 "기회가 되면" <b>44%</b>로 "꼭 참여" 38%보다 많습니다.</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>회원가입 없이 QR만 찍으면 바로 첫 스탬프와 연구원 스티커를 주고, 가입은 배지를 받을 때 요청합니다.</span></p>
+    </div></div>
+
+    <div class="insight"><div class="no">3</div><div>
+      <h3>오름은 "누구와 가는 코스"로 소개해야 합니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>친구·연인 <b>38%</b>와 가족 <b>22%</b>로 60%가 동행 여행이고, 주관식에서도 데이트·아이와 함께·오름 추천 코스 요청이 <b>4건</b>입니다.</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>"데이트 코스", "아이와 함께", "혼자 걷기" 탭으로 오름과 스탬프 순서를 추천합니다.</span></p>
+    </div></div>
+
+    <div class="insight"><div class="no">4</div><div>
+      <h3>외국인 여행객과 외국인 선물 수요가 있습니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>주관식 <b>4건(12%)</b>이 영어·일본어·중국어 안내를 요청했고, 그중 1건은 알리페이 결제를 원했습니다.</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>한국어·영어·일본어·중국어 전환 버튼을 넣고, 온라인 주문에 해외 간편결제를 붙입니다.</span></p>
+    </div></div>
+
+    <div class="insight"><div class="no">5</div><div>
+      <h3>오름 보호 기금은 구매 이유가 되고, 공개하면 신뢰가 커집니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>기금이 구매에 긍정적이라는 응답이 <b>82%</b>이고, "더 사고 싶어진다"가 <b>48%</b>로 가장 많습니다. 사용 내역 공개 요청도 1건 있었습니다.</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>"내가 지킨 오름" 화면에 내 구매로 쌓인 기금과 전체 누적 금액·사용처를 보여 줍니다.</span></p>
+    </div></div>
+  </section>
+
+  <section class="card personas" id="q-persona">
+    <h2>응답자 그룹 4</h2>
+    <div class="meta">여행 동행(Q2)에 따라 응답이 가장 뚜렷하게 갈려서, 동행을 기준으로 응답자를 네 그룹으로 나눴습니다.</div>
+    <div class="chart"></div>
+    <div class="pgrid">
+      <div class="pcard" style="--c: var(--cat-1)">
+        <div class="ph"><h3>혼자 걷는 뚜벅이 연구원</h3><div class="ratio">26%<small>13명</small></div></div>
+        <div class="who">혼자 여행하는 응답자</div>
+        <dl>
+          <dt>동행</dt><dd>혼자</dd>
+          <dt>연령</dt><dd>20대 7명, 30대 4명, 40대 이상 2명</dd>
+          <dt>이동 수단</dt><dd>대중교통·도보 <span class="est">(추정: 주관식에서 2명이 "뚜벅이"라고 밝힘)</span></dd>
+          <dt>눈에 띄는 점</dt><dd>맛·품질과 이야기·의미를 각 54%가 골라 "맛과 이야기"를 가장 중시. 스탬프 참여 의향 77%</dd>
+          <hr>
+          <dt>가장 큰 불편</dt><dd class="pain">혼자 먹기엔 양이 많고 들고 다니기 부담됨 (택배 요청 2건, 100ml 소용량 1건)</dd>
+          <dt>원하는 기능</dt><dd>앱에서 바로 <b>택배 발송 주문</b>, 그리고 영어·중국어 안내 (외국어 요청 3건)</dd>
+        </dl>
+      </div>
+      <div class="pcard" style="--c: var(--cat-2)">
+        <div class="ph"><h3>데이트 코스 수집가</h3><div class="ratio">38%<small>19명</small></div></div>
+        <div class="who">친구·연인과 여행하는 응답자, 가장 큰 그룹</div>
+        <dl>
+          <dt>동행</dt><dd>친구·연인</dd>
+          <dt>연령</dt><dd>20대 14명(74%), 30대 4명, 10대 1명</dd>
+          <dt>이동 수단</dt><dd><span class="est">설문에 없어 확인 안 됨</span></dd>
+          <dt>눈에 띄는 점</dt><dd>디자인·패키지를 47%가 골라 가장 중시하지만, 디자인 점수는 3.5점으로 네 그룹 중 가장 낮음. 스탬프 참여 의향 95%</dd>
+          <hr>
+          <dt>가장 큰 불편</dt><dd class="pain">여행 동선에서 사기 어렵고 가격이 부담됨 (공항 면세점 요청 3건, 1만 원 미만 희망 47%로 가장 높음)</dd>
+          <dt>원하는 기능</dt><dd><b>데이트 코스로 묶은 스탬프 투어</b>와 커플용 2병 세트 (코스 요청 2건)</dd>
+        </dl>
+      </div>
+      <div class="pcard" style="--c: var(--cat-3)">
+        <div class="ph"><h3>가족 선물 담당</h3><div class="ratio">22%<small>11명</small></div></div>
+        <div class="who">가족과 여행하는 응답자</div>
+        <dl>
+          <dt>동행</dt><dd>가족(아이 동반 포함)</dd>
+          <dt>연령</dt><dd>30대 6명, 40대 이상 5명</dd>
+          <dt>이동 수단</dt><dd><span class="est">설문에 없어 확인 안 됨</span></dd>
+          <dt>눈에 띄는 점</dt><dd>가격을 82%가 골라 가장 중시하고, 3종 세트 선호 45%. 1만 5천 원 이상도 괜찮다는 응답이 36%로 가장 높고, 디자인 점수 4.3점으로 가장 높음</dd>
+          <hr>
+          <dt>가장 큰 불편</dt><dd class="pain">유리병이 무거워 가방에 넣기 부담됨 (2건)</dd>
+          <dt>원하는 기능</dt><dd><b>아이와 함께하는 스탬프 투어</b>, 저당 제품, 세트 여러 개 구매 할인</dd>
+        </dl>
+      </div>
+      <div class="pcard" style="--c: var(--cat-4)">
+        <div class="ph"><h3>단체·첫 방문 여행객</h3><div class="ratio">14%<small>7명</small></div></div>
+        <div class="who">단체·패키지 여행 4명, 아직 제주에 가 본 적 없는 3명</div>
+        <dl>
+          <dt>동행</dt><dd>단체·패키지, 또는 방문 경험 없음</dd>
+          <dt>연령</dt><dd>40대 이상 4명(57%), 30대 2명, 20대 1명</dd>
+          <dt>이동 수단</dt><dd>관광버스 <span class="est">(추정: 단체·패키지 4명 기준, 미방문 3명은 해당 없음)</span></dd>
+          <dt>눈에 띄는 점</dt><dd>스탬프에 "관심 없다" 57%로 유일하게 과반. 대신 오름 보호 기금에 "더 사고 싶어진다" 71%로 가장 높음</dd>
+          <hr>
+          <dt>가장 큰 불편</dt><dd class="pain">라벨 글씨가 작아 읽기 어려움 (2건), 단체 동선에서 살 곳이 없음 (관광버스 기념품점 요청 1건)</dd>
+          <dt>원하는 기능</dt><dd>여행 전 <b>온라인 스토어 미리 주문</b>(2건)과 큰 글씨 보기</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="pnote">그룹별 인원이 7~19명으로 적어서, 경향을 보는 참고 자료로만 쓰세요. 이동 수단은 설문에서 묻지 않아 주관식과 여행 방식으로 추정했습니다. 다음 설문에 "주로 어떻게 이동하나요?(렌터카/대중교통/관광버스 등)" 문항을 넣으면 확인할 수 있습니다.</p>
+  </section>
+
+  <section class="card" id="q-age"><h2><span class="qno">Q1</span>연령대</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>20대 44%, 30대 32%로 목표 고객인 2030이 응답자의 76%입니다.</p>
+      <p>40대 이상도 22%라, 가족 선물용 수요도 함께 고려할 만합니다.</p>
+    </div></section>
+
+  <section class="card" id="q-travel"><h2><span class="qno">Q2</span>제주 여행 방식</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>친구·연인과 38%, 혼자 26%로 개별 여행객이 64%이고, 단체·패키지는 8%에 그칩니다.</p>
+      <p>2인용 세트와 혼자 먹기 좋은 소용량이 이 고객층에 맞는 구성입니다.</p>
+    </div></section>
+
+  <section class="card" id="q-important"><h2><span class="qno">Q3</span>기념품을 고를 때 중요하게 보는 것 (최대 2개)</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>맛·품질과 가격이 각각 38%로 공동 1위이고, 이야기·의미(30%)와 디자인(28%)이 뒤를 잇습니다.</p>
+      <p>오름 이야기를 내세우는 브랜드라도, 맛과 가격으로 먼저 설득해야 합니다.</p>
+    </div></section>
+
+  <section class="card" id="q-existing"><h2><span class="qno">Q4</span>기존 감귤 기념품에 대한 생각</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>"어디서나 비슷해서 식상하다"가 40%로 가장 많고, "만족한다"는 12%뿐입니다.</p>
+      <p>기존 기념품과 다른 제품이 필요하다는 기획의 출발점이 응답으로 확인됩니다.</p>
+    </div></section>
+
+  <section class="card" id="q-product"><h2><span class="qno">Q5</span>가장 사고 싶은 청</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>천혜향 청이 34%로 1위, 한라봉 청 28%, 3종 세트 24% 순이며 감귤 청은 14%로 가장 낮습니다.</p>
+      <p>천혜향 청을 대표 제품으로 앞세우고, 감귤 청은 저당 버전처럼 차별점을 보강해야 합니다.</p>
+    </div></section>
+
+  <section class="card" id="q-design"><h2><span class="qno">Q6</span>로고·패키지 디자인 첫인상 (1~5점)</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>평균 3.9점이고 4~5점이 70%, 1~2점은 12%입니다.</p>
+      <p>디자인 방향은 그대로 유지하고, 낮은 점수의 이유는 다음 설문에서 따로 물어볼 만합니다.</p>
+    </div></section>
+
+  <section class="card" id="q-price"><h2><span class="qno">Q7</span>청 1병(약 250ml)의 적당한 가격</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>1만~1만 5천 원이 50%로 가장 많고, 1만 원 미만까지 합치면 82%가 1만 5천 원 이하를 기대합니다.</p>
+      <p>2만 원 이상은 4%뿐이라, 프리미엄 가격보다 부담 없는 가격대가 맞습니다.</p>
+    </div></section>
+
+  <section class="card" id="q-stamp"><h2><span class="qno">Q8</span>디지털 스탬프 이벤트 참여 의향</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>"꼭 참여" 38%와 "기회가 되면" 44%를 합쳐 82%가 참여 의향을 보였습니다.</p>
+      <p>가장 큰 층이 "기회가 되면"이라, 첫 스탬프 보상처럼 참여 문턱을 낮추는 장치가 필요합니다.</p>
+    </div></section>
+
+  <section class="card" id="q-fund"><h2><span class="qno">Q9</span>오름 보호 기금이 구매에 주는 영향</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>"더 사고 싶어진다" 48%, "조금 긍정적이다" 34%로 82%가 긍정적입니다.</p>
+      <p>기금은 구매 이유가 되므로 라벨에 잘 보이게 하고, 사용 내역을 공개하면 신뢰가 커집니다.</p>
+    </div></section>
+
+  <section class="card" id="q-open"><h2><span class="qno">Q10</span>더 좋아지려면 필요한 것 (주관식)</h2><div class="meta"></div><div class="chart"></div>
+    <div class="analysis">
+      <p>판매처·구매 방법에 대한 의견이 가장 많아, 공항·택배·온라인 등 "어디서 어떻게 사는지"가 가장 큰 관심사입니다.</p>
+      <p>용량·용기, 외국어 안내, 오름 여행 코스, 라벨 디자인에 대한 의견이 그 뒤를 잇습니다.</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <footer>자료: 구글 폼 응답(docs/설문결과.xlsx). 비율은 응답자 수 기준이며, Q3은 복수 응답이라 합계가 100%를 넘습니다.<span class="no-print"> 그래프 위에 마우스를 올리면 값이 보입니다.</span></footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const ROWS = [{"t":46371.696751157404,"age":"40대 이상","travel":"단체·패키지","important":"제주에서만 살 수 있는 희소성","existing":"만족한다","product":"No.02 용눈이오름 천혜향 청","design":4,"price":"1만 원 미만","stamp":"관심 없다","fund":"더 사고 싶어진다","open":"여러 개 사면 박스 포장을 해 주면 좋겠어요."},{"t":46371.696763425927,"age":"40대 이상","travel":"가족과","important":"맛·품질, 가격","existing":"어디서나 비슷해서 식상하다","product":"No.02 용눈이오름 천혜향 청","design":4,"price":"1만 원 미만","stamp":"꼭 참여하겠다","fund":"영향 없다","open":"아이들도 먹을 수 있게 무설탕이나 저당 제품이 있으면 좋겠어요."},{"t":46371.696774421296,"age":"40대 이상","travel":"가족과","important":"가격","existing":"디자인이 아쉽다","product":"3종 세트","design":5,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":null},{"t":46371.69678564815,"age":"20대","travel":"친구·연인과","important":"디자인·패키지, 가격","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":4,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.696797407407,"age":"20대","travel":"친구·연인과","important":"맛·품질, 이야기·의미","existing":"품질이 아쉽다","product":"No.02 용눈이오름 천혜향 청","design":4,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":"시음해 볼 수 있는 팝업 매장이 있으면 좋겠어요."},{"t":46371.696809375004,"age":"20대","travel":"친구·연인과","important":"디자인·패키지","existing":"어디서나 비슷해서 식상하다","product":"3종 세트","design":4,"price":"1만~1만 5천 원","stamp":"기회가 되면 참여하겠다","fund":"영향 없다","open":"공항 면세점에서도 살 수 있으면 좋겠어요."},{"t":46371.696821215279,"age":"20대","travel":"아직 가본 적 없음","important":"디자인·패키지, 제주에서만 살 수 있는 희소성","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":4,"price":"1만 원 미만","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":"제주에 가면 어느 오름부터 가면 좋을지 추천도 같이 해 주세요."},{"t":46371.696832581016,"age":"30대","travel":"가족과","important":"가격, 제주에서만 살 수 있는 희소성","existing":"어디서나 비슷해서 식상하다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"1만 5천~2만 원","stamp":"관심 없다","fund":"조금 긍정적이다","open":null},{"t":46371.69684355324,"age":"30대","travel":"가족과","important":"가격, 맛·품질","existing":"품질이 아쉽다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"영향 없다","open":null},{"t":46371.696856180555,"age":"30대","travel":"친구·연인과","important":"디자인·패키지, 제주에서만 살 수 있는 희소성","existing":"디자인이 아쉽다","product":"No.02 용눈이오름 천혜향 청","design":4,"price":"2만 원 이상","stamp":"기회가 되면 참여하겠다","fund":"조금 긍정적이다","open":"英語や日本語の説明があると嬉しいです。"},{"t":46371.696868831015,"age":"40대 이상","travel":"가족과","important":"맛·품질, 선물하기 좋은지","existing":"어디서나 비슷해서 식상하다","product":"3종 세트","design":4,"price":"1만 5천~2만 원","stamp":"기회가 되면 참여하겠다","fund":"조금 긍정적이다","open":"유리병이 무거워서 가방에 넣기 부담돼요. 가벼운 용기도 있으면 좋겠어요."},{"t":46371.696880868054,"age":"40대 이상","travel":"단체·패키지","important":"선물하기 좋은지, 가격","existing":"어디서나 비슷해서 식상하다","product":"No.02 용눈이오름 천혜향 청","design":4,"price":"1만~1만 5천 원","stamp":"관심 없다","fund":"더 사고 싶어진다","open":"글씨를 크게 써 주시면 좋겠어요."},{"t":46371.69689334491,"age":"40대 이상","travel":"단체·패키지","important":"가격, 맛·품질","existing":"품질이 아쉽다","product":"3종 세트","design":3,"price":"1만 5천~2만 원","stamp":"관심 없다","fund":"더 사고 싶어진다","open":"관광버스가 서는 기념품 가게에서도 팔아 주세요."},{"t":46371.696905821758,"age":"30대","travel":"친구·연인과","important":"제주에서만 살 수 있는 희소성, 맛·품질","existing":"만족한다","product":"3종 세트","design":2,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"커플 세트나 작은 용량 2병 세트가 있으면 좋겠어요."},{"t":46371.696917048612,"age":"20대","travel":"혼자","important":"이야기·의미, 맛·품질","existing":"잘 모르겠다","product":"No.02 용눈이오름 천혜향 청","design":3,"price":"1만~1만 5천 원","stamp":"관심 없다","fund":"더 사고 싶어진다","open":null},{"t":46371.696929525468,"age":"40대 이상","travel":"가족과","important":"가격","existing":"만족한다","product":"3종 세트","design":4,"price":"1만~1만 5천 원","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"마트나 편의점에서도 쉽게 살 수 있으면 좋겠어요."},{"t":46371.696941250004,"age":"30대","travel":"가족과","important":"제주에서만 살 수 있는 희소성, 디자인·패키지","existing":"만족한다","product":"3종 세트","design":4,"price":"1만 5천~2만 원","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.6969546412,"age":"20대","travel":"친구·연인과","important":"맛·품질","existing":"어디서나 비슷해서 식상하다","product":"3종 세트","design":5,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"영향 없다","open":"오름 스탬프 이벤트를 데이트 코스랑 묶어서 알려 주세요."},{"t":46371.696966944444,"age":"20대","travel":"친구·연인과","important":"디자인·패키지, 이야기·의미","existing":"디자인이 아쉽다","product":"No.03 다랑쉬오름 감귤 청","design":2,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":"병 디자인이 예뻐서 사진 찍기 좋으면 무조건 살 것 같아요."},{"t":46371.696978807871,"age":"30대","travel":"친구·연인과","important":"이야기·의미, 가격","existing":"잘 모르겠다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"1만 5천~2만 원","stamp":"기회가 되면 참여하겠다","fund":"조금 긍정적이다","open":null},{"t":46371.696991261575,"age":"30대","travel":"아직 가본 적 없음","important":"제주에서만 살 수 있는 희소성, 맛·품질","existing":"잘 모르겠다","product":"No.02 용눈이오름 천혜향 청","design":3,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":"온라인 스토어에서 먼저 살 수 있으면 좋겠어요."},{"t":46371.697003553243,"age":"20대","travel":"혼자","important":"이야기·의미, 맛·품질","existing":"품질이 아쉽다","product":"3종 세트","design":3,"price":"1만~1만 5천 원","stamp":"관심 없다","fund":"조금 긍정적이다","open":"뚜벅이 여행자라 택배로 집까지 보내 주는 서비스가 있으면 좋겠어요."},{"t":46371.697015821759,"age":"30대","travel":"아직 가본 적 없음","important":"맛·품질, 디자인·패키지","existing":"만족한다","product":"No.03 다랑쉬오름 감귤 청","design":5,"price":"1만~1만 5천 원","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"온라인 스토어에서 먼저 살 수 있으면 좋겠어요."},{"t":46371.697027175927,"age":"40대 이상","travel":"가족과","important":"가격","existing":"디자인이 아쉽다","product":"3종 세트","design":3,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.697039247687,"age":"20대","travel":"친구·연인과","important":"가격, 맛·품질","existing":"잘 모르겠다","product":"No.02 용눈이오름 천혜향 청","design":1,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"가격이 조금만 더 저렴하면 좋겠어요."},{"t":46371.697050937495,"age":"20대","travel":"혼자","important":"맛·품질","existing":"어디서나 비슷해서 식상하다","product":"No.03 다랑쉬오름 감귤 청","design":3,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.697062743056,"age":"20대","travel":"친구·연인과","important":"가격, 선물하기 좋은지","existing":"품질이 아쉽다","product":"No.02 용눈이오름 천혜향 청","design":4,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.697074398151,"age":"10대","travel":"친구·연인과","important":"디자인·패키지, 가격","existing":"만족한다","product":"No.01 새별오름 한라봉 청","design":2,"price":"1만 원 미만","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.6970872338,"age":"40대 이상","travel":"혼자","important":"제주에서만 살 수 있는 희소성, 맛·품질","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":5,"price":"1만~1만 5천 원","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"오름 보호에 얼마가 쓰였는지 공개해 주면 믿음이 갈 것 같아요."},{"t":46371.697101134254,"age":"40대 이상","travel":"혼자","important":"제주에서만 살 수 있는 희소성","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":4,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.697114363429,"age":"20대","travel":"혼자","important":"맛·품질, 이야기·의미","existing":"어디서나 비슷해서 식상하다","product":"No.03 다랑쉬오름 감귤 청","design":5,"price":"1만~1만 5천 원","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"설탕을 줄인 버전이 있으면 사고 싶어요."},{"t":46371.697126793981,"age":"40대 이상","travel":"단체·패키지","important":"디자인·패키지","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":4,"price":"1만~1만 5천 원","stamp":"관심 없다","fund":"영향 없다","open":"글씨를 크게 써 주시면 좋겠어요."},{"t":46371.697138298608,"age":"30대","travel":"친구·연인과","important":"디자인·패키지, 선물하기 좋은지","existing":"어디서나 비슷해서 식상하다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"1만 원 미만","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":null},{"t":46371.697149976855,"age":"20대","travel":"친구·연인과","important":"선물하기 좋은지, 디자인·패키지","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":3,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"더 사고 싶어진다","open":null},{"t":46371.697162337965,"age":"20대","travel":"친구·연인과","important":"이야기·의미, 디자인·패키지","existing":"디자인이 아쉽다","product":"No.03 다랑쉬오름 감귤 청","design":4,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":"한라봉 청으로 만든 에이드 메뉴도 같이 팔아 주세요."},{"t":46371.697174490742,"age":"30대","travel":"혼자","important":"선물하기 좋은지, 이야기·의미","existing":"어디서나 비슷해서 식상하다","product":"No.03 다랑쉬오름 감귤 청","design":5,"price":"1만 5천~2만 원","stamp":"기회가 되면 참여하겠다","fund":"영향 없다","open":null},{"t":46371.697186504629,"age":"20대","travel":"친구·연인과","important":"이야기·의미, 가격","existing":"잘 모르겠다","product":"No.01 새별오름 한라봉 청","design":1,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"영향 없다","open":null},{"t":46371.697198969909,"age":"20대","travel":"친구·연인과","important":"제주에서만 살 수 있는 희소성, 이야기·의미","existing":"어디서나 비슷해서 식상하다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"1만~1만 5천 원","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"공항 면세점에서도 살 수 있으면 좋겠어요."},{"t":46371.697211527775,"age":"30대","travel":"혼자","important":"맛·품질, 이야기·의미","existing":"품질이 아쉽다","product":"No.01 새별오름 한라봉 청","design":4,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"혼자 먹기엔 250ml가 많아서 100ml 소용량이 있으면 좋겠어요."},{"t":46371.69722454861,"age":"30대","travel":"가족과","important":"가격","existing":"디자인이 아쉽다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"2만 원 이상","stamp":"기회가 되면 참여하겠다","fund":"영향 없다","open":"아이들과 함께하는 오름 스탬프 투어였으면 좋겠어요."},{"t":46371.697237222223,"age":"30대","travel":"혼자","important":"선물하기 좋은지, 디자인·패키지","existing":"잘 모르겠다","product":"No.01 새별오름 한라봉 청","design":4,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":"希望有中文说明，也可以用支付宝付款。"},{"t":46371.697248761571,"age":"20대","travel":"친구·연인과","important":"이야기·의미, 제주에서만 살 수 있는 희소성","existing":"디자인이 아쉽다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"영향 없다","open":null},{"t":46371.697260891204,"age":"20대","travel":"혼자","important":"가격, 선물하기 좋은지","existing":"잘 모르겠다","product":"No.02 용눈이오름 천혜향 청","design":5,"price":"1만 5천~2만 원","stamp":"기회가 되면 참여하겠다","fund":"조금 긍정적이다","open":"The stamp event sounds fun, but the app should support English."},{"t":46371.697273148151,"age":"20대","travel":"혼자","important":"이야기·의미, 맛·품질","existing":"어디서나 비슷해서 식상하다","product":"No.03 다랑쉬오름 감귤 청","design":4,"price":"1만 원 미만","stamp":"관심 없다","fund":"조금 긍정적이다","open":"오름마다 얽힌 이야기를 라벨 뒷면에 적어 주면 좋겠어요."},{"t":46371.697286736111,"age":"20대","travel":"친구·연인과","important":"이야기·의미, 디자인·패키지","existing":"잘 모르겠다","product":"3종 세트","design":5,"price":"1만 원 미만","stamp":"관심 없다","fund":"조금 긍정적이다","open":"공항 면세점에서도 살 수 있으면 좋겠어요."},{"t":46371.697298900464,"age":"30대","travel":"가족과","important":"맛·품질, 가격","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":3,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":"친척들 선물용으로 3종 세트를 여러 개 사면 할인해 주세요."},{"t":46371.69731116898,"age":"20대","travel":"친구·연인과","important":"선물하기 좋은지, 맛·품질","existing":"품질이 아쉽다","product":"3종 세트","design":2,"price":"1만 원 미만","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"오름 스탬프 이벤트를 데이트 코스랑 묶어서 알려 주세요."},{"t":46371.697323495369,"age":"30대","travel":"혼자","important":"가격, 제주에서만 살 수 있는 희소성","existing":"디자인이 아쉽다","product":"No.01 새별오름 한라봉 청","design":3,"price":"1만~1만 5천 원","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":"뚜벅이 여행자라 택배로 집까지 보내 주는 서비스가 있으면 좋겠어요."},{"t":46371.697335300923,"age":"20대","travel":"혼자","important":"이야기·의미","existing":"어디서나 비슷해서 식상하다","product":"No.01 새별오름 한라봉 청","design":4,"price":"1만 원 미만","stamp":"꼭 참여하겠다","fund":"조금 긍정적이다","open":"라벨에 영어 설명이 있으면 좋겠어요. 외국 친구 선물로 사고 싶어요."},{"t":46371.697347569439,"age":"30대","travel":"가족과","important":"가격, 제주에서만 살 수 있는 희소성","existing":"품질이 아쉽다","product":"No.01 새별오름 한라봉 청","design":5,"price":"1만~1만 5천 원","stamp":"기회가 되면 참여하겠다","fund":"더 사고 싶어진다","open":"유리병이 무거워서 가방에 넣기 부담돼요. 가벼운 용기도 있으면 좋겠어요."}];
+const N = ROWS.length;
+const NS = 'http://www.w3.org/2000/svg';
+const pct = v => Math.round(v / N * 100);
+const tip = document.getElementById('tip');
+/* 인쇄할 때는 A4 본문 폭(약 660px)에 맞춰 그래프를 다시 그림 */
+let PRINT_W = 0;
+const chartW = box => PRINT_W || Math.max(300, box.clientWidth);
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function hover(node, text) {
+  node.addEventListener('mousemove', ev => {
+    tip.textContent = text; tip.style.opacity = 1;
+    tip.style.left = (ev.clientX + 12) + 'px'; tip.style.top = (ev.clientY + 12) + 'px';
+  });
+  node.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+}
+function count(key, order) {
+  const m = new Map(order ? order.map(o => [o, 0]) : []);
+  ROWS.forEach(r => { const v = r[key]; if (v !== null && v !== '') m.set(v, (m.get(v) || 0) + 1); });
+  return [...m].map(([label, value]) => ({ label, value }));
+}
+function sortDesc(items) { return items.slice().sort((a, b) => b.value - a.value); }
+function fmt(v, base) { return `${v}명 (${Math.round(v / (base || N) * 100)}%)`; }
+function table(card, items, head, base) {
+  const d = document.createElement('details'); d.className = 'tbl';
+  d.innerHTML = `<summary>표로 보기</summary><table><tr><th>${head}</th><th>응답 수</th><th>비율</th></tr>` +
+    items.map(i => `<tr><td>${i.label}</td><td>${i.value}</td><td>${Math.round(i.value / (base || N) * 100)}%</td></tr>`).join('') + '</table>';
+  card.querySelector('.chart').after(d);
+}
+function meta(card, text) { card.querySelector('.meta').textContent = text; }
+
+/* 가로 막대: 항목 비교 */
+function hbar(id, items, opts = {}) {
+  const card = document.getElementById(id), box = card.querySelector('.chart');
+  const W = chartW(box), compact = W < 600;
+  const labelW = compact ? 0 : (opts.labelW || 230), valW = 96, barH = 18;
+  const rowH = compact ? 50 : 34, barTop = compact ? 24 : (rowH - barH) / 2;
+  const H = items.length * rowH;
+  const max = Math.max(...items.map(i => i.value));
+  const plotW = W - labelW - valW;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': card.querySelector('h2').textContent });
+  items.forEach((it, i) => {
+    const y = i * rowH + barTop;
+    const w = Math.max(2, it.value / max * plotW);
+    const lab = compact
+      ? el('text', { x: 0, y: i * rowH + 15 }, svg)
+      : el('text', { x: labelW - 12, y: y + barH / 2 + 4.5, 'text-anchor': 'end' }, svg);
+    lab.textContent = it.label;
+    el('rect', { x: labelW, y, width: plotW, height: barH, fill: 'transparent' }, svg);
+    const bar = el('path', { d: roundRight(labelW, y, w, barH, 4), fill: opts.color || 'var(--series-1)' }, svg);
+    const val = el('text', { x: labelW + w + 8, y: y + barH / 2 + 4.5, class: 'sub' }, svg); val.textContent = fmt(it.value, opts.base);
+    const hit = el('rect', { x: 0, y: i * rowH, width: W, height: rowH, fill: 'transparent', class: 'hit' }, svg);
+    hover(hit, `${it.label}: ${fmt(it.value, opts.base)}`);
+  });
+  box.appendChild(svg);
+  table(card, items, opts.head || '응답', opts.base);
+}
+function roundRight(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  return `M${x},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${x} Z`;
+}
+function roundTop(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h);
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+
+/* 세로 막대: 순서가 있는 구간·점수 */
+function vbar(id, items, opts = {}) {
+  const card = document.getElementById(id), box = card.querySelector('.chart');
+  const W = chartW(box), H = 260, top = 28, bottom = 40, left = 8;
+  const plotH = H - top - bottom, slot = (W - left * 2) / items.length, bw = Math.min(88, slot * 0.5);
+  const max = Math.max(...items.map(i => i.value));
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': card.querySelector('h2').textContent });
+  el('line', { x1: left, x2: W - left, y1: top + plotH, y2: top + plotH, stroke: 'var(--grid)', 'stroke-width': 1 }, svg);
+  items.forEach((it, i) => {
+    const cx = left + slot * i + slot / 2, h = Math.max(2, it.value / max * plotH), y = top + plotH - h;
+    el('path', { d: roundTop(cx - bw / 2, y, bw, h, 4), fill: (opts.colorOf && opts.colorOf(it)) || 'var(--series-1)' }, svg);
+    const v = el('text', { x: cx, y: y - 8, 'text-anchor': 'middle', class: 'sub' }, svg); v.textContent = fmt(it.value);
+    const l = el('text', { x: cx, y: top + plotH + 24, 'text-anchor': 'middle' }, svg); l.textContent = it.label;
+    const hit = el('rect', { x: cx - slot / 2, y: top - 20, width: slot, height: plotH + 20, fill: 'transparent', class: 'hit' }, svg);
+    hover(hit, `${it.label}: ${fmt(it.value)}`);
+  });
+  box.appendChild(svg);
+  table(card, items, opts.head || '응답');
+}
+
+/* 도넛: 전체 중 비중 */
+function donut(id, items, opts = {}) {
+  const card = document.getElementById(id), box = card.querySelector('.chart');
+  const colors = ['var(--cat-1)', 'var(--cat-2)', 'var(--cat-3)', 'var(--cat-4)', 'var(--cat-5)'];
+  const row = document.createElement('div'); row.className = 'donut-row';
+  const S = 220, R = 100, r = 62, c = S / 2;
+  const svg = el('svg', { viewBox: `0 0 ${S} ${S}`, role: 'img', 'aria-label': card.querySelector('h2').textContent });
+  let a0 = -Math.PI / 2;
+  items.forEach((it, i) => {
+    const a1 = a0 + it.value / N * Math.PI * 2;
+    const large = a1 - a0 > Math.PI ? 1 : 0;
+    const p = (rad, ang) => `${c + rad * Math.cos(ang)},${c + rad * Math.sin(ang)}`;
+    const d = `M${p(R, a0)} A${R},${R} 0 ${large} 1 ${p(R, a1)} L${p(r, a1)} A${r},${r} 0 ${large} 0 ${p(r, a0)} Z`;
+    const seg = el('path', { d, fill: colors[i], stroke: 'var(--surface-1)', 'stroke-width': 2, class: 'hit' }, svg);
+    hover(seg, `${it.label}: ${fmt(it.value)}`);
+    a0 = a1;
+  });
+  const t1 = el('text', { x: c, y: c - 2, 'text-anchor': 'middle', style: 'font-size:26px;font-weight:700' }, svg); t1.textContent = N + '명';
+  const t2 = el('text', { x: c, y: c + 20, 'text-anchor': 'middle', class: 'sub' }, svg); t2.textContent = '전체 응답';
+  const lg = document.createElement('div'); lg.className = 'legend';
+  lg.innerHTML = items.map((it, i) => `<div><span class="sw" style="background:${colors[i]}"></span>${it.label}<span class="v">${fmt(it.value)}</span></div>`).join('');
+  row.append(svg, lg); box.appendChild(row);
+  table(card, items, opts.head || '응답');
+}
+
+/* 100% 누적 막대: 의향의 강도 */
+function stack(id, items, colors) {
+  const card = document.getElementById(id), box = card.querySelector('.chart');
+  const W = chartW(box), H = 44, gap = 2;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': card.querySelector('h2').textContent });
+  let x = 0;
+  items.forEach((it, i) => {
+    const w = it.value / N * W;
+    const seg = el('rect', { x: x + (i ? gap / 2 : 0), y: 0, width: Math.max(1, w - (i ? gap / 2 : 0) - (i < items.length - 1 ? gap / 2 : 0)), height: H, rx: 4, fill: colors[i], class: 'hit' }, svg);
+    hover(seg, `${it.label}: ${fmt(it.value)}`);
+    if (w > 70) {
+      const t = el('text', { x: x + w / 2, y: H / 2 + 5, 'text-anchor': 'middle', style: `font-weight:700;fill:${i === items.length - 1 ? 'var(--text-primary)' : '#ffffff'}` }, svg);
+      t.textContent = pct(it.value) + '%';
+    }
+    x += w;
+  });
+  box.appendChild(svg);
+  const lg = document.createElement('div'); lg.className = 'legend';
+  lg.innerHTML = items.map((it, i) => `<div><span class="sw" style="background:${colors[i]}"></span>${it.label}<span class="v">${fmt(it.value)}</span></div>`).join('');
+  box.appendChild(lg);
+  table(card, items, '응답');
+}
+
+/* ---------- 요약 ---------- */
+(function () {
+  const ts = ROWS.map(r => r.t).filter(Boolean);
+  const d = new Date(Date.UTC(1899, 11, 30) + Math.min(...ts) * 86400000);
+  const date = `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`;
+  const openN = ROWS.filter(r => r.open).length;
+  document.getElementById('summary-line').textContent =
+    `구글 폼 응답 ${N}명 · 객관식 9문항 + 주관식 1문항(응답 ${openN}명) · 수집일 ${date}`;
+  const young = ROWS.filter(r => r.age === '20대' || r.age === '30대').length;
+  const avg = ROWS.reduce((s, r) => s + r.design, 0) / N;
+  const stampYes = ROWS.filter(r => r.stamp !== '관심 없다').length;
+  const fundYes = ROWS.filter(r => r.fund !== '영향 없다').length;
+  const k = [[N + '명', '전체 응답자'], [pct(young) + '%', '2030 응답자 비율'], [avg.toFixed(1) + '점', '디자인 첫인상 평균 (5점 만점)'], [pct(stampYes) + '%', '스탬프 이벤트 참여 의향']];
+  document.getElementById('kpis').innerHTML = k.map(([n, l]) => `<div class="kpi"><div class="num">${n}</div><div class="lab">${l}</div></div>`).join('');
+})();
+
+/* ---------- 문항별 그래프 (화면 폭에 맞춰 다시 그림) ---------- */
+function renderAll() {
+document.querySelectorAll('.card .chart').forEach(b => { b.innerHTML = ''; });
+document.querySelectorAll('details.tbl').forEach(d => d.remove());
+(function () {
+  const SEG = { '혼자': '혼자 걷는 뚜벅이 연구원', '친구·연인과': '데이트 코스 수집가', '가족과': '가족 선물 담당', '단체·패키지': '단체·첫 방문 여행객', '아직 가본 적 없음': '단체·첫 방문 여행객' };
+  const order = ['혼자 걷는 뚜벅이 연구원', '데이트 코스 수집가', '가족 선물 담당', '단체·첫 방문 여행객'];
+  const items = order.map(label => ({ label, value: ROWS.filter(r => SEG[r.travel] === label).length }));
+  stack('q-persona', items, ['var(--cat-1)', 'var(--cat-2)', 'var(--cat-3)', 'var(--cat-4)']);
+})();
+donut('q-age', count('age', ['10대', '20대', '30대', '40대 이상']), { head: '연령대' });
+meta(document.getElementById('q-age'), `응답 ${N}명 · 원형 그래프`);
+
+hbar('q-travel', sortDesc(count('travel')), { head: '여행 방식' });
+meta(document.getElementById('q-travel'), `응답 ${N}명 · 많은 순`);
+
+(function () {
+  const m = new Map();
+  ROWS.forEach(r => (r.important || '').split(/,\s*/).filter(Boolean).forEach(v => m.set(v, (m.get(v) || 0) + 1)));
+  const items = sortDesc([...m].map(([label, value]) => ({ label, value })));
+  const picks = [...m.values()].reduce((a, b) => a + b, 0);
+  hbar('q-important', items, { head: '항목', labelW: 250 });
+  meta(document.getElementById('q-important'), `응답 ${N}명 · 선택 ${picks}개 (복수 응답, 비율은 응답자 대비)`);
+})();
+
+hbar('q-existing', sortDesc(count('existing')), { head: '생각', labelW: 250 });
+meta(document.getElementById('q-existing'), `응답 ${N}명 · 많은 순`);
+
+donut('q-product', sortDesc(count('product')), { head: '제품' });
+meta(document.getElementById('q-product'), `응답 ${N}명 · 원형 그래프`);
+
+(function () {
+  const items = count('design', [1, 2, 3, 4, 5]).map(i => ({ label: i.label + '점', value: i.value }));
+  vbar('q-design', items, { head: '점수', colorOf: it => (parseInt(it.label) >= 4 ? 'var(--series-1)' : 'var(--ord-none)') });
+  const avg = ROWS.reduce((s, r) => s + r.design, 0) / N;
+  meta(document.getElementById('q-design'), `응답 ${N}명 · 평균 ${avg.toFixed(2)}점 · 파란색이 4~5점`);
+})();
+
+vbar('q-price', count('price', ['1만 원 미만', '1만~1만 5천 원', '1만 5천~2만 원', '2만 원 이상']), { head: '가격대' });
+meta(document.getElementById('q-price'), `응답 ${N}명 · 낮은 가격부터`);
+
+stack('q-stamp', count('stamp', ['꼭 참여하겠다', '기회가 되면 참여하겠다', '관심 없다']), ['var(--ord-strong)', 'var(--ord-mid)', 'var(--ord-none)']);
+meta(document.getElementById('q-stamp'), `응답 ${N}명 · 의향이 강한 순`);
+
+stack('q-fund', count('fund', ['더 사고 싶어진다', '조금 긍정적이다', '영향 없다']), ['var(--ord-strong)', 'var(--ord-mid)', 'var(--ord-none)']);
+meta(document.getElementById('q-fund'), `응답 ${N}명 · 영향이 큰 순`);
+
+/* ---------- 주관식: 비슷한 의견끼리 묶기 ---------- */
+(function () {
+  const RULES = [
+    ['외국어 안내', /영어|English|英語|日本語|中文/],
+    ['판매처·구매 방법', /면세점|기념품 가게|마트|편의점|온라인 스토어|택배/],
+    ['저당·무설탕 제품', /설탕/],
+    ['용량·용기', /유리병|용량|\d+ml/],
+    ['오름 여행·스탬프 코스', /오름부터|데이트|스탬프 투어/],
+    ['가격·세트 할인·포장', /박스 포장|저렴|할인/],
+    ['라벨·병 디자인', /글씨|병 디자인|라벨 뒷면/],
+    ['시음·체험 메뉴', /시음|에이드/],
+    ['오름 보호 기금 공개', /오름 보호/],
+  ];
+  const groups = new Map();
+  ROWS.map(r => r.open).filter(Boolean).forEach(t => {
+    const hit = RULES.find(([, re]) => re.test(t));
+    const g = hit ? hit[0] : '기타';
+    if (!groups.has(g)) groups.set(g, new Map());
+    const m = groups.get(g); m.set(t, (m.get(t) || 0) + 1);
+  });
+  const list = [...groups].map(([name, m]) => ({ name, m, total: [...m.values()].reduce((a, b) => a + b, 0) }))
+    .sort((a, b) => b.total - a.total);
+  const openN = list.reduce((s, g) => s + g.total, 0);
+  hbar('q-open', list.map(g => ({ label: g.name, value: g.total })), { head: '의견 묶음', base: openN, labelW: 230 });
+  meta(document.getElementById('q-open'), `주관식 응답 ${openN}명 · 비슷한 의견끼리 묶어 많은 순 · 비율은 주관식 응답자 대비`);
+  document.getElementById('groups').innerHTML = list.map(g =>
+    `<div class="group"><h3>${g.name}<span class="c">${g.total}건</span></h3><ul>` +
+    [...g.m].sort((a, b) => b[1] - a[1]).map(([t, c]) => `<li>${t}${c > 1 ? `<span class="dup">× ${c}명</span>` : ''}</li>`).join('') +
+    '</ul></div>').join('');
+})();
+}
+renderAll();
+addEventListener('beforeprint', () => { PRINT_W = 660; renderAll(); });
+addEventListener('afterprint', () => { PRINT_W = 0; renderAll(); });
+document.getElementById('print-btn').addEventListener('click', () => window.print());
+let resizeTimer, lastW = innerWidth;
+addEventListener('resize', () => {
+  if (PRINT_W || innerWidth === lastW) return;
+  lastW = innerWidth; clearTimeout(resizeTimer); resizeTimer = setTimeout(renderAll, 150);
+});
+</script>
+</body>
+</html>
