@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 감귤연구소 · 앱 콘셉트 보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4E4; --paper:#FFFBF2; --ink:#2E2E2E; --sub:#5F574D;
+    --orange:#B85A0E;      /* 바탕용: 주요 버튼, QR, 도장에만 */
+    --orange-ink:#9E4C0A;  /* 글자용 진한 주황 (크림 위 5.5:1) */
+    --green:#3F6B44; --line:#E6D9BD;
+    --serif:"Gowun Batang","Batang","바탕",serif;
+    --sans:"IBM Plex Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    --mono:"IBM Plex Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--cream);color:var(--ink);font:16px/1.5 var(--sans);
+    background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(63,107,68,.06) 31px 32px)}
+  .board{max-width:1280px;margin:0 auto;padding:12px 28px 12px;display:grid;gap:10px;
+    grid-template-columns:1fr}
+  .r2{display:grid;gap:10px;grid-template-columns:.9fr 1.2fr 1.05fr}
+  .r3{display:grid;gap:10px;grid-template-columns:1fr 1.1fr}
+  .mono{font-family:var(--mono);letter-spacing:.04em}
+  h2{font:700 12px/1 var(--mono);letter-spacing:.12em;color:var(--ink);margin-bottom:10px}
+  h2 span{color:var(--sub);font-weight:500}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+  .label{font-size:12px;color:var(--sub);margin:0 0 5px}
+
+  /* 공통 포커스: 키보드로 고르면 초록 테두리 */
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+  /* ── 머리: 콘셉트 이름 + 대표 도장 ── */
+  header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;
+    border-bottom:2px solid var(--ink);padding-bottom:8px}
+  .eyebrow{font-size:12px;color:var(--sub)}
+  header h1{font:700 32px/1.15 var(--serif);margin:2px 0 2px}
+  header p{font:400 18px/1.4 var(--serif)}
+  header p b{color:var(--green)}
+  .kw{margin-top:4px;display:flex;gap:14px;font:700 15px var(--serif);color:var(--green)}
+  .kw span::before{content:"# ";color:var(--sub);font-weight:400}
+
+  .hero{display:flex;align-items:center;gap:14px;cursor:pointer;background:none;border:0;padding:2px;text-align:left;font:inherit;color:inherit}
+  .seal{width:96px;height:96px;flex:none;transform:rotate(-12deg)}
+  .seal svg{width:100%;height:100%;overflow:visible}
+  .hero.go .seal{animation:stamp .5s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes stamp{0%{transform:rotate(-4deg) scale(1.7);opacity:0}60%{opacity:1}100%{transform:rotate(-12deg) scale(1)}}
+  @media (prefers-reduced-motion:reduce){.hero.go .seal{animation:none}}
+  .prog{font-size:15px;line-height:1.45}
+  .prog b{font:700 20px var(--mono)}
+  .prog .top{display:flex;align-items:center;gap:10px}
+  .dots{display:flex;gap:6px}
+  .dots i{width:20px;height:20px;border-radius:50%;border:2px dashed var(--sub)}
+  .dots i.f{background:var(--green);border:0}
+  .prog small{font-size:12px;color:var(--sub)}
+
+  /* ── 색 ── */
+  .color{display:flex;flex-direction:column}
+  .sws{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .sw{display:flex;flex-direction:column;gap:3px}
+  .chip{width:100%;height:24px;border-radius:7px;border:1px solid rgba(0,0,0,.08)}
+  .sw b{font-size:14px}
+  .sw .mono{font-size:11px;color:var(--sub);font-weight:500}
+  .sw small{color:var(--sub);font-size:13px;line-height:1.35}
+  .ratio{display:flex;height:12px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .fonts{margin-top:auto;padding-top:6px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.45}
+  .fonts .s{font:400 17px var(--serif);color:var(--ink);display:block}
+
+  /* ── 버튼 ── */
+  .btn{}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+  button{font:700 16px var(--sans);border-radius:12px;padding:0 16px;min-height:48px;cursor:pointer;border:0;transition:transform .08s,background .15s}
+  button:active{transform:scale(.97)}
+  .b-main{background:var(--orange);color:#fff}
+  .b-main:hover{background:#9E4C0A}
+  .b-sub{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+  .b-sub:hover{background:#F3EAD6}
+  .b-text{background:none;color:var(--green);padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+  .chips button{font-weight:500;font-size:15px;min-height:44px;padding:0 12px;border-radius:99px;background:var(--paper);border:1.5px solid #CDBD9C;color:var(--ink)}
+  .chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .chips button[aria-pressed="true"]::before{content:"✓ "}
+  .tabbar{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:22px;overflow:visible}
+  .tabbar button{background:none;border-radius:12px;min-height:60px;padding:6px 4px;font:500 14px var(--sans);color:var(--sub);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+  .tabbar button svg{width:22px;height:22px}
+  .tabbar button[aria-current="page"]{color:var(--green);font-weight:700}
+  .tabbar .qr span.c{width:58px;height:58px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;
+    margin-top:-30px;box-shadow:0 3px 0 #8C4409}
+  .tabbar .qr span.c svg{width:26px;height:26px}
+
+  /* ── 카드 ── */
+  .card{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card h2{grid-column:1/-1;margin-bottom:0}
+  .c{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+  .c .no{font:500 14px var(--mono);color:var(--ink);letter-spacing:.06em}
+  .c h3{font:700 21px/1.2 var(--serif);margin:2px 0}
+  .c .en{font-size:15px;color:var(--sub)}
+  .c svg.sil{display:block;width:100%;height:34px;margin:6px 0 4px}
+  .c .wx{font-size:15px;color:var(--green);font-weight:500}
+  .stock{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .stock span{font-size:15px;border-radius:8px;padding:3px 10px;background:var(--paper);border:1px solid var(--line)}
+  .stock .zero{color:var(--sub);background:#EFE7D6;border-style:dashed}
+  .stock .zero b{font-weight:700;margin-left:4px}
+  .near{margin-top:8px;font-size:15px;border-top:1px dashed var(--line);padding-top:6px}
+  .near b{color:var(--green)}
+  .pin{position:absolute;top:12px;right:12px;font-size:13px;background:var(--green);color:#fff;border-radius:99px;padding:2px 9px}
+
+  /* ── 문구 ── */
+  .copy{display:flex;flex-direction:column;gap:7px}
+  .memo{background:var(--cream);border-left:4px solid var(--ink);border-radius:0 10px 10px 0;padding:7px 12px}
+  .memo .where{font-size:12px;color:var(--sub);float:right;margin-left:8px;line-height:24px}
+  .memo .lab{font:700 17px/1.35 var(--serif);color:var(--ink)}
+  .memo .easy{font-size:16px}
+  .memo.g{border-color:var(--green)}
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+  .dd div{border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.45}
+  .dd .yes{background:#EAF1E8;border:1px solid #C9DBC5}
+  .dd .no{background:#F1ECE3;border:1px solid #DDD3C2}
+  .dd b{display:block;font-size:12px;margin-bottom:2px}
+  .dd .yes b{color:var(--green)} .dd .no b{color:var(--ink)}
+
+  /* ── 빈 화면 · 오류 ── */
+  .state{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .state h2{grid-column:1/-1;margin-bottom:0}
+  .st{background:var(--cream);border:1px dashed #CDBD9C;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+  .st .t{display:flex;gap:6px;align-items:center;font:700 15px/1.3 var(--serif)}
+  .st .t svg{width:18px;height:18px;flex:none}
+  .st p{font-size:14px;line-height:1.4;color:var(--ink)}
+  .st button{min-height:44px;font-size:14px;padding:0 12px;margin-top:auto;align-self:flex-start}
+  .st .ip{display:flex;gap:6px;margin-top:auto}
+  .st .ip span{flex:1;min-height:44px;border:1.5px solid #CDBD9C;border-radius:10px;background:var(--paper);display:flex;align-items:center;padding:0 10px;font:500 15px var(--mono);color:var(--sub)}
+  .st .mini{display:flex;gap:5px}
+  .st .mini i{width:16px;height:16px;border-radius:50%;border:2px dashed var(--sub)}
+
+  footer{grid-column:1/-1;font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+  footer a{color:var(--green)}
+
+  @media (max-width:1000px){
+    .r2,.r3{grid-template-columns:1fr}
+    header{grid-template-columns:1fr}
+    .card{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<!-- 도장 잉크 번짐 질감 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="speck"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</svg>
+
+<main class="board">
+
+  <header>
+    <div>
+      <div class="eyebrow mono">OREUM CITRUS LAB · 앱 「연구 노트」 콘셉트 보드</div>
+      <h1>걸으며 모으는 연구</h1>
+      <p>오름을 걸으며 도장을 모으고, 그 맛을 청으로 가져가는 <b>견습 연구원 노트</b></p>
+      <div class="kw" aria-label="분위기 키워드"><span>기록</span><span>탐사</span><span>따뜻함</span></div>
+    </div>
+    <button class="hero" id="hero" type="button" aria-label="도장 찍히는 모습 다시 보기">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <g filter="url(#ink)"><g filter="url(#speck)" fill="none" stroke="#B85A0E">
+            <circle cx="60" cy="60" r="55" stroke-width="5"/>
+            <circle cx="60" cy="60" r="46" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M22 78 C36 78 40 64 52 62 C62 60 64 52 74 52 C86 52 90 70 98 78" stroke-width="2.5"/>
+            <text x="60" y="44" text-anchor="middle" fill="#B85A0E" stroke="none" font-family="IBM Plex Mono,Consolas,monospace" font-weight="500" font-size="13">No.02</text>
+            <text x="60" y="100" text-anchor="middle" fill="#B85A0E" stroke="none" font-family="Gowun Batang,Batang,serif" font-weight="700" font-size="17">연구 완료</text>
+          </g></g>
+        </svg>
+      </div>
+      <div class="prog">
+        <div class="top"><b>1 / 3</b><div class="dots" aria-hidden="true"><i class="f"></i><i></i><i></i></div></div>
+        2곳 더 모으면 연구원 배지 + 청 할인<br><small>눌러서 도장 다시 찍기</small>
+      </div>
+    </button>
+  </header>
+
+  <div class="r2">
+  <!-- 색 -->
+  <section class="panel color">
+    <h2>COLOR <span>· 색 4개</span></h2>
+    <div class="sws">
+      <div class="sw"><div class="chip" style="background:#FBF4E4"></div>
+        <b>크림 종이 <span class="mono">#FBF4E4</span></b><small>모든 화면의 바탕</small></div>
+      <div class="sw"><div class="chip" style="background:#2E2E2E"></div>
+        <b>먹색 <span class="mono">#2E2E2E</span></b><small>글자, 보조 버튼, 오류 표시</small></div>
+      <div class="sw"><div class="chip" style="background:#B85A0E"></div>
+        <b>감귤 주황 <span class="mono">#B85A0E</span></b><small>주요 버튼·QR·도장에만. 글자는 진한 주황 #9E4C0A</small></div>
+      <div class="sw"><div class="chip" style="background:#3F6B44"></div>
+        <b>오름 초록 <span class="mono">#3F6B44</span></b><small>실루엣, 날씨, 고른 칩, 진행</small></div>
+    </div>
+    <div class="label" style="margin-top:8px">쓰는 비율 (바탕 · 글자 · 초록 · 주황)</div>
+    <div class="ratio"><i style="flex:62;background:#FBF4E4"></i><i style="flex:22;background:#2E2E2E"></i><i style="flex:10;background:#3F6B44"></i><i style="flex:6;background:#B85A0E"></i></div>
+    <div class="fonts" style="margin-top:8px">
+      <span class="s">고운바탕 · 제목과 연구소 말</span>
+      IBM Plex Sans KR · 본문과 버튼 (앱 정보 15px 이상)<br>
+      <span class="mono">IBM PLEX MONO · NO.02 연구 번호</span>
+    </div>
+  </section>
+
+  <!-- 버튼 -->
+  <section class="panel btn">
+    <h2>BUTTON <span>· 버튼 (누르는 곳 44px 이상)</span></h2>
+    <div class="label">주요 (주황, 한 화면에 하나) · 보조 · 글자 버튼</div>
+    <div class="row">
+      <button class="b-main" type="button">오늘 일정에 담기</button>
+      <button class="b-sub" type="button">코스에 넣기</button>
+      <button class="b-text" type="button">입구 번호 입력</button>
+    </div>
+    <div class="label">누구와 가요? (눌러 보세요 · 고르면 초록 + ✓)</div>
+    <div class="row chips" id="chips">
+      <button type="button" aria-pressed="true">데이트</button><button type="button" aria-pressed="false">아이와 함께</button><button type="button" aria-pressed="false">혼자 걷기</button><button type="button" aria-pressed="false">비 오는 날</button>
+    </div>
+    <div class="label">아래 탭 바 (칸 전체를 누를 수 있음)</div>
+    <nav class="tabbar" id="tabbar" aria-label="아래 탭 바">
+      <button type="button" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 19 C6 19 7 11 11 10 C14 9 15 6 17 6 C20 6 21 13 22 19Z"/></svg>코스</button>
+      <button type="button" class="qr" aria-label="QR 스탬프 찍기">
+        <span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span>스탬프</button>
+      <button type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>사기·받기</button>
+    </nav>
+  </section>
+
+  <!-- 문구 -->
+  <section class="panel copy">
+    <h2>COPY <span>· 제목은 연구소 말, 안내는 짧은 해요체</span></h2>
+    <div class="memo"><div class="where">처음 열었을 때</div>
+      <div class="lab">견습 연구원 등록 완료</div>
+      <div class="easy">오늘 걸을 오름을 골라 볼까요?</div></div>
+    <div class="memo g"><div class="where">1 코스 · 날씨 한 줄</div>
+      <div class="lab">오늘의 탐사 코스</div>
+      <div class="easy">오후엔 비가 그쳐요. 천천히 걸어요.</div></div>
+    <div class="memo"><div class="where">3 QR 스탬프 · 찍은 뒤</div>
+      <div class="lab">연구 No.02 용눈이오름 · 연구 완료</div>
+      <div class="easy">판매처에서 이 화면을 보여 주면 스티커를 받아요.</div></div>
+    <div class="dd">
+      <div class="yes"><b>이렇게</b>“택배로 보낼까요?”</div>
+      <div class="no"><b>이렇게는 쓰지 않아요</b>“금일 탐사 기상: 흐림”</div>
+    </div>
+  </section>
+  </div>
+
+  <div class="r3">
+  <!-- 카드 -->
+  <section class="panel card">
+    <h2>CARD <span>· 카드</span></h2>
+    <div class="c">
+      <div class="no">NO.02 · 연구 대상</div>
+      <h3>용눈이오름</h3>
+      <div class="en">Yongnuni Oreum · 걷기 30분 · 도장 있음</div>
+      <svg class="sil" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 33 C30 33 40 16 62 14 C80 12 86 4 104 4 C124 4 132 19 150 21 C170 23 180 33 200 33" fill="none" stroke="#3F6B44" stroke-width="2.5"/>
+      </svg>
+      <div class="wx">오후엔 비가 그쳐요. 길이 미끄러우니 천천히 걸어요.</div>
+    </div>
+    <div class="c">
+      <span class="pin">위에 고정</span>
+      <div class="no">판매처</div>
+      <h3>제주공항 면세점</h3>
+      <div class="en">국내선 3층 · 06:30–21:00</div>
+      <div class="stock"><span>한라봉 5</span><span class="zero">천혜향<b>품절</b></span><span>저당 감귤 2</span></div>
+      <div class="near">천혜향 가장 가까운 재고: <b>공항 앞 제휴 카페 3병</b> · 1.2km</div>
+    </div>
+  </section>
+
+
+  <!-- 빈 화면 · 오류 -->
+  <section class="panel state">
+    <h2>EMPTY · ERROR <span>· 빈 화면과 오류 (빨강 대신 먹색 + 아이콘)</span></h2>
+    <div class="st">
+      <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2E2E" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>도장이 안 찍혔어요</div>
+      <p>입구 표지판 번호 4자리를 넣어요.</p>
+      <div class="ip"><span>0 2 _ _</span><button class="b-sub" type="button">확인</button></div>
+    </div>
+    <div class="st">
+      <div class="t"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span>아직 빈 노트예요</div>
+      <p>첫 연구 대상을 골라 볼까요?</p>
+      <button class="b-sub" type="button">코스 보기</button>
+    </div>
+    <div class="st">
+      <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2E2E" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>맞는 코스가 없어요</div>
+      <p>비 오는 날 + 버스로는 없어요.</p>
+      <button class="b-sub" type="button">조건 바꾸기</button>
+    </div>
+    <div class="st">
+      <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2E2E" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>연결이 끊겼어요</div>
+      <p>찍은 도장은 휴대폰에 저장돼 있어요.</p>
+      <button class="b-sub" type="button">다시 시도</button>
+    </div>
+  </section>
+
+  </div>
+
+  <footer><span>근거: <a href="docs/콘셉트.md">docs/콘셉트.md</a> · 페르소나 · 화면목록 (가상 응답 50건 기반)</span><span>할인 폭은 아직 미정</span></footer>
+</main>
+
+<script>
+  // 칩: 눌러서 고르기 / 풀기
+  document.getElementById('chips').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  });
+  // 탭 바: 누른 칸이 현재 칸 (가운데 QR은 화면을 바꾸지 않고 카메라를 여는 버튼)
+  document.getElementById('tabbar').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('qr')) return;
+    document.querySelectorAll('#tabbar button').forEach(x => x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'page');
+  });
+  // 대표 도장: 열 때 한 번, 누르면 다시 찍기
+  const hero = document.getElementById('hero');
+  const stamp = () => { hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go'); };
+  hero.addEventListener('click', stamp); stamp();
+</script>
+</body>
+</html>

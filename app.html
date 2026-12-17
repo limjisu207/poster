@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E4">
+<title>연구 노트 · 오름 감귤연구소 앱 시제품</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4E4; --paper:#FFFBF2; --ink:#2E2E2E; --sub:#5F574D;
+    --orange:#B85A0E; --orange-ink:#9E4C0A; --green:#3F6B44; --line:#E6D9BD; --line2:#CDBD9C;
+    --serif:"Gowun Batang","Batang","바탕",serif;
+    --sans:"IBM Plex Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    --mono:"IBM Plex Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font:16px/1.5 var(--sans);color:var(--ink);background:#E9DFC9;
+    display:flex;justify-content:center;align-items:center;gap:28px;padding:20px}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .mono{font-family:var(--mono);letter-spacing:.04em}
+  .serif{font-family:var(--serif)}
+
+  /* ── 휴대폰 틀 ── */
+  .phone{width:390px;height:min(820px,calc(100vh - 40px));background:var(--cream);border-radius:44px;
+    border:10px solid #2B2723;box-shadow:0 20px 50px rgba(46,46,46,.25);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .phone::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:#2B2723;border-radius:14px;z-index:30}
+  .top{display:flex;align-items:center;gap:6px;padding:40px 14px 8px;background:var(--cream);border-bottom:1px solid var(--line);min-height:92px}
+  .top h1{flex:1;font:700 21px/1.2 var(--serif)}
+  .back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+  .back:hover{background:#F1E7D1}
+  .lang{min-height:44px;padding:0 12px;border:1.5px solid var(--line2);border-radius:99px;font-weight:700;font-size:14px;background:var(--paper)}
+  .scr{flex:1;overflow-y:auto;padding:14px 16px 24px;
+    background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(63,107,68,.05) 31px 32px)}
+  .scr::-webkit-scrollbar{width:0}
+
+  /* 탭 바 */
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--line);padding:0 6px 14px}
+  .tabbar button{min-width:0;white-space:nowrap;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:14px;color:var(--sub);border-radius:12px}
+  .tabbar button svg{width:24px;height:24px}
+  .tabbar button[aria-current="page"]{color:var(--green);font-weight:700}
+  .tabbar .qr .c{width:62px;height:62px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;margin-top:-30px;box-shadow:0 3px 0 #8C4409}
+  .tabbar .qr .c svg{width:28px;height:28px}
+
+  /* 공통 조각 */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .lbl{font-size:14px;color:#4A433B;font-weight:600;margin-bottom:6px}
+  .no{font:500 14px var(--mono);letter-spacing:.06em}
+  h2{font:700 19px/1.3 var(--serif);margin-bottom:8px}
+  h3{font:700 18px/1.3 var(--serif)}
+  .en{font-size:15px;color:var(--sub)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,background .15s}
+  .btn:active{transform:scale(.97)}
+  .main{background:var(--orange);color:#fff}
+  .main:hover{background:var(--orange-ink)}
+  .sub{background:var(--paper);border:1.5px solid var(--ink)}
+  .sub:hover{background:#F3EAD6}
+  .txt{color:var(--green);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;font-weight:700}
+  .wide{width:100%}
+  .chip{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line2);background:var(--paper);font-size:15px}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .chip[aria-pressed="true"]::before{content:"✓ "}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:#EFE6D2;border-radius:12px;padding:3px}
+  .seg button{min-height:44px;border-radius:10px;font-size:15px;color:var(--sub)}
+  .seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .wx{display:flex;gap:10px;align-items:flex-start;background:#EAF1E8;border:1px solid #C9DBC5;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+  .wx small{display:block;color:var(--sub);font-size:12px}
+  .sil{display:block;width:100%;height:44px}
+  .stops{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+  .stop{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--cream);text-align:left;width:100%}
+  .stop:hover{border-color:var(--line2)}
+  .stop .n{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 14px var(--mono);flex:none}
+  .stop .b{flex:1}
+  .stop .b b{font:700 16px var(--serif);display:block}
+  .stop .b span{font-size:14px;color:var(--sub)}
+  .tag{font-size:13px;border-radius:99px;padding:2px 9px;border:1px solid var(--line2);white-space:nowrap}
+  .tag.done{background:var(--green);color:#fff;border-color:var(--green)}
+  .banner{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .banner p{flex:1;font-size:15px}
+  .banner .btn{min-height:44px;padding:0 14px}
+  .plan{border-left:4px solid var(--green)}
+  .plan li{list-style:none;display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .plan li:last-child{border:0}
+  .x{min-width:44px;min-height:44px;color:var(--sub);font-size:14px;text-decoration:underline}
+
+  /* 상태 (빈 화면 · 오류) */
+  .state{text-align:center;padding:22px 16px;border:1.5px dashed var(--line2);border-radius:14px;background:var(--paper);margin-bottom:12px}
+  .state svg{width:40px;height:40px;margin-bottom:6px}
+  .state h3{margin-bottom:4px}
+  .state p{color:var(--sub);font-size:15px;margin-bottom:12px}
+
+  /* 상세 */
+  .hero{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  .hero h2{font-size:26px;margin:2px 0 0}
+  .info{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .info:last-child{border:0}
+  .info .k{width:72px;flex:none;color:var(--sub);font-size:14px}
+  .list li{list-style:none;display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+
+  /* QR */
+  .cam{background:#1E1C1A;border-radius:18px;aspect-ratio:1/1;position:relative;display:grid;place-items:center;margin-bottom:12px;overflow:hidden}
+  .cam .frame{width:62%;aspect-ratio:1/1;border-radius:16px;position:relative}
+  .cam .frame i{position:absolute;width:34px;height:34px;border:4px solid #fff}
+  .cam .frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
+  .cam .frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+  .cam .frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 12px}
+  .cam .frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 12px 0}
+  .cam .scan{position:absolute;left:19%;right:19%;height:2px;background:#F28C28;top:20%;animation:scan 2s ease-in-out infinite alternate}
+  @keyframes scan{to{top:80%}}
+  .cam p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:15px}
+  .demo-qr{border:1.5px dashed var(--line2);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--paper)}
+  .demo-qr .row .btn{flex:1;min-width:100px;padding:0 8px;font-size:15px}
+  .code{display:flex;gap:8px}
+  .code input{flex:1;min-height:52px;border:1.5px solid var(--line2);border-radius:12px;background:var(--paper);font:500 22px var(--mono);letter-spacing:.4em;text-align:center;padding:0 8px;color:var(--ink)}
+  .err{color:var(--ink);font-size:15px;display:flex;gap:6px;align-items:center;margin:8px 0}
+  .err::before{content:"!";width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+
+  /* 도장 */
+  .done{text-align:center;padding:10px 0}
+  .seal{width:170px;height:170px;margin:4px auto 8px;transform:rotate(-12deg)}
+  .seal svg{width:100%;height:100%;overflow:visible}
+  .go{animation:stamp .55s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes stamp{0%{transform:rotate(-4deg) scale(1.8);opacity:0}60%{opacity:1}100%{transform:rotate(-12deg) scale(1)}}
+  @media (prefers-reduced-motion:reduce){.go,.cam .scan{animation:none}}
+  .done h2{font-size:22px}
+  .sticker{background:#EAF1E8;border:1px solid #C9DBC5;border-radius:12px;padding:10px 12px;font-size:15px;margin:12px 0;text-align:left}
+
+  /* 스탬프 판 */
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 12px}
+  .slot{aspect-ratio:1/1;border-radius:50%;border:2.5px dashed var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;background:var(--paper)}
+  .slot b{font:700 14px/1.2 var(--serif)}
+  .slot span{font:500 12px var(--mono);color:var(--sub)}
+  .slot.f{border:3px solid var(--orange);color:var(--orange-ink);background:#FFF4E6;transform:rotate(-6deg)}
+  .slot.f span{color:var(--orange-ink)}
+  .prog{display:flex;align-items:center;gap:10px;font-size:15px}
+  .prog b{font:700 24px var(--mono)}
+  .bar{height:10px;border-radius:5px;background:#EFE6D2;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:var(--green);border-radius:5px;transition:width .4s}
+  .badge{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+  .badge .m{width:56px;height:56px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font:700 13px/1.1 var(--serif);text-align:center;flex:none}
+  .coupon{border:2px dashed var(--orange);border-radius:12px;padding:12px;background:#FFF4E6;margin-bottom:12px}
+  .coupon b{font:700 18px var(--serif);color:var(--orange-ink)}
+
+  /* 판매처 */
+  .seller{position:relative}
+  .seller .pin{position:absolute;top:14px;right:14px;font-size:13px;background:var(--green);color:#fff;border-radius:99px;padding:2px 9px}
+  .stock{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .stock span{font-size:15px;border-radius:8px;padding:3px 10px;background:var(--cream);border:1px solid var(--line)}
+  .stock .zero{color:var(--sub);border-style:dashed;background:#EFE7D6}
+  .near{font-size:15px;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+  .near b{color:var(--green)}
+  .map{background:#EAF1E8;border:1px solid #C9DBC5;border-radius:14px;margin-bottom:12px;position:relative}
+  .map svg{display:block;width:100%}
+  .order{border-left:4px solid var(--green)}
+  .steps{display:flex;gap:4px;margin-top:8px}
+  .steps span{flex:1;text-align:center;font-size:13px;padding:6px 0;border-radius:8px;background:#EFE6D2;color:var(--sub)}
+  .steps span.on{background:var(--green);color:#fff;font-weight:700}
+
+  /* 아래에서 올라오는 창 */
+  .dim{position:absolute;inset:0;background:rgba(30,28,26,.45);z-index:40;display:flex;align-items:flex-end;animation:fade .2s}
+  @keyframes fade{from{opacity:0}}
+  .sheet{background:var(--cream);width:100%;border-radius:22px 22px 0 0;padding:10px 16px 22px;max-height:88%;overflow-y:auto;animation:up .25s ease-out}
+  .sheet.split{display:flex;flex-direction:column;padding:10px 0 0;max-height:92%;overflow:hidden}
+  .sheet.split .shead{padding:0 16px;flex:none}
+  .sheet.split .shead h2{margin:0 0 6px}
+  .sheet.split .sbody{flex:1;min-height:0;overflow-y:auto;padding:0 16px 12px;overscroll-behavior:contain}
+  .sheet.split .sfoot{flex:none;padding:10px 16px 18px;background:var(--cream);border-top:1px solid var(--line);box-shadow:0 -6px 12px -8px rgba(0,0,0,.18)}
+  .sheet.split .sfoot .total{margin:0 0 8px}
+  .sheet.split .sfoot .row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+  .sheet.split .sfoot .note{margin:6px 0 0;text-align:center}
+  @keyframes up{from{transform:translateY(40%)}}
+  .sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 10px}
+  .qty{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .qty .t b{font:700 16px var(--serif);display:block}
+  .qty .t span{font-size:14px;color:var(--sub)}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:var(--paper);font-size:20px;font-weight:700}
+  .stepper output{width:28px;text-align:center;font:700 18px var(--mono)}
+  .field{width:100%;min-height:50px;border:1.5px solid var(--line2);border-radius:12px;background:var(--paper);padding:0 12px;font:16px var(--sans);color:var(--ink);margin:6px 0}
+  .total{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin:12px 0}
+  .note{font-size:13px;color:var(--sub);margin-top:8px}
+
+  .toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;z-index:50;animation:fade .2s}
+  .offline{background:var(--ink);color:#fff;font-size:14px;padding:8px 14px;display:flex;align-items:center;gap:8px}
+  .offline button{margin-left:auto;text-decoration:underline;min-height:36px;color:#fff;font-weight:700}
+
+  /* 첫 화면 */
+  .onb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 24px;text-align:center}
+  .onb img{width:150px;margin:0 auto 14px;border-radius:16px}
+  .onb h1{font:700 28px/1.25 var(--serif);margin-bottom:6px}
+  .onb p{color:var(--sub);margin-bottom:22px}
+  .onb .btn{width:100%;margin-bottom:10px;min-height:54px;font-size:17px}
+
+  /* 코스 필터 · 오름 목록 · 단계 */
+  .hscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .hscroll::-webkit-scrollbar{display:none}
+  .hscroll .chip{flex:none}
+  .switch{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:1.5px solid var(--line2);border-radius:12px;background:var(--paper);text-align:left;margin-bottom:14px}
+  .switch .k{width:46px;height:28px;border-radius:14px;background:#D8CDB6;position:relative;flex:none;transition:background .15s}
+  .switch .k::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .switch[aria-checked="true"] .k{background:var(--green)}
+  .switch[aria-checked="true"] .k::after{left:21px}
+  .switch b{display:block;font-size:15px}
+  .switch small{font-size:13px;color:var(--sub)}
+  .olist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ocard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:1px}
+  .ocard:hover{border-color:var(--line2)}
+  .ocard b{font:700 16px/1.25 var(--serif)}
+  .ocard span:last-child{font-size:13px;color:var(--sub)}
+  .ocard .no{font-size:12px}
+  .tiers{display:flex;gap:6px;flex-wrap:wrap}
+  .pstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+  .pitem{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 4px 8px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+  .pitem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+  .pitem b{font-size:13px;line-height:1.25;text-align:center;word-break:keep-all}
+  .pitem span{font:700 13px var(--mono);color:var(--orange-ink)}
+  .pitem small{font-size:12px;color:var(--green);font-weight:700}
+  .qimg{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;margin-right:10px}
+  .qty .t{flex:1}
+  .hero .dirs{margin-top:12px;display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:0}
+  .hero .dirs small{font-size:12px;font-weight:400;opacity:.85}
+  .hstep{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;padding:9px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+  .hstep b{font-family:var(--mono)}
+  .hb img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);border-radius:50%}
+  .hb img.logo,.hbic img.logo{object-fit:contain;transform:none;background:#FFFBF2}
+  .hb.got{border-radius:50%;overflow:hidden;padding:0}
+  .hbic img{width:150px;height:150px;border-radius:50%;object-fit:cover;transform:scale(1.04);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  .stepc .big{font:700 26px var(--mono);display:block;margin-top:2px}
+  .stepc .big small,.stepc .cnt small{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px}
+  .stepc .cnt{font:700 22px var(--mono);color:var(--orange-ink)}
+  .locrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+  .locrow .btn{padding:8px 12px;font-size:14px;min-height:0;flex:none}
+  .loc{font-size:14px;color:var(--sub)} .loc.on{color:var(--green);font-weight:600} .loc.off{color:#9E3B1B}
+  .loc small{font-weight:400;color:var(--sub)}
+  .srows{display:grid;gap:6px}
+  .srow{display:grid;grid-template-columns:repeat(10,1fr) 40px;gap:4px;align-items:center}
+  .srow i{aspect-ratio:1;border-radius:50%;border:2px dashed #CDBFA8;max-width:24px}
+  .srow i.f{border:2px solid var(--orange-ink);background:var(--orange,#E07B1F)}
+  .hb{width:40px;height:40px;border-radius:12px;border:2px dashed #B8A98F;background:#F3EAD7;color:#8B7D66;font:700 18px var(--mono);padding:0}
+  .hb.got{border:2px solid var(--green);background:#FFFBF2;font-size:22px;cursor:pointer}
+  .hbsheet .hbic{font-size:64px;text-align:center;margin:6px 0 2px}
+  .demo .dsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:6px 0}
+  .demo .dsteps .btn{padding:6px 10px;font-size:13px;min-height:0}
+  .tiers span{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--sub)}
+  .tiers span.on{background:var(--green);border-color:var(--green);color:#fff}
+  .board{grid-template-columns:repeat(4,1fr) !important;gap:8px !important}
+  .slot b{font-size:12px !important}
+  .slot span{font-size:11px !important}
+  .pcard{border-left:4px solid var(--orange)}
+  .pic{display:block;border-radius:10px;flex:none;object-fit:cover}
+  .hero .head{display:flex;gap:12px;align-items:center;margin:2px 0 6px}
+  .hero .head .pic{width:104px;height:78px}
+  .stop .pic{width:52px;height:39px;border-radius:8px}
+  .ocard .pic{width:100%;height:auto;aspect-ratio:4/3;margin-bottom:4px}
+  .prefs-hd{margin:2px 2px 12px}
+  .prefs-hd h2{font-size:22px;margin:0 0 4px}
+  .prefs-hd p{margin:0;font-size:15px;color:var(--sub)}
+  .q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .qh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .qh h3{margin:0;font-size:17px}
+  .qn{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 13px var(--mono);flex:none}
+  .rec{padding:6px 0 8px}
+  .rec p{text-align:center;font-size:14px;margin:0 0 8px;color:var(--green);font-weight:600}
+  .rec p.warn{color:var(--orange-ink)}
+  .prefsum{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .prefsum b{font-size:15px;display:block}
+  .prefsum .btn{flex:none;min-height:44px}
+  .aicard{border:1.5px solid var(--green)}
+  .ai-hd{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+  .ai-hd small{display:block;font-size:13px;color:var(--sub);line-height:1.4}
+  .ai-badge{width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font:700 13px var(--mono);flex:none}
+  .axcard .lbl{margin-top:0}
+  .home-hero{background:var(--green);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+  .home-hero .hi{font:700 20px/1.35 var(--serif);margin:0 0 4px}
+  .home-hero p{margin:0 0 10px;font-size:15px;opacity:.92}
+  .home-hero .bar{background:rgba(255,255,255,.28)}
+  .home-hero .bar i{background:#fff}
+  .home-hero .hp{display:flex;justify-content:space-between;font-size:14px;margin:0 0 6px}
+  .home-today .stop{margin-top:6px}
+  .match-top h3{font-size:22px}
+  .mwhy{list-style:none;padding:0;margin:8px 0;font-size:15px;color:var(--green);font-weight:600}
+  .mwhy li.neg,.why li.neg{color:var(--orange-ink)}
+  ul.why{list-style:none;padding:0;margin:4px 0 0 34px}
+  .mpair{margin:6px 0 0;font-size:15px;background:#FFF4E6;border-radius:10px;padding:8px 10px}
+  .malt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+  .malt:first-of-type{border-top:0}
+  .malt .rn{flex:none;width:26px;height:26px;border-radius:50%;background:#EFE6D2;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mgrid .chip{padding:0 4px}
+  .mgrid .chip[aria-pressed="true"]::before{content:""}
+  .mbetter{margin:10px 0 0;font-size:15px}
+  .chip.mini{min-height:34px;padding:0 10px;font-size:14px}
+  .tline{list-style:none;padding:0;margin:6px 0 0}
+  .tstep{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}
+  .tstep .ti{flex:none;width:28px;text-align:center}
+  .tstep>div small{display:block;color:var(--sub);font-size:13px}
+  .tstep .stop{flex:1}
+  .mcta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-size:16px}
+  .mcta>span:first-child{font-size:26px}
+  .mcta>span:nth-child(2){flex:1}
+  .mcta small{display:block;color:var(--sub);font-size:13px;font-weight:400}
+  .rk .sc.fit{font:700 13px var(--sans,inherit);font-weight:700;color:var(--green);white-space:nowrap;align-self:center}
+  .onb-how{list-style:none;padding:0;margin:4px 0 14px;text-align:left;font-size:15px;line-height:1.5}
+  .onb-how li{display:flex;gap:8px;padding:3px 0}
+  .onb-how b{color:var(--orange-ink)}
+  .rec-fix{position:sticky;bottom:0;z-index:5;background:linear-gradient(rgba(251,244,228,0),var(--cream) 18%);padding:16px 0 10px}
+  .home-quick.three{grid-template-columns:1fr 1fr 1fr}
+  .home-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .home-quick button{min-height:64px;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;font-weight:700;color:var(--ink)}
+  .home-quick button small{font-weight:400;font-size:13px;color:var(--sub)}
+  .ax-text{margin:4px 0 6px;font-size:15.5px;line-height:1.6}
+  .src{display:inline-block;font-size:12.5px;color:var(--sub)}
+  .src.ai{color:var(--green);font-weight:700}
+  .memo-label{display:inline-block;font:700 13px var(--sans);color:var(--orange-ink);border:1px solid var(--orange);border-radius:6px;padding:2px 6px;margin-top:2px}
+  .ax-form{display:flex;gap:6px;align-items:center}
+  .ax-form .field,.ax-form input{flex:1;margin:0;min-height:48px;letter-spacing:normal;text-align:left;font:16px var(--sans);padding:0 12px}
+  .ax-form .btn{flex:none}
+  .axcard .chips{gap:6px;margin-top:6px;flex-wrap:wrap}
+  .axcard .chips .chip{min-height:44px;font-size:14px;padding:0 12px}
+  .qa{margin-top:10px;padding:10px;border-radius:10px;background:var(--cream)}
+  .gift-opts{display:grid;gap:6px;margin:8px 0 4px}
+  .gopt{min-height:44px;text-align:left;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper);font:15px/1.5 var(--sans);color:var(--ink)}
+  .gopt[aria-pressed="true"]{border-color:var(--green);background:#EEF5EE;font-weight:700}
+  textarea.field{min-height:64px;padding:10px 12px;resize:vertical;line-height:1.5}
+  .cmp{margin:0 0 8px}
+  .cmp table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  .cmp th,.cmp td{border:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+  .cmp thead th{background:var(--cream);font-size:13px}
+  .cmp th:first-child{width:30px}
+  .cmp tbody th{text-align:center;color:var(--sub)}
+  .cmp td.same{font-weight:700;color:var(--green)}
+  .cmp small{display:block;margin-top:4px;font-size:13px;color:var(--sub)}
+  .ai-fix{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#FFF4E5;border:1px solid var(--orange);font-size:13.5px}
+  .ai-fix ul{margin:4px 0 0;padding-left:18px}
+  .ai-course{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--cream);border:1px dashed var(--green)}
+  .ai-course p{margin:4px 0 0;font-size:14.5px;line-height:1.55}
+  .ai-sum{margin:0 0 8px;font-weight:600}
+  .ai-fb{margin:0 0 8px;font-size:14px;color:var(--orange-ink);font-weight:600}
+  .ai-wait{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+  .ai-wait .dot{width:10px;height:10px;border-radius:50%;background:var(--green);animation:aiP 1s infinite alternate}
+  @keyframes aiP{from{opacity:.2}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.ai-wait .dot{animation:none}}
+  .mini{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+  .mini>li{border:1px solid var(--line);border-radius:10px;background:var(--cream);padding:6px 8px}
+  .mini .b span{display:block;font-size:13.5px;line-height:1.4}
+  .mini .tip{color:var(--sub)}
+  .rk .rn.ai{background:var(--ink)}
+  .dsel{display:block;margin:8px 0;font-size:14px}
+  .dsel select{display:block;width:100%;min-height:44px;margin-top:4px;font:inherit}
+  .top5 ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .top5 ol>li{border:1px solid var(--line);border-radius:12px;background:var(--cream);padding:8px 10px}
+  .rk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:56px;background:none;border:0;padding:0;cursor:pointer}
+  .rk .rn{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 14px var(--mono);flex:none}
+  .rk .pic{width:56px;height:42px;border-radius:8px}
+  .rk .b{flex:1;min-width:0}
+  .rk .b b{font:700 16px var(--serif);display:block}
+  .rk .sc{font:700 22px var(--mono);color:var(--green);flex:none;text-align:right}
+  .rk .sc small{font-size:12px;margin-left:1px}
+  .meter{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--green)}
+  .rs{list-style:none;margin:6px 0 0 38px;padding:0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .rs .neg{color:var(--orange-ink)}
+  .state.weak{padding:14px;margin-bottom:12px}
+  .why{font-size:14px;color:var(--green);font-weight:600;margin:2px 0 4px}
+  .tl,.stop .b .tl,.ocard .tl{display:block;font-size:13px;line-height:1.35;color:var(--ink);margin:1px 0 2px}
+  .hero .tl{font:600 15px var(--serif);margin-top:4px}
+  .slot .pic{width:38px;height:28px;border-radius:6px;margin-bottom:2px;filter:grayscale(1);opacity:.45}
+  .slot.f .pic{filter:none;opacity:1}
+  .verify{border:1.5px dashed var(--ink);background:#F6F0E2}
+  .verify ul{padding-left:18px;font-size:14px;line-height:1.5}
+  .big h2{font-size:30px;margin:4px 0 6px}
+  .big p{font-size:20px;line-height:1.5}
+  select.field{font-size:15px;margin:0}
+
+  /* ── 시제품 조작판 (휴대폰 밖) ── */
+  .demo{width:280px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:14px;align-self:center}
+  .demo h2{font:700 13px var(--mono);letter-spacing:.1em;margin-bottom:4px}
+  .demo .t{font:700 20px/1.3 var(--serif);margin-bottom:6px}
+  .demo p{color:var(--sub);margin-bottom:12px;line-height:1.5}
+  .demo label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px;border-top:1px dashed var(--line)}
+  .demo input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
+  .demo .btn{width:100%;margin-top:10px;min-height:44px}
+  .demo ol{padding-left:18px;color:var(--sub);margin:8px 0 0;line-height:1.6}
+  .demo .codes{font:500 13px var(--mono);color:var(--sub);margin-top:8px}
+
+  @media (max-width:760px){
+    body{padding:0;display:block;background:var(--cream)}
+    .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+    .phone::before{display:none}
+    .top{padding-top:14px;min-height:66px}
+    .demo{width:auto;margin:0;border-radius:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone" aria-live="polite"></div>
+
+<aside class="demo" aria-label="시제품 조작판">
+  <h2>PROTOTYPE</h2>
+  <div class="t">연구 노트 앱 시제품</div>
+  <p>왼쪽 휴대폰 화면을 눌러 써 보세요. 숫자·재고·날씨는 예시이고, 실제 주문·결제·가입은 되지 않습니다. 기록은 이 브라우저에만 저장됩니다.</p>
+  <label><input type="checkbox" id="dNear"> 오름 입구 가까이 있기</label>
+  <label><input type="checkbox" id="dOff"> 인터넷 끊기</label>
+  <label><input type="checkbox" id="dJeju"> 제주 안에 있기 (위치 흉내)</label>
+  <div class="dsteps">걸음 더하기 <button class="btn sub" type="button" data-s="10000">+1만 보</button><button class="btn sub" type="button" data-s="30000">+3만 보</button><button class="btn sub" type="button" data-s="300000">+30만 보</button></div>
+  <label class="dsel">AI 연결 (시험)
+    <select id="dAI"><option value="config">config.js 설정대로 (지금: 연결 안 함)</option><option value="mock">가짜 AI 응답</option><option value="error">AI 오류 흉내</option></select></label>
+  <button class="btn sub" id="dReset" type="button">처음부터 다시</button>
+  <ol>
+    <li>언어 → 취향 5가지 → 추천 받기</li>
+    <li>가운데 QR로 도장 찍기</li>
+    <li>3곳 모아 배지 받기</li>
+    <li>사기·받기에서 택배 주문</li>
+  </ol>
+  <div class="codes">입구 번호 = 24 + 오름 번호 (예: 용눈이 No.02 → 2402)</div>
+</aside>
+
+<script src="config.js"></script>
+<script>
+/* ───────── 데이터: oreums.json에서 읽음 ───────── */
+let OREUMS=[], PRODUCTS=[], META={};
+const CORE=['P01','P02','P03'];               // 정규 3종만 판매처 재고가 있음
+const SELLERS = [
+  {id:'air',ko:'제주공항 면세점',en:'Jeju Airport Duty Free',at:'국내선 3층',atEn:'Domestic terminal 3F',h:'06:30–21:00',dist:'',pin:true,st:{P01:5,P02:0,P03:2},x:118,y:52},
+  {id:'cafe',ko:'공항 앞 제휴 카페',en:'Partner cafe by the airport',at:'용담동',atEn:'Yongdam-dong',h:'09:00–20:00',dist:'1.2km',st:{P01:2,P02:3,P03:4},x:132,y:58},
+  {id:'sb',ko:'새별오름 입구 매점',en:'Saebyeol Oreum shop',at:'애월읍',atEn:'Aewol-eup',h:'09:00–18:00',dist:'18km',st:{P01:6,P02:1,P03:0},x:78,y:84},
+  {id:'gj',ko:'구좌 제휴 카페',en:'Gujwa partner cafe',at:'구좌읍',atEn:'Gujwa-eup',h:'10:00–19:00',dist:'32km',st:{P01:0,P02:3,P03:5},x:232,y:64},
+];
+const PRICE=8900, SET=24000;
+const PIMG={P01:'img/products/p-hallabong.jpg',P02:'img/products/p-cheonhye.jpg',P03:'img/products/p-lowsugar.jpg',set:'img/products/p-set.jpg'};
+const mapUrl=o=>en()?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((o.nameEn||o.name)+' Jeju')}`:`https://map.kakao.com/link/search/${encodeURIComponent(o.name)}`;
+const REGIONS=['전체','동','서','남','북','중산간'];
+const WHO=[['커플','date'],['가족','kids'],['혼자','solo'],['친구','friends']];
+/* 추천 질문: 얼마나 걸을까 · 무엇을 볼까 */
+const WALK=[['light',20,'wLight'],['mid',40,'wMid'],['long',999,'wLong']];
+const SEE=[['any',null,'seeAny'],['sky',['노을','일출'],'seeSky'],['sea',['바다 전망'],'seeSea'],['forest',['숲길','삼나무','습지','산정 호수'],'seeForest'],['flower',['억새','유채'],'seeFlower',['초원','들판']]];
+const TIERS=[[3,'연구원 배지','Researcher badge'],[10,'선임 연구원','Senior researcher'],[27,'수석 연구원','Chief researcher']];
+/* 걸음 스탬프: 제주 안에서 3만 보마다 1개, 최대 50개. 10개마다 히든 배지 (총 5개) */
+const STEP_PER=30000, STEP_MAX=50;
+const HIDDEN=[
+  {n:10,img:'img/badges/b-1.jpg',ic:'🌼',ko:'귤꽃 산책자',en:'Blossom Walker',dKo:'30만 보. 섬 바람에 발이 익었어요.',dEn:'300,000 steps. Your feet know the island wind now.'},
+  {n:20,img:'img/badges/b-2.jpg',ic:'⛰️',ko:'능선 탐사대',en:'Ridge Explorer',dKo:'60만 보. 능선 하나쯤은 눈 감고도 그려요.',dEn:'600,000 steps. You could draw a ridge with your eyes closed.'},
+  {n:30,img:'img/badges/b-3.jpg',ic:'🌬️',ko:'바람 기록관',en:'Wind Archivist',dKo:'90만 보. 오름마다 다른 바람을 기록했어요.',dEn:'900,000 steps. You logged a different wind on every oreum.'},
+  {n:40,img:'img/badges/b-4.jpg',ic:'🌋',ko:'분화구 수집가',en:'Crater Collector',dKo:'120만 보. 분화구 둘레가 산책길처럼 느껴져요.',dEn:'1,200,000 steps. Crater rims feel like a stroll.'},
+  {n:50,img:'assets/brand/logo.png',logo:true,ic:'🍊',ko:'한라 명예 연구원',en:'Honorary Halla Fellow',dKo:'150만 보. 연구소가 드리는 가장 높은 이름이에요.',dEn:'1,500,000 steps. The highest title the lab gives.'}];
+const stepStamps=(s=S.steps)=>Math.min(STEP_MAX,Math.floor((s||0)/STEP_PER));
+const fmtN=n=>Number(n).toLocaleString(en()?'en-US':'ko-KR');
+/* 제주 안인지: 좌표는 저장하지 않고 '안/밖'만 저장 */
+const IN_JEJU=(la,lo)=>la>=33.10&&la<=33.58&&lo>=126.14&&lo<=126.98;
+function checkLoc(){
+  if(!navigator.geolocation){ toast(L('이 기기에서는 위치를 확인할 수 없어요','Location is not available on this device')); return; }
+  toast(L('위치를 확인하는 중…','Checking your location…'));
+  navigator.geolocation.getCurrentPosition(p=>{ S.inJeju=IN_JEJU(p.coords.latitude,p.coords.longitude); S.locAt=new Date().toTimeString().slice(0,5); save(); syncLoc(); render();
+      toast(S.inJeju?L('제주 안에 있어요 · 걸음이 쌓여요','You are in Jeju · steps will count'):L('제주 밖이에요 · 제주에서 걸은 걸음만 쌓여요','Outside Jeju · only steps in Jeju count')); },
+    ()=>toast(L('위치 권한이 없어 확인하지 못했어요','Could not check: location permission is off')),{timeout:8000,maximumAge:600000});
+}
+function addSteps(k){
+  if(!S.inJeju){ toast(L('제주 안에서 걸은 걸음만 쌓여요 · 위치를 먼저 확인해 주세요','Only steps walked in Jeju count · check your location first')); return; }
+  const b=stepStamps(); if(b>=STEP_MAX){ toast(L('걸음 스탬프 50개를 모두 모았어요','All 50 step stamps collected')); return; }
+  S.steps=Math.min(STEP_MAX*STEP_PER,(S.steps||0)+k); const a=stepStamps(); save();
+  const hb=Math.floor(a/10)>Math.floor(b/10)?Math.floor(a/10)-1:-1;
+  if(hb>=0){ sheet={k:'hb',i:hb}; render(); }
+  else { render(); toast(a>b?L(`걸음 스탬프 +${a-b} · ${a}/50`,`Step stamp +${a-b} · ${a}/50`):L(`+${fmtN(k)}보 · 다음 스탬프까지 ${fmtN(STEP_PER-S.steps%STEP_PER)}보`,`+${fmtN(k)} steps · ${fmtN(STEP_PER-S.steps%STEP_PER)} to the next stamp`)); }
+}
+function stepHTML(){
+  const s=S.steps||0, n=stepStamps(s), full=n>=STEP_MAX, left=STEP_PER-s%STEP_PER;
+  const loc=S.inJeju===true?`<span class="loc on">📍 ${L('제주 안 · 걸음이 쌓이는 중','In Jeju · steps counting')}${S.locAt?` <small>${S.locAt}</small>`:''}</span>`
+    :S.inJeju===false?`<span class="loc off">📍 ${L('제주 밖 · 걸음이 쌓이지 않아요','Outside Jeju · not counting')}</span>`
+    :`<span class="loc">📍 ${L('위치를 아직 확인하지 않았어요','Location not checked yet')}</span>`;
+  let rows='';
+  for(let r=0;r<5;r++){ const hb=HIDDEN[r], got=n>=hb.n;
+    rows+=`<div class="srow">${Array.from({length:10},(_,i)=>{const k=r*10+i+1;return `<i class="${k<=n?'f':''}" aria-hidden="true"></i>`}).join('')}
+      <button class="hb ${got?'got':''}" ${got?`data-a="hb" data-i="${r}"`:'disabled'} aria-label="${got?L(hb.ko,hb.en):L('숨은 배지','Hidden badge')}">${got?`<img class="${hb.logo?'logo':''}" src="${hb.img}" alt="">`:'?'}</button></div>`; }
+  return `<div class="card stepc"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="lbl" style="margin:0">${L('걸음 스탬프','Step stamps')}</div>
+      <b class="big">${fmtN(s)}<small>${L('보','steps')}</small></b></div><b class="cnt">${n}<small>/50</small></b></div>
+    <div class="locrow">${loc}<button class="btn sub" data-a="loc">${L('내 위치 확인','Check location')}</button></div>
+    <div class="bar"><i style="width:${full?100:(s%STEP_PER)/STEP_PER*100}%"></i></div>
+    <p class="note" style="margin:4px 0 10px">${full?L('50개를 모두 모았어요. 수고했어요, 연구원님!','All 50 collected. Well walked!'):L(`다음 스탬프까지 ${fmtN(left)}보`,`${fmtN(left)} steps to the next stamp`)}</p>
+    <div class="srows">${rows}</div>
+    <p class="note" style="margin:8px 0 0">${L('제주에서 3만 보마다 1개 · 최대 50개 · 10개마다 숨은 배지가 열려요 (총 5개)','1 per 30,000 steps in Jeju · up to 50 · a hidden badge every 10 (5 in all)')}</p></div>`;
+}
+const EN={동:'East',서:'West',남:'South',북:'North',중산간:'Mid-mountain',전체:'All',쉬움:'Easy',보통:'Moderate',어려움:'Hard',
+  혼자:'Solo',커플:'Couple',가족:'Family',친구:'Friends',연인:'Partner',동료:'Coworker',따뜻하게:'Warm',유쾌하게:'Cheerful',짧게:'Short','정규':'Regular','시즌 한정':'Seasonal','후보':'Idea',
+  노을:'Sunset',억새:'Silver grass',들판:'Fields',능선:'Ridges',분화구:'Crater',일출:'Sunrise','바다 전망':'Ocean view',초원:'Meadow',유채:'Canola',
+  숲길:'Forest trail',계단:'Stairs','마을 전망':'Village view',세계자연유산:'World Heritage',습지:'Wetland','산정 호수':'Crater lake',한라산:'Hallasan',
+  삼나무:'Cedars','한라산 전망':'Hallasan view',항구:'Harbor',비행기:'Planes',패러글라이딩:'Paragliding',말:'Horses',절벽:'Cliffs',야경:'Night view'};
+
+/* ───────── 글자 (한국어 · English) ───────── */
+const T = {
+ ko:{homeT:'홈',noteTab:'연구 노트',homeHi:n=>n?`오늘도 한 곳, 연구해 볼까요?`:`연구 노트를 펼쳐 볼까요?`,homeSub:'오름을 걸으며 도장을 모으고, 그 맛을 청으로 가져가요.',homeProg:n=>`오름 ${n}곳 연구 완료`,homeToday:'오늘의 추천 오름',homeWhy:'왜 이 오름이에요?',homeQ:'바로 가기',qCourse:'오늘의 코스',qCourseS:'추천 TOP 5 보기',qStamp:'QR 스탬프',qStampS:'도장 찍기',qMine:'내 스탬프',qMineS:'연구 보고서',qShop:'사기·받기',qShopS:'청 주문·택배',homeLast:'가장 최근 연구 기록',homeNoNote:'아직 연구 기록이 없어요. 오름에서 도장을 찍으면 그날의 관찰 기록이 여기에 쌓여요.',homePrefs:'취향 다시 고르기',course:'코스',stamp:'스탬프',shop:'사기·받기',detail:'오름 상세',mine:'내 스탬프',qr:'QR 스탬프',
+  wx:'오전 비 → 오후 갬 · 오름 길 미끄러움 주의',wxS:'오늘 날씨 (예시)',who:'누구와 가요?',where:'어느 쪽으로 가요?',rainT:'☔ 비 오는 날',rainOn:'비 와도 걸을 수 있는 오름만',
+  walkQ:'얼마나 걸을 수 있어요?',wLight:'가볍게 · 20분 이내',wMid:'적당히 · 40분 이내',wLong:'오래 걸어도 좋아요',
+  seeQ:'무엇을 보고 싶어요?',seeAny:'상관없음',seeSky:'노을·일출',seeSea:'바다',seeForest:'숲길',seeFlower:'억새·꽃',
+  rainAuto:'오늘 오전 비 예보가 있어요 · 켜면 비 와도 걷는 오름만 보여요',why:'이렇게 골랐어요',rainOk:'비 와도 걷기',
+  anyWalk:'걷는 시간 상관없음',anySee:'보고 싶은 것 상관없음',
+  axLoading:'AI가 쓰는 중이에요…',axAI:'AI가 쓴 글이에요',axLocal:'내 컴퓨터 테스트 서버의 AI가 썼어요',axRule:'규칙으로 만든 글을 보여 드려요',
+  noteT:'연구 기록',noteBtn:'기록 쓰기',noteAgain:'다시 쓰기',memoPh:'한 단어 메모 (선택) 예: 바람 셈',noteHelp:'메모를 남기면 AI가 오늘 관찰 기록에 엮어 써요.',noteByAI:'AI가 쓴 기록',noteByRule:'규칙으로 쓴 기록',noteNone:'아직 기록이 없어요.',
+  repT:'나의 연구 보고서',repBtn:'연구 보고서 만들기',repHelp:'지금까지 찍은 도장을 보고 어떤 연구원인지, 다음엔 어디로 갈지 정리해 드려요.',repNext:'다음 연구 오름',repByAI:'AI가 쓴 보고서',repByRule:'규칙으로 만든 보고서',repAgain:'보고서 다시 만들기',repStale:'도장이 {n}곳으로 늘었어요 · 다시 만들기',
+  askT:'이 오름에 물어보기',askPh:'예: 아이와 가도 돼요?',askBtn:'묻기',askEx:['아이와 가도 돼요?','비 오면 괜찮아요?','얼마나 걸려요?'],
+  introAI:'AI 영어 소개',giftT:'선물 메시지 (선택)',giftBtn:'AI로 문구 3가지 만들기',giftPh:'카드에 넣을 말 (직접 써도 돼요)',
+  aiT:'AI 연구원 추천',aiLocal:'내 컴퓨터 테스트 서버의 AI가 고른 결과예요.',cmpT:'규칙 추천과 비교',cmpRule:'규칙 추천',cmpAI:'AI 추천',cmpSame:'AI가 고른 {t}곳 중 {n}곳이 규칙 추천에도 있어요. ●는 양쪽 모두 고른 곳이에요.',aiFixT:'AI 답 일부를 앱이 고쳤어요',aiSent:'고른 취향을 AI에게 보냈어요.',aiSentLocal:'고른 취향을 내 컴퓨터 테스트 서버로 보냈어요.',aiCourse:'코스 설명',aiSlow:'테스트 AI는 답하는 데 1~2분 걸릴 수 있어요.',aiNote:'AI가 고른 결과예요. 방문 전에 정보를 확인해 주세요.',aiMock:'시험용 가짜 응답이에요 (실제 AI 아님)',aiIdle:'고른 취향을 AI에게 보내 오늘 걸을 오름을 다시 골라 봐요.',aiAsk:'AI에게 추천 받기',aiAgain:'다시 물어보기',aiRetry:'AI에게 다시 묻기',aiLoading:'AI가 오름을 고르는 중이에요…',aiFallback:'대신 연구소가 고른 3곳을 보여 드려요.',
+  aiWhy_off:'AI 연결 안 함 (config.js)',aiWhy_offline:'인터넷이 끊겨 AI에게 물을 수 없어요',aiWhy_timeout:'AI가 제시간에 답하지 못했어요',aiWhy_cannot:'AI가 맞는 오름을 고르지 못했어요',aiWhy_format:'AI 답을 읽지 못했어요',aiWhy_error:'AI 연결에 문제가 생겼어요',
+  top5:'취향 맞춤 TOP 5',top5P:'고른 답에 잘 맞는 순서예요. 누르면 오름 상세로 가요.',weakT:'딱 맞는 오름이 적어요',weakP:'가장 가까운 순서로 골랐어요. 조건을 하나 풀면 더 잘 맞는 곳이 나와요.',courseWhy:r=>`점수 높은 오름이 가장 많이 모인 ${r}쪽으로 하루 동선을 묶었어요`,nowTop:(n,s)=>`지금 1위: ${n} · ${s>=90?'잘 맞아요':s>=75?'꽤 맞아요':s>=60?'맞는 편이에요':'조금 맞아요'}`,
+  prefs:'취향 입력',prefsH:'오늘은 어떤 오름을 걸어 볼까요?',prefsP:'다섯 가지만 고르면 연구소가 오늘의 탐사 코스를 골라 드려요.',getRec:'추천 받기',nowMatch:n=>n?`지금 조건에 맞는 오름 ${n}곳`:'지금 조건에 맞는 오름이 없어요. 하나를 “상관없음”으로 바꿔 보세요',myPrefs:'내 취향',editPrefs:'취향 다시 고르기',recDone:'취향에 맞춰 코스를 골랐어요',rainQ:'비가 와도 걸을 건가요?',
+  date:'데이트',kids:'아이와 함께',solo:'혼자 걷기',friends:'친구와',todayC:'오늘의 탐사 코스',addPlan:'오늘 일정에 담기',added:'✓ 일정에 담았어요',plan:'오늘 일정',del:'빼기',
+  near:'근처 판매처',nearQR:'오름 입구 가까이 있어요',nearQRb:'지금 QR 찍기',stampYes:'도장 찍음',stampNo:'QR 도장 가능',
+  match:n=>`조건에 맞는 오름 ${n}곳`,noCourse:'맞는 오름이 없어요',noCourseP:'조건을 하나 풀어 볼까요?',rainOff:'비 오는 날 끄기',allRegion:'지역 전체로',
+  min:'분',climb:'오르는 시간',level:'난이도',withW:'어울리는 동행',rainR:'비 오는 날',rainYes:'걸을 수 있어요',rainNo:'미끄러워서 다른 날 추천',check:'확인할 점',
+  findNear:'근처 숙소·맛집 지도에서 찾기 ↗',thisFl:'이 오름의 청',season:'철',labelIdea:'라벨 그림',buyIt:'사러 가기',notYet:'아직 만들기 전인 청이에요',notify:'출시 알림 받기',notified:'✓ 출시 알림 신청함',
+  koOnly:'',camHint:'QR을 네모 안에 맞춰 주세요',demoQR:'카메라 대신 오름을 골라 찍어 보기 (체험판)',scanBtn:'이 QR 찍기',fail:'인식 안 됨 해 보기',codeBtn:'입구 번호 입력',
+  bottleQR:'청 병의 QR 찍어 보기 (큰 글씨 안내)',
+  codeP:'입구 표지판의 번호 4자리를 넣어요.',ok:'확인',badCode:'도장이 안 찍혔어요. 번호를 다시 확인해 주세요.',
+  failT:'도장이 안 찍혔어요',done:'연구 완료',again:'이미 연구한 오름이에요',sticker:'판매처에서 이 화면을 보여 주면 연구원 스티커를 받아요.',
+  seeMine:'내 스탬프 보기',close:'닫기',noSign:'가입하지 않아도 도장이 저장돼요.',
+  next:(n,b)=>`${n}곳 더 모으면 ${b}`,allDone:'27곳 모두 연구했어요!',getBadge:'배지 받기',
+  emptyT:'아직 빈 노트예요',emptyP:'첫 연구 대상을 골라 볼까요?',toCourse:'코스 보기',tapEmpty:'빈칸을 누르면 그 오름으로 가요',
+  badgeP:n=>`오름 ${n}곳을 연구했어요`,coupon:'청 할인 쿠폰',couponP:'사기·받기에서 주문할 때 써요 (할인 폭은 정하는 중)',
+  signT:'배지를 받을 이메일',signP:'휴대폰 인증 없이 이메일만 있으면 돼요.',emailPh:'name@example.com',signBtn:'이메일로 배지 받기',badEmail:'이메일 모양을 확인해 주세요.',
+  ship:'📦 택배로 보내기',shipP:'들고 다니기 무겁다면 집·숙소·출국 공항으로 보내요.',list:'목록',mapV:'지도',pinned:'위에 고정',soldout:'품절',
+  nearest:(f,s,n,d)=>`${f} 가장 가까운 재고: <b>${s} ${n}병</b>${d?' · '+d:''}`,addCourse:'코스에 넣기',hours:'영업',
+  seasonNow:'곧 나올 시즌 한정 청',
+  set:'3종 세트',dest:'받는 곳',home:'집',stayD:'숙소',airport:'출국 공항',destName:'받는 곳 이름 (예: 숙소 이름)',
+  total:'합계',orderBtn:'주문하기',orderNote:'시제품이라 실제 주문·결제는 되지 않아요.',pickOne:'한 병 이상 골라 주세요.',
+  orders:'주문 확인',st1:'주문 접수',st2:'포장 중',st3:'배송 중',
+  offT:'연결이 끊겼어요',offP:'찍은 도장은 휴대폰에 저장돼 있어요.',retry:'다시 시도',offOrder:'주문이 완료되지 않았어요. 결제는 되지 않았어요.',
+  welcome:'견습 연구원 등록 완료 · 오늘 걸을 오름을 골라 볼까요?',addedT:'오늘 일정에 담았어요',sellerAdded:'판매처를 오늘 일정에 넣었어요',ordered:'주문을 받았어요 (시제품)',
+  mapOpen:'지도 앱으로 연결돼요 (시제품)',onbT:'연구 노트',onbP:'오름을 걸으며 도장을 모으는 견습 연구원 노트',onbQ:'언어를 골라 주세요',
+  bottles:'병',won:'원',coupApplied:'청 할인 쿠폰 적용 예정',loadErr:'오름 데이터를 읽지 못했어요',loadErrP:'oreums.json을 읽으려면 웹 주소(http://…)로 열어야 해요.',
+  bigT:'이 병은',fund:'한 병당 500원이 오름 보호 기금으로 쌓여요 (계획)',fromOreum:'이 맛의 오름'},
+ en:{homeT:'Home',noteTab:'Notes',homeHi:n=>n?`Ready to study one more oreum today?`:`Shall we open your Research Note?`,homeSub:'Walk oreums, collect stamps, and take the taste home as syrup.',homeProg:n=>`${n} oreums studied`,homeToday:'Today\x27s pick',homeWhy:'Why this oreum?',homeQ:'Shortcuts',qCourse:'Today\x27s course',qCourseS:'See top 5',qStamp:'QR stamp',qStampS:'Get a stamp',qMine:'My stamps',qMineS:'Research report',qShop:'Buy & Ship',qShopS:'Order syrup',homeLast:'Latest research note',homeNoNote:'No notes yet. Get a stamp at an oreum and that day\'s note appears here.',homePrefs:'Change my taste',course:'Course',stamp:'Stamp',shop:'Buy & Ship',detail:'Oreum',mine:'My stamps',qr:'QR stamp',
+  wx:'Rain in the morning → clear later · slippery trails',wxS:'Today (sample)',who:'Who are you going with?',where:'Which part of Jeju?',rainT:'☔ Rainy day',rainOn:'Only oreums you can walk in the rain',
+  walkQ:'How long can you walk?',wLight:'Light · under 20 min',wMid:'Moderate · under 40 min',wLong:'Long walks are fine',
+  seeQ:'What do you want to see?',seeAny:'Anything',seeSky:'Sunset·sunrise',seeSea:'Sea',seeForest:'Forest',seeFlower:'Grass·flowers',
+  rainAuto:'Rain is forecast this morning · turn on to see rain-friendly oreums',why:'Picked for you',rainOk:'OK in rain',
+  anyWalk:'Any walking time',anySee:'See anything',
+  axLoading:'The AI is writing…',axAI:'Written by AI',axLocal:'Written by the AI on your local test server',axRule:'Showing rule-based text',
+  noteT:'Research log',noteBtn:'Write log',noteAgain:'Rewrite',memoPh:'One-word memo (optional) e.g. windy',noteHelp:'Leave a memo and the AI weaves it into today\x27s log.',noteByAI:'Log written by AI',noteByRule:'Rule-based log',noteNone:'No log yet.',
+  repT:'My research report',repBtn:'Make my report',repHelp:'See what kind of researcher you are and where to go next, based on your stamps.',repNext:'Next oreum to study',repByAI:'Report written by AI',repByRule:'Rule-based report',repAgain:'Make it again',repStale:'Now {n} stamps · update report',
+  askT:'Ask about this oreum',askPh:'e.g. OK with kids?',askBtn:'Ask',askEx:['OK with kids?','OK in the rain?','How long does it take?'],
+  introAI:'English intro by AI',giftT:'Gift message (optional)',giftBtn:'Write 3 messages with AI',giftPh:'Message for the card (you can write your own)',
+  aiT:'AI researcher picks',aiLocal:'Picked by the AI on your local test server.',cmpT:'Rules vs AI',cmpRule:'Rule-based',cmpAI:'AI',cmpSame:'{n} of {t} AI picks are also in the rule-based list. ● = picked by both.',aiFixT:'The app corrected part of the AI answer',aiSent:'Your answers were sent to the AI.',aiSentLocal:'Your answers were sent to your local test server.',aiCourse:'Course',aiSlow:'The test AI may take 1-2 minutes.',aiNote:'Picked by AI. Please check details before you go.',aiMock:'Test response, not a real AI',aiIdle:'Send your answers to the AI for a second opinion.',aiAsk:'Ask the AI',aiAgain:'Ask again',aiRetry:'Try the AI again',aiLoading:'The AI is choosing oreums…',aiFallback:'Here are the lab\'s top 3 picks instead.',
+  aiWhy_off:'AI not connected (config.js)',aiWhy_offline:'Offline, so the AI cannot be asked',aiWhy_timeout:'The AI did not answer in time',aiWhy_cannot:'The AI could not find a match',aiWhy_format:'Could not read the AI answer',aiWhy_error:'Something went wrong reaching the AI',
+  top5:'Top 5 for your taste',top5P:'Best matches first. Tap to open.',weakT:'Few close matches',weakP:'These are the closest. Loosen one answer for better matches.',courseWhy:r=>`Grouped in the ${r}, where most of your top picks are`,nowTop:(n,s)=>`Now #1: ${n} · ${s>=90?'great match':s>=75?'good match':s>=60?'fair match':'partial match'}`,
+  prefs:'Your taste',prefsH:'Which oreum shall we walk today?',prefsP:'Answer five quick questions and the lab will pick today\'s course.',getRec:'Get recommendations',nowMatch:n=>n?`${n} oreums match right now`:'Nothing matches yet. Try setting one answer to “Anything”',myPrefs:'My taste',editPrefs:'Change my taste',recDone:'Picked a course for your taste',rainQ:'Walking even if it rains?',
+  date:'Date',kids:'With kids',solo:'Solo',friends:'Friends',todayC:"Today's course",addPlan:'Add to today',added:'✓ Added to today',plan:"Today's plan",del:'Remove',
+  near:'Shops nearby',nearQR:'You are near an oreum entrance',nearQRb:'Scan QR now',stampYes:'Stamped',stampNo:'QR stamp spot',
+  match:n=>`${n} oreums match`,noCourse:'No matching oreum',noCourseP:'Try loosening one filter?',rainOff:'Turn off rainy day',allRegion:'All regions',
+  min:' min',climb:'Climb',level:'Level',withW:'Good with',rainR:'Rainy day',rainYes:'Walkable',rainNo:'Slippery, pick another day',check:'Before you go',
+  findNear:'Find stays & food on the map ↗',thisFl:'Syrup of this oreum',season:'Season',labelIdea:'Label art',buyIt:'Buy',notYet:'This syrup is not made yet',notify:'Notify me',notified:'✓ You will be notified',
+  koOnly:' (Korean only)',camHint:'Fit the QR inside the frame',demoQR:'Prototype: pick an oreum QR',scanBtn:'Scan this QR',fail:'Try a failed scan',codeBtn:'Enter entrance code',
+  bottleQR:'Prototype: scan a bottle QR (large text)',
+  codeP:'Enter the 4-digit code on the entrance sign.',ok:'OK',badCode:'No stamp yet. Please check the code.',
+  failT:"The stamp didn't work",done:'Research done',again:'You already studied this oreum',sticker:'Show this screen at a shop to get a researcher sticker.',
+  seeMine:'See my stamps',close:'Close',noSign:'Stamps are saved without signing up.',
+  next:(n,b)=>`${n} more for ${b}`,allDone:'You studied all 27 oreums!',getBadge:'Get badge',
+  emptyT:'Your notebook is empty',emptyP:'Pick your first oreum to study?',toCourse:'See courses',tapEmpty:'Tap an empty slot to open that oreum',
+  badgeP:n=>`You studied ${n} oreums`,coupon:'Syrup discount coupon',couponP:'Use it when ordering (discount amount TBD)',
+  signT:'Email for your badge',signP:'No phone verification. Email is enough.',emailPh:'name@example.com',signBtn:'Get badge by email',badEmail:'Please check the email format.',
+  ship:'📦 Ship it',shipP:'Too heavy to carry? Ship to home, your stay, or the airport.',list:'List',mapV:'Map',pinned:'Pinned',soldout:'Sold out',
+  nearest:(f,s,n,d)=>`Nearest ${f}: <b>${s}, ${n}</b>${d?' · '+d:''}`,addCourse:'Add to course',hours:'Open',
+  seasonNow:'Seasonal syrup of this month (coming soon)',
+  set:'Set of 3',dest:'Ship to',home:'Home',stayD:'Stay',airport:'Airport',destName:'Place name (e.g. your hotel)',
+  total:'Total',orderBtn:'Order',orderNote:'Prototype: no real order or payment.',pickOne:'Pick at least one bottle.',
+  orders:'My orders',st1:'Received',st2:'Packing',st3:'Shipping',
+  offT:'You are offline',offP:'Your stamps are saved on this phone.',retry:'Retry',offOrder:'Order not completed. You were not charged.',
+  welcome:'You are now a junior researcher. Pick an oreum to walk today?',addedT:'Added to today',sellerAdded:'Shop added to today',ordered:'Order received (prototype)',
+  mapOpen:'Opens your map app (prototype)',onbT:'Research Note',onbP:"A junior researcher's notebook for collecting oreum stamps",onbQ:'Choose your language',
+  bottles:'',won:' KRW',coupApplied:'Syrup coupon will apply',loadErr:'Could not load oreum data',loadErrP:'Open this page from a web address (http://…).',
+  bigT:'This bottle is',fund:'KRW 500 per bottle goes to oreum protection (planned)',fromOreum:'Oreums of this flavor'},
+};
+
+/* ───────── 상태 ───────── */
+const KEY='oreum-app-v2';
+const fresh=()=>({lang:null,stamps:[],plan:[],orders:[],badge:false,email:'',w:'커플',r:'전체',walk:'long',see:'any',rain:false,prefsDone:false,near:false,offline:false,notify:[],notes:{},report:null,introEn:{},steps:0,inJeju:null,locAt:''});
+let S; try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+let view={n:S.lang?(S.prefsDone?'course':'prefs'):'onb',p:{}}, stack=[], sheet=null, toastT=null, mapMode=false, ready=false;
+const en=()=>S.lang==='en';
+const t=k=>T[S.lang||'ko'][k];
+const w=k=>en()?(EN[k]||k):k;
+const nm=o=>en()?(o.nameEn||o.en):(o.name||o.ko);
+const O=no=>OREUMS.find(o=>o.no===no);
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const pn=p=>en()?p.nameEn:p.name;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>n.toLocaleString('ko-KR')+t('won');
+const diffRank={쉬움:0,보통:1,어려움:2};
+
+function go(n,p={}){ stack.push(view); view={n,p}; sheet=null; render(); document.querySelector('.scr')?.scrollTo(0,0); }
+function tab(n){ stack=[]; view={n,p:{}}; sheet=null; render(); document.querySelector('.scr')?.scrollTo(0,0); }
+function back(){ view=stack.pop()||{n:'course',p:{}}; render(); }
+function toast(msg){ clearTimeout(toastT); document.querySelector('.toast')?.remove(); const d=document.createElement('div'); d.className='toast'; d.setAttribute('role','status'); d.textContent=msg; document.getElementById('phone').appendChild(d); toastT=setTimeout(()=>d.remove(),2600); }
+
+/* ───────── 그림 조각 ───────── */
+const ic={
+ note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v18M11 8h5M11 12h5"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+ course:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 19 C6 19 7 11 11 10 C14 9 15 6 17 6 C20 6 21 13 22 19Z"/></svg>',
+ qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-7"/></svg>',
+ shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="#2E2E2E" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>',
+ off:'<svg viewBox="0 0 24 24" fill="none" stroke="#2E2E2E" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>',
+};
+/* 난이도마다 실루엣 높이가 다름 */
+const SHAPE={쉬움:'M0 44 C40 44 60 26 100 24 C140 26 160 44 200 44',보통:'M0 44 C30 44 40 22 62 20 C80 18 86 10 104 10 C124 10 132 26 150 28 C170 30 180 44 200 44',어려움:'M0 44 C50 44 70 4 100 4 C130 4 150 44 200 44'};
+const tl=o=>esc(en()?(o.taglineEn||o.tagline||''):(o.tagline||''));
+const pic=o=>o&&o.img?`<img class="pic" src="${o.img}" alt="" loading="lazy">`:'';
+const sil=(o,h=44)=>`<svg class="sil" style="height:${h}px" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path d="${SHAPE[o.difficulty]}" fill="none" stroke="#3F6B44" stroke-width="2.5"/></svg>`;
+const seal=o=>`<svg viewBox="0 0 120 120" aria-hidden="true"><defs>
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="sp"><feTurbulence type="fractalNoise" baseFrequency="1.6" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
+  <g filter="url(#ink)"><g filter="url(#sp)" fill="none" stroke="#B85A0E">
+  <circle cx="60" cy="60" r="55" stroke-width="5"/><circle cx="60" cy="60" r="46" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="${SHAPE[o.difficulty]}" transform="translate(22 50) scale(.38 .6)" stroke-width="5"/>
+  <text x="60" y="42" text-anchor="middle" fill="#B85A0E" stroke="none" font-family="IBM Plex Mono,Consolas,monospace" font-weight="500" font-size="13">No.${o.no}</text>
+  <text x="60" y="100" text-anchor="middle" fill="#B85A0E" stroke="none" font-family="Gowun Batang,Batang,serif" font-weight="700" font-size="16">${en()?'DONE':'연구 완료'}</text>
+  </g></g></svg>`;
+const lineTag=p=>`<span class="tag ${p.line==='정규'?'done':''}">${w(p.line)}</span>`;
+
+/* ───────── 코스 고르기 ───────── */
+function matches(){
+  const maxMin=(WALK.find(x=>x[0]===S.walk)||WALK[2])[1], tags=(SEE.find(x=>x[0]===S.see)||SEE[0])[1];
+  return OREUMS.filter(o=>o.companions.includes(S.w)&&(S.r==='전체'||o.region===S.r)&&(!S.rain||o.rainOk)
+    &&o.climbMin<=maxMin&&(!tags||o.moods.some(m=>tags.includes(m))));
+}
+/* ───────── 취향 점수 (TOP 5 추천) ─────────
+   오름마다 질문별 점수를 더하고, 지금 취향에서 받을 수 있는 최고점을 100점으로 바꿔 보여 줌.
+   이유(r)는 점수가 큰 것부터 보여 줌. 마이너스는 ⚠ 로 표시. */
+const RULE={who:[20,17,14], seeNear:12, walkOver:-15, walkNear:5, walkNearMin:10,
+  see:[30,24,18], see2:4, seeAny:18, reg:25, regAll:12, soloAny:8, rainOk:20, rainNo:-30, rainOff:10, fresh:5};
+// 걷는 시간 점수: 가볍게는 짧을수록, 오래는 길수록 조금 더 (최대 20)
+const walkPts=(p,m)=>p==='light'?20-Math.floor(m/5):p==='mid'?20:15+(m>=30?3:0)+(m>=60?2:0);
+function scoreOreum(o,p){
+  const r=[], add=(pts,ko,en,warn)=>{ r.push({pts,ko,en,warn}); return pts; };
+  let s=0, max=0;
+  const WHOR={커플:['데이트 코스로 좋아요','Great for a date'],가족:['아이와 함께 가기 좋아요','Good with kids'],혼자:['혼자 걷기 좋아요','Good for walking solo'],친구:['친구와 가기 좋아요','Fun with friends']}; max+=RULE.who[0];
+  // 동행 목록 앞쪽일수록 그 동행에 더 잘 맞는 오름
+  const wi=o.companions.indexOf(p.w); if(wi>=0) s+=add(RULE.who[Math.min(wi,2)],...WHOR[p.w]);
+  else if(p.w==='혼자') s+=RULE.soloAny; // 혼자는 어디든 갈 수 있어 조금은 줌
+  const lim=(WALK.find(x=>x[0]===p.walk)||WALK[2])[1];
+  max+=20;
+  if(p.walk==='long'){ const v=walkPts('long',o.climbMin); s+= o.climbMin>=30?add(v,`${o.climbMin}분, 제대로 걷는 맛`,`${o.climbMin} min, a proper walk`):v; }
+  else {
+    if(o.climbMin<=lim) s+=add(walkPts(p.walk,o.climbMin),`${o.climbMin}분이면 올라요`,`Only ${o.climbMin} min up`);
+    else if(o.climbMin<=lim+RULE.walkNearMin) s+=add(RULE.walkNear,`${o.climbMin}분, 조금 길어요`,`${o.climbMin} min, a bit long`,true);
+    else s+=add(RULE.walkOver,`${o.climbMin}분이라 길어요`,`${o.climbMin} min, too long`); }
+  let fit=0;
+  const sd=SEE.find(x=>x[0]===p.see)||SEE[0], tags=sd[1], near=sd[3]||[];
+  if(!tags){ max+=RULE.seeAny; s+=RULE.seeAny; }
+  else { max+=RULE.see[0]+RULE.see2; const hit=o.moods.filter(m=>tags.includes(m)), pos=o.moods.findIndex(m=>tags.includes(m));
+    // 오름의 대표 분위기(moods 앞쪽)일수록 점수가 높음
+    if(hit.length) s+=(fit=add(RULE.see[Math.min(pos,2)]+(hit.length>1?RULE.see2:0),`#${hit.join(' #')} 볼 수 있어요`,`See: ${hit.map(m=>EN[m]||m).join(', ')}`));
+    else { const nh=o.moods.filter(m=>near.includes(m)); if(nh.length) s+=(fit=add(RULE.seeNear,`#${nh.join(' #')}은 볼 수 있어요`,`Has ${nh.map(m=>EN[m]||m).join(', ')}`)); } }
+  if(p.r==='전체'){ max+=RULE.regAll; s+=RULE.regAll; }
+  else { max+=RULE.reg; if(o.region===p.r) s+=add(RULE.reg,`${p.r}쪽이라 동선이 맞아요`,`In the ${EN[p.r]}`); }
+  if(p.rain){ max+=RULE.rainOk; s+= o.rainOk?add(RULE.rainOk,'비 와도 걸을 수 있어요','OK in the rain'):add(RULE.rainNo,'비 오면 미끄러울 수 있어요','Slippery in the rain'); }
+  else { max+=RULE.rainOff; s+=RULE.rainOff; }
+  max+=RULE.fresh; if(!(p.stamps||[]).includes(o.no)) s+=add(RULE.fresh,'아직 도장이 없어요','Not stamped yet');
+  r.sort((a,b)=>b.pts-a.pts);
+  return {o, score:Math.max(0,Math.round(s*100/max)), raw:s, fit, reasons:r};
+}
+// 지역을 골랐으면 그 지역에서 50점 넘는 오름을 먼저, 나머지는 그 뒤 (다른 지역 표시)
+function rankOreums(p=S){ const inR=x=>p.r!=='전체'&&x.o.region===p.r&&x.score>=50?1:0;
+  return OREUMS.map(o=>scoreOreum(o,p)).map(x=>(x.out=p.r!=='전체'&&x.o.region!==p.r,x)).sort((a,b)=>inR(b)-inR(a)||b.score-a.score||b.fit-a.fit||(diffRank[a.o.difficulty]-diffRank[b.o.difficulty])||(a.o.no<b.o.no?-1:1)); }
+const chips=(arr,cur,act)=>arr.map(([k,,l])=>`<button class="chip" aria-pressed="${cur===k}" data-a="${act}" data-v="${k}">${t(l)}</button>`).join('');
+function whyLine(){
+  const p=[t(WHO.find(x=>x[0]===S.w)[1])];
+  if(S.walk!=='long') p.push(t(WALK.find(x=>x[0]===S.walk)[2]).split(' · ')[1]||t(WALK.find(x=>x[0]===S.walk)[2]));
+  if(S.see!=='any') p.push(t(SEE.find(x=>x[0]===S.see)[2]));
+  if(S.r!=='전체') p.push(w(S.r));
+  if(S.rain) p.push('☔ '+t('rainOk'));
+  return p.join(' · ');
+}
+/* 오늘의 코스: 1위 오름이 있는 지역에서 점수 높은 순으로 3곳 (하루 동선은 한 지역 안) */
+function pickCourse(ranked){
+  if(!ranked.length) return null;
+  // 1위와 20점 안쪽 후보 중, 높은 점수 3곳의 합이 가장 큰 지역으로 하루 동선을 묶음
+  const cand=ranked.filter(x=>x.score>=ranked[0].score-20), by={};
+  cand.forEach(x=>(by[x.o.region]=by[x.o.region]||[]).push(x));
+  const region=Object.keys(by).sort((a,b)=>by[b].slice(0,3).reduce((s,x)=>s+x.score,0)-by[a].slice(0,3).reduce((s,x)=>s+x.score,0))[0];
+  const stops=by[region].slice(0,3).map(x=>x.o), mins=stops.reduce((a,o)=>a+o.climbMin*2+40,0);
+  return {region,stops,hours:Math.max(1,Math.round(mins/60))};
+}
+
+/* ───────── 화면 ───────── */
+function scrPrefs(){
+  const top=rankOreums()[0], q=(i,label,body)=>`<section class="q"><div class="qh"><span class="qn">${i}</span><h3>${label}</h3></div>${body}</section>`;
+  let h=`<div class="prefs-hd"><h2 class="serif">${t('prefsH')}</h2><p>${t('prefsP')}</p></div>`;
+  h+=q(1,t('who'),`<div class="row">${WHO.map(([k,l])=>`<button class="chip" aria-pressed="${S.w===k}" data-a="who" data-v="${k}">${t(l)}</button>`).join('')}</div>`);
+  h+=q(2,t('walkQ'),`<div class="row">${chips(WALK,S.walk,'walk')}</div>`);
+  h+=q(3,t('seeQ'),`<div class="row">${chips(SEE,S.see,'see')}</div>`);
+  h+=q(4,t('where'),`<div class="row">${REGIONS.map(r=>`<button class="chip" aria-pressed="${S.r===r}" data-a="region" data-v="${r}">${w(r)}</button>`).join('')}</div>`);
+  h+=q(5,t('rainQ'),`<div class="wx" style="margin-bottom:8px"><span aria-hidden="true">☔</span><div>${t('wx')}<small>${t('wxS')}</small></div></div><button class="switch" role="switch" aria-checked="${S.rain}" data-a="rain"><span class="k"></span><span><b>${t('rainT')}</b><small>${S.rain?t('rainOn'):t('rainAuto')}</small></span></button>`);
+  h+=`<div class="rec rec-fix"><p class="${top.score>=60?'':'warn'}" aria-live="polite">${t('nowTop')(nm(top.o),top.score)}</p><button class="btn main wide" data-a="recommend">${t('getRec')} →</button></div>`;
+  return h;
+}
+/* ───────── AI 추천 자리 ─────────
+   설정: config.js (window.OREUM_CONFIG.ai) · 고정 지시: prompts/system-prompt.md
+   요청·응답 형식: docs/AI추천.md
+   AI가 연결 안 됨 / 시간 초과 / 오류 / 형식이 틀림 / "cannot" → 규칙 추천을 대신 보여 줌 */
+const AIC=Object.assign({mode:'off',endpoint:'',timeoutMs:12000,picks:5,schemaVersion:'oreum-ai-rec/1'},(window.OREUM_CONFIG||{}).ai||{});
+let ai={key:'',state:'idle'}, aiDemo='config';   // aiDemo: 시제품 조작판에서 'config' | 'mock' | 'error'
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const prefKey=()=>JSON.stringify([S.w,S.walk,S.see,S.r,S.rain,S.lang,aiDemo]);
+// 내 컴퓨터 테스트 서버(localhost:8790)에서 열었을 때만 localTest 설정을 씀
+const LT=(AIC.localTest&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&String(location.port)===String(AIC.localTest.port))?AIC.localTest:null;
+const aiEndpoint=()=>LT?LT.endpoint:AIC.endpoint, aiTimeout=()=>LT?(LT.timeoutMs||180000):AIC.timeoutMs;
+const aiMode=()=>aiDemo!=='config'?aiDemo:(LT?'proxy':(AIC.mode==='proxy'&&AIC.endpoint?'proxy':'off'));
+function aiRequest(){
+  const rk=rankOreums(), sd=SEE.find(x=>x[0]===S.see)||SEE[0];
+  return { schemaVersion:AIC.schemaVersion, task:'recommend', picks:Math.max(1,Math.min(5,AIC.picks|0||5)),
+    prefs:{ who:S.w, walk:S.walk, walkMaxMin:(WALK.find(x=>x[0]===S.walk)||WALK[2])[1], see:S.see, seeTags:sd[1]||[], region:S.r, rain:!!S.rain, lang:S.lang||'ko' },
+    oreums:OREUMS.map(o=>({ no:o.no, name:o.name, region:o.region, climbMin:o.climbMin, difficulty:o.difficulty, companions:o.companions, moods:o.moods, rainOk:!!o.rainOk, tagline:o.tagline||'', needsCheck:(o.verify||[]).length, stamped:S.stamps.includes(o.no) })),
+    ruleTop:rk.slice(0,5).map(x=>({ no:x.o.no, score:x.score })) };
+}
+// AI 답 검사: 형식이 맞고, oreums.json 안의 오름만, 겹치지 않게. 하나도 안 남으면 실패
+function aiCheck(res){
+  if(!res||typeof res!=='object') throw 'format';
+  if(res.status==='cannot') throw 'cannot';
+  if(res.status!=='ok'||!Array.isArray(res.picks)) throw 'format';
+  const seen=new Set(), picks=[];
+  for(const p of res.picks){ if(picks.length>=5) break;
+    const o=p&&O(String(p.no)); if(!o||seen.has(o.no)||typeof p.reason!=='string'||!p.reason.trim()) continue;
+    seen.add(o.no); picks.push({o, reason:p.reason.trim().slice(0,120), tip:typeof p.tip==='string'?p.tip.trim().slice(0,120):''}); }
+  if(!picks.length) throw 'format';
+  // 글 속 오름 이름 검사: 고른 오름이 아닌 오름 이름이 나오면 그 부분을 뺌
+  const fixes=[], namesOf=ps=>ps.flatMap(p=>[p.o.name,...(p.o.alias||[])]);
+  const first=namesOf(picks);
+  for(let i=picks.length-1;i>=0;i--){ const bad=strayNames(picks[i].reason+' '+picks[i].tip, first);
+    if(bad.length){ fixes.push(en()?`Removed ${picks[i].o.nameEn||picks[i].o.name}: its reason named ${bad.join(', ')}`:`${picks[i].o.name}을(를) 뺐어요: 이유에 고르지 않은 오름(${bad.join(', ')})이 나왔어요`); picks.splice(i,1); } }
+  if(!picks.length) throw 'format';
+  const ok=namesOf(picks);
+  let summary=typeof res.summary==='string'?res.summary.trim().slice(0,80):'', course=typeof res.course==='string'?res.course.trim().slice(0,240):'';
+  for(const [k,txt] of [['summary',summary],['course',course]]){ const bad=strayNames(txt, ok);
+    if(bad.length){ if(k==='summary') summary=''; else course='';
+      fixes.push(en()?`Hid the ${k==='course'?'course text':'summary'}: it named ${bad.join(', ')}`:`${k==='course'?'코스 설명':'한 줄 요약'}을 뺐어요: 고르지 않은 오름(${bad.join(', ')})이 나왔어요`); } }
+  // 코스 설명에 나오는 순서와 picks 순서가 다르면, 코스 설명 순서에 맞춰 picks를 다시 줄 세움
+  if(course&&picks.length>1){ const pos=picks.map(p=>Math.min(...[p.o.name,...(p.o.alias||[])].map(n=>{const i=course.indexOf(n);return i<0?Infinity:i;})));
+    if(pos.every(Number.isFinite)){ const before=picks.map(p=>p.o.no).join(); const sorted=picks.map((p,i)=>[p,pos[i]]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+      if(sorted.map(p=>p.o.no).join()!==before){ picks.splice(0,picks.length,...sorted); fixes.push(en()?'Reordered the picks to match the course text':'코스 설명에 나온 순서대로 추천 순서를 맞췄어요'); } } }
+  return {picks, summary, course, fixes};
+}
+// 오름이 아닌 지명·흔한 말 (이름 검사에서 빼는 것)
+const NOT_OREUM=['한라산','성산','우도','함덕','서귀포','제주','산방산','한라봉'];   // 한라봉은 귤 이름
+// text 안에서 okNames(고른 오름) 말고 다른 오름 이름을 찾아 돌려줌
+// 1) oreums.json에 있는데 고르지 않은 오름  2) oreums.json에 아예 없는 "~오름/~봉/~굼부리" 이름
+function strayNames(text, okNames){
+  if(!text) return [];
+  let rest=text; [...okNames].sort((a,b)=>b.length-a.length).forEach(n=>{ rest=rest.split(n).join(' '); });
+  const found=new Set();
+  OREUMS.flatMap(o=>[o.name,...(o.alias||[])]).sort((a,b)=>b.length-a.length).forEach(n=>{ if(rest.includes(n)){ found.add(n); rest=rest.split(n).join(' '); } });
+  (rest.match(/[가-힣]{1,6}(?:오름|봉|굼부리)(?=[은는이가을를에의도와과로으서까지만부터처럼,.!?\s·)]|$)/g)||[]).forEach(n=>{ if(!NOT_OREUM.includes(n)) found.add(n); });
+  return [...found];
+}
+// 시험용 가짜 응답: 규칙 순위를 AI 답 형식으로 바꾼 것 + 목록에 없는 오름(99) 하나를 섞어 검사가 걸러 내는지 봄
+function mockAI(req){
+  const rk=rankOreums().slice(0,req.picks);
+  return { schemaVersion:req.schemaVersion, status:'ok', summary:en()?'Picked for your answers (test response)':'고른 취향에 맞춰 골랐어요 (시험용 응답)',
+    course:en()?'Test course: walk them in the order shown.':'시험용 코스 설명: 위 순서대로 돌아보세요.',
+    picks:[{no:'99',reason:'목록에 없는 오름',tip:''}, ...rk.map(x=>({ no:x.o.no, reason:(x.reasons.filter(y=>y.pts>5&&!y.warn).slice(0,2).map(y=>en()?y.en:y.ko).join(', ')), tip:x.o.verify&&x.o.verify.length?(en()?'Check official info before you go.':'방문 전 공식 안내를 확인해 주세요.'):'' }))] };
+}
+async function askAI(){
+  const key=prefKey(), mode=aiMode(); ai={key,state:'loading'}; render();
+  try{
+    if(mode==='off') throw 'off';
+    if(S.offline) throw 'offline';
+    const req=aiRequest(); let res;
+    if(mode==='mock'){ await sleep(800); res=mockAI(req); }
+    else if(mode==='error'){ await sleep(800); throw 'error'; }
+    else res=await aiPost(req);
+    const v=aiCheck(res); if(ai.key!==key) return; ai={key,state:'ok',...v};
+  }catch(e){ if(ai.key!==key) return; ai={key,state:'fallback',why:typeof e==='string'?e:'error'}; }
+  if(view.n==='course') render();
+}
+// AI 서버(중계 서버 또는 내 컴퓨터 테스트 서버)에 요청 하나를 보내고 JSON 답을 받음
+/* AI 참고 자료집 (ai-knowledge.json): 일마다 관계있는 notes만 골라 요청에 붙임. 파일이 없어도 앱은 그대로 동작 */
+let KB=null;
+function notesFor(req){
+  if(!KB) return [];
+  const task=req.task||'recommend', en=(req.lang||(req.prefs&&req.prefs.lang))==='en', q=(req.question||'').toLowerCase();
+  const os=[req.oreum].concat(req.stamped||[]).filter(Boolean), nos=os.map(o=>o.no), moods=new Set(os.flatMap(o=>o.moods||[]));
+  (req.prefs&&req.prefs.seeTags||[]).forEach(m=>moods.add(m));
+  const hit=KB.notes.filter(n=>n.tasks.includes(task)&&(
+    (n.keys||[]).some(k=>q.includes(k.toLowerCase())) ||
+    (n.oreums||[]).some(no=>nos.includes(no)) ||
+    (n.moods&&n.moods.some(m=>moods.has(m))&&task!=='ask') ||
+    (!(n.keys||[]).length&&!n.moods&&!n.oreums)));
+  return hit.slice(0,6).map(n=>({id:n.id,title:n.title,text:en&&n.textEn?n.textEn:n.text,status:n.status}));
+}
+async function aiPost(req){
+  req.notes=notesFor(req);
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),aiTimeout());
+  try{ const r=await fetch(aiEndpoint(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req),signal:ctl.signal});
+    if(r.status===504) throw 'timeout'; if(!r.ok) throw 'error'; return await r.json(); }
+  catch(e){ throw e&&e.name==='AbortError'?'timeout':(typeof e==='string'?e:'error'); }
+  finally{ clearTimeout(tm); }
+}
+
+/* ───────── AI가 글을 쓰는 다섯 자리 ─────────
+   stampNote 연구 기록 · report 연구 보고서 · ask 오름에 물어보기 · introEn 영어 소개 · gift 선물 메시지
+   흐름: 요청 만들기(xxxReq) → AI 또는 규칙(RULE.xxx) → 답 검사(CHECK.xxx) → 화면
+   AI가 연결 안 됨 / 오류 / 형식이 틀림 / "cannot" 이면 규칙으로 만든 글을 대신 보여 줌 */
+const TASKV='oreum-ai-task/1';
+const AX={};                       // 자리별 상태: key → {state:'loading'|'ok'|'fallback', data, why}
+const sStr=(v,max)=>typeof v==='string'&&v.trim()?v.trim().slice(0,max):'';
+const oNames=os=>os.flatMap(o=>[o.name,...(o.alias||[])]);
+const partOfDay=()=>{const h=new Date().getHours(); return h<11?'오전':h<17?'오후':'저녁';};
+const today=()=>{const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const oFull=o=>({no:o.no,name:o.name,nameEn:o.nameEn,alias:o.alias||[],region:o.region,area:o.area,climbMin:o.climbMin,difficulty:o.difficulty,companions:o.companions,moods:o.moods,rainOk:!!o.rainOk,rainNote:o.rainNote||'',check:o.check||'',intro:o.intro||'',tagline:o.tagline||'',taglineEn:o.taglineEn||'',needsCheck:(o.verify||[]).length,verify:o.verify||[]});
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032; return w+(c>=0&&c<11172&&c%28?a:b);};
+
+async function aiTask(key,task,req,after){
+  AX[key]={state:'loading'}; render();
+  let st;
+  try{
+    const mode=aiMode(); if(mode==='off') throw 'off'; if(S.offline) throw 'offline';
+    let res;
+    if(mode==='mock'){ await sleep(700); res=RULETXT[task](req); }
+    else if(mode==='error'){ await sleep(700); throw 'error'; }
+    else res=await aiPost(req);
+    if(res&&res.status==='cannot') throw 'cannot';
+    st={state:'ok',data:CHECK[task](res,req)};
+  }catch(e){
+    const why=typeof e==='string'?e:'error';
+    let data=null; try{ data=CHECK[task](RULETXT[task](req),req); }catch(_){}
+    st={state:'fallback',why,data};
+  }
+  AX[key]=st; if(after) after(st); render();
+}
+// 화면에 "누가 쓴 글인지" 한 줄로 알려 줌
+function aiSrcLine(st){
+  if(!st) return '';
+  if(st.state==='loading') return `<p class="ai-wait"><span class="dot"></span>${t('axLoading')}${LT&&aiDemo==='config'?`<br><small>${t('aiSlow')}</small>`:''}</p>`;
+  if(st.state==='ok') return `<small class="src ai">AI · ${aiDemo==='mock'?t('aiMock'):(LT&&aiDemo==='config'?t('axLocal'):t('axAI'))}</small>`;
+  return `<small class="src">${t('aiWhy_'+(['off','offline','timeout','cannot','format'].includes(st.why)?st.why:'error'))} · ${t('axRule')}</small>`;
+}
+
+/* 요청 만들기 */
+function stampReq(o,memo){ return {schemaVersion:TASKV,task:'stampNote',lang:S.lang||'ko',oreum:oFull(o),
+  visit:{date:today(),partOfDay:partOfDay(),weather:T.ko.wx,who:S.w,memo:(memo||'').slice(0,20)},stampCount:S.stamps.length}; }
+function reportReq(){ const st=S.stamps.map(O).filter(Boolean);
+  return {schemaVersion:TASKV,task:'report',lang:S.lang||'ko',total:OREUMS.length,
+    prefs:{who:S.w,walk:S.walk,see:S.see,region:S.r,rain:!!S.rain},
+    stamped:st.map(o=>({no:o.no,name:o.name,region:o.region,moods:o.moods,climbMin:o.climbMin,tagline:o.tagline})),
+    candidates:OREUMS.filter(o=>!S.stamps.includes(o.no)).map(o=>({no:o.no,name:o.name,region:o.region,moods:o.moods,climbMin:o.climbMin,difficulty:o.difficulty,companions:o.companions,rainOk:!!o.rainOk,tagline:o.tagline,needsCheck:(o.verify||[]).length})),
+    ruleNext:(rankOreums().find(x=>!S.stamps.includes(x.o.no))||{o:{}}).o.no||''}; }
+function askReq(o,q){ const p=P(o.product); return {schemaVersion:TASKV,task:'ask',lang:S.lang||'ko',question:q.slice(0,120),oreum:oFull(o),
+  product:p?{name:p.name,taste:p.taste,season:p.season}:null}; }
+function introReq(o){ return {schemaVersion:TASKV,task:'introEn',lang:'en',oreum:oFull(o)}; }
+function giftReq(g,q){ const items=[...CORE.filter(id=>q[id]).map(id=>P(id)),...(q.set?[{name:'청 3종 세트',nameEn:'3-syrup set',taste:CORE.map(id=>P(id).name).join('·')}]:[])];
+  return {schemaVersion:TASKV,task:'gift',lang:S.lang||'ko',to:g.to,tone:g.tone,
+    items:items.map(p=>({name:p.name,nameEn:p.nameEn,taste:p.taste})),
+    oreums:S.stamps.slice(-5).map(O).filter(Boolean).map(o=>({name:o.name,nameEn:o.nameEn,tagline:o.tagline}))}; }
+
+/* 규칙으로 만든 글 (AI가 안 될 때, 그리고 시험용 가짜 응답) — AI 답과 같은 모양 */
+const RULETXT={
+  stampNote(r){ const o=r.oreum, m=o.moods.slice(0,2);
+    if(r.lang==='en') return {status:'ok',note:`${r.visit.date}: climbed ${o.nameEn} in about ${o.climbMin} min. A path where you can meet ${m.map(x=>EN[x]||x).join(' and ')}.${r.visit.memo?` Memo: ${r.visit.memo}.`:''}`,label:`Oreum No.${o.no} · stamp ${r.stampCount}`};
+    return {status:'ok',note:`${r.visit.date} ${r.visit.partOfDay}, ${josa(o.name,'에','에')} ${o.climbMin}분 걸려 올랐어요. ${m.length?m.join('·')+' 풍경을 만날 수 있는 길이에요.':''}${r.visit.memo?` 메모: ${r.visit.memo}.`:''}`,label:`${o.moods[0]||'오름'} 관찰 · ${r.stampCount}번째 오름`}; },
+  report(r){ const cnt={}, reg={}; r.stamped.forEach(o=>{o.moods.forEach(m=>cnt[m]=(cnt[m]||0)+1); reg[o.region]=(reg[o.region]||0)+1;});
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||'오름', topR=Object.entries(reg).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+    const nx=O(r.ruleNext)||O(r.candidates[0]?.no);
+    if(r.lang==='en') return {status:'ok',title:`${EN[top]||top} researcher`,summary:`You have studied ${r.stamped.length} of ${r.total} oreums. You walked most in the ${(EN[topR]||topR).toLowerCase()} and often met #${EN[top]||top}.`,next:{no:nx.no,reason:`It fits your answers best among the oreums you have not visited.`}};
+    return {status:'ok',title:`${top}파 연구원`,summary:`오름 ${r.total}곳 중 ${r.stamped.length}곳을 연구했어요. ${topR}쪽을 가장 많이 걸었고 #${josa(top,'을','를')} 자주 만났어요.`,next:{no:nx.no,reason:'아직 안 간 오름 중 고른 취향에 가장 잘 맞아요.'}}; },
+  ask(r){ const o=r.oreum, q=r.question, e=r.lang==='en'; let a;
+    if(/비|rain|미끄/i.test(q)) a=o.rainOk?(e?`It is walkable in the rain. ${o.rainNote}`:`비 와도 걸을 수 있는 편이에요. ${o.rainNote}`):(e?'It can be slippery in the rain.':'비 오는 날은 미끄러울 수 있어요.');
+    else if(/아이|가족|어르신|kid|child|family/i.test(q)) a=e?`Good with: ${o.companions.map(x=>EN[x]||x).join(', ')}. About ${o.climbMin} min, ${(EN[o.difficulty]||o.difficulty).toLowerCase()}.`:`${o.companions.join('·')}에게 맞는 오름이에요. ${o.climbMin}분, ${o.difficulty} 길이에요.`;
+    else if(/시간|분|걸려|얼마|힘들|난이도|long|hard|time/i.test(q)) a=e?`About ${o.climbMin} min to climb, ${(EN[o.difficulty]||o.difficulty).toLowerCase()}.`:`오르는 데 ${o.climbMin}분쯤, 난이도는 ${o.difficulty}예요.`;
+    else { const nt=notesFor(r).find(n=>(KB.notes.find(k=>k.id===n.id).keys||[]).some(k=>q.toLowerCase().includes(k.toLowerCase())));
+      if(nt) return {status:'ok',answer:nt.text+(e?' Please check official info before you go.':' 방문 전 공식 안내를 확인해 주세요.')}; }
+    if(!a) return {status:'unknown',answer:e?'The notebook has no answer for that. Please check official info before you go.':'연구 노트에는 그 정보가 없어요. 방문 전 공식 안내를 확인해 주세요.'};
+    return {status:'ok',answer:a+(o.needsCheck?(e?' Please check official info before you go.':' 방문 전 공식 안내를 확인해 주세요.'):'')}; },
+  introEn(r){ const o=r.oreum; return {status:'ok',intro:`${o.nameEn}: a place for ${o.moods.slice(0,2).map(x=>(EN[x]||x).toLowerCase()).join(" and ")}. About ${o.climbMin} min to climb (${(EN[o.difficulty]||o.difficulty).toLowerCase()}). The full introduction is in Korean only.`}; },
+  gift(r){ const it=r.items[0]||{name:'청',nameEn:'syrup',taste:''}, oe=r.oreums[0], e=r.lang==='en';
+    if(e) return {status:'ok',messages:[`I brought you ${it.nameEn} from Jeju. Enjoy it with warm water.`,`A taste of Jeju${oe?` from ${oe.nameEn}`:''}, for you.`,`Thinking of you. ${it.nameEn} from Jeju.`]};
+    const s=r.tone==='짧게';
+    return {status:'ok',messages:[
+      s?`제주에서 ${josa(it.name,'을','를')} 보내요.`:`제주에서 ${josa(it.name,'을','를')} 보내요. 따뜻한 물에 타서 천천히 드세요.`,
+      oe?(s?`${oe.name}에서 생각났어요.`:`${oe.name}에 오르다 생각났어요. 제주 맛을 조금 나눠요.`):(s?'제주 맛을 나눠요.':'제주에서 고른 맛을 조금 나눠요.'),
+      s?'늘 고마워요.':'제주의 하루를 조금 담아 보내요. 늘 고마워요.']}; }
+};
+
+/* 답 검사 — 형식, 길이, 그리고 허락한 오름 이름만 썼는지(strayNames) */
+const CHECK={
+  stampNote(res,req){ const note=sStr(res.note,160), label=sStr(res.label,24); if(!note) throw 'format';
+    const ok=oNames([O(req.oreum.no)]); if(strayNames(note+' '+label,ok).length) throw 'format'; return {note,label}; },
+  report(res,req){ const title=sStr(res.title,18), summary=sStr(res.summary,200), nx=res.next&&O(String(res.next.no));
+    if(!title||!summary||!nx||S.stamps.includes(nx.no)||!req.candidates.some(c=>c.no===nx.no)) throw 'format';
+    const reason=sStr(res.next.reason,80); const ok=oNames([...req.stamped.map(s=>O(s.no)),nx]);
+    if(strayNames(title+' '+summary+' '+reason,ok).length) throw 'format'; return {title,summary,next:{no:nx.no,reason}}; },
+  ask(res,req){ const answer=sStr(res.answer,220); if(!answer||!['ok','unknown'].includes(res.status)) throw 'format';
+    if(strayNames(answer,oNames([O(req.oreum.no)])).length) throw 'format'; return {answer,unknown:res.status==='unknown'}; },
+  introEn(res,req){ const intro=sStr(res.intro,400); if(!intro||/[가-힣]/.test(intro)) throw 'format'; return {intro}; },
+  gift(res,req){ if(!Array.isArray(res.messages)) throw 'format'; const ok=req.oreums.map(x=>x.name);
+    const ms=res.messages.map(m=>sStr(m,120)).filter(m=>m&&!strayNames(m,ok).length).slice(0,3); if(!ms.length) throw 'format'; return {messages:ms}; }
+};
+
+/* 자리마다 실행 */
+function runStampNote(no,memo){ const o=O(no);
+  aiTask('note:'+no,'stampNote',stampReq(o,memo),st=>{ if(st.data){ S.notes=S.notes||{}; S.notes[no]={...st.data,memo:memo||'',date:today(),src:st.state==='ok'?'ai':'rule'}; save(); } }); }
+function runReport(){ aiTask('report','report',reportReq(),st=>{ if(st.data){ S.report={...st.data,n:S.stamps.length,src:st.state==='ok'?'ai':'rule'}; save(); } }); }
+function runAsk(no,q){ if(!q.trim()) return; askQ[no]=q.trim(); aiTask('ask:'+no,'ask',askReq(O(no),q.trim())); }
+function runIntro(no){ aiTask('intro:'+no,'introEn',introReq(O(no)),st=>{ if(st.state==='ok'){ S.introEn=S.introEn||{}; S.introEn[no]=st.data.intro; save(); } }); }
+function runGift(){ const g=sheet.gift; aiTask('gift','gift',giftReq(g,sheet.q)); }
+const askQ={};
+
+/* 화면 조각 */
+function noteCardHTML(no,editable){
+  const n=(S.notes||{})[no], st=AX['note:'+no];
+  let h=`<div class="card axcard"><div class="lbl">📓 ${t('noteT')}</div>`;
+  if(st&&st.state==='loading') return h+aiSrcLine(st)+'</div>';
+  if(n){ h+=`<div class="memo-label">${esc(n.label)}</div><p class="ax-text">${esc(n.note)}</p><small class="src ${n.src==='ai'?'ai':''}">${n.src==='ai'?'🤖 '+t('noteByAI'):t('noteByRule')} · ${esc(n.date)}</small>`;
+    if(st&&st.state==='fallback') h+=`<br>${aiSrcLine(st)}`; }
+  if(editable){ h+=`<form class="code ax-form" data-f="note" data-no="${no}"><input class="field" name="memo" maxlength="20" placeholder="${t('memoPh')}" aria-label="${t('memoPh')}" autocomplete="off" value="${esc(n?.memo||'')}"><button class="btn ${n?'sub':'main'}" type="submit">${n?t('noteAgain'):t('noteBtn')}</button></form><p class="note">${t('noteHelp')}</p>`; }
+  else if(!n) h+=`<p class="note">${t('noteNone')}</p>`;
+  return h+'</div>';
+}
+function reportHTML(){
+  const n=S.stamps.length; if(!n) return '';
+  const r=S.report, st=AX.report;
+  let h=`<div class="card axcard"><div class="lbl">🔬 ${t('repT')}</div>`;
+  if(st&&st.state==='loading') return h+aiSrcLine(st)+'</div>';
+  if(r){ const nx=O(r.next.no);
+    h+=`<h3 class="serif" style="margin:2px 0 4px">${esc(r.title)}</h3><p class="ax-text">${esc(r.summary)}</p>`;
+    if(nx&&!S.stamps.includes(nx.no)) h+=`<div class="lbl" style="margin-top:6px">${t('repNext')}</div><button class="rk" data-a="detail" data-no="${nx.no}"><span class="rn ai">→</span>${pic(nx)}<span class="b"><b>${nm(nx)}</b><span>${esc(r.next.reason)}</span></span></button>`;
+    h+=`<small class="src ${r.src==='ai'?'ai':''}">${r.src==='ai'?'AI · '+t('repByAI'):t('repByRule')}</small>${st&&st.state==='fallback'?'<br>'+aiSrcLine(st):''}`;
+    h+=`<button class="btn sub wide" data-a="report" style="margin-top:8px">${r.n!==n?t('repStale').replace('{n}',n):t('repAgain')}</button>`; }
+  else h+=`<p class="note" style="margin:0 0 8px">${t('repHelp')}</p><button class="btn main wide" data-a="report">${t('repBtn')}</button>`;
+  return h+'</div>';
+}
+function askHTML(o){
+  const st=AX['ask:'+o.no], q=askQ[o.no];
+  let h=`<div class="card axcard"><div class="lbl">💬 ${t('askT')}</div>
+    <form class="code ax-form" data-f="ask" data-no="${o.no}"><input class="field" name="q" maxlength="80" placeholder="${t('askPh')}" aria-label="${t('askT')}" autocomplete="off"><button class="btn main" type="submit">${t('askBtn')}</button></form>
+    <div class="row chips">${t('askEx').map(x=>`<button class="chip" data-a="askex" data-no="${o.no}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+  if(st&&q){ h+=`<div class="qa"><b>Q. ${esc(q)}</b>`;
+    if(st.state==='loading') h+=aiSrcLine(st);
+    else if(st.data) h+=`<p class="ax-text">A. ${esc(st.data.answer)}</p>${aiSrcLine(st)}`;
+    else h+=aiSrcLine(st);
+    h+='</div>'; }
+  return h+'</div>';
+}
+function introEnHTML(o){
+  const cached=(S.introEn||{})[o.no], st=AX['intro:'+o.no];
+  if(cached) return `<p style="font-size:16px;margin:6px 0 4px">${esc(cached)}</p><small class="src ai">AI · ${t('introAI')}</small>`;
+  if(!st&&aiMode()!=='off'&&!S.offline) setTimeout(()=>{ if(!AX['intro:'+o.no]) runIntro(o.no); },0);
+  if(st&&st.state==='loading') return `<p style="font-size:16px;margin:6px 0 4px">${esc(o.taglineEn||'')}</p>${aiSrcLine(st)}`;
+  const fb=RULETXT.introEn(introReq(o)).intro;
+  return `<p style="font-size:16px;margin:6px 0 4px">${esc(fb)}</p>${st?aiSrcLine(st):`<small class="src">${t('aiWhy_'+(S.offline?'offline':'off'))} · ${t('axRule')}</small>`}`;
+}
+function giftHTML(){
+  const g=sheet.gift, st=AX.gift;
+  let h=`<div class="lbl" style="margin-top:12px">🎁 ${t('giftT')}</div>
+    <div class="seg" style="grid-template-columns:repeat(4,1fr)">${['가족','친구','연인','동료'].map(x=>`<button aria-pressed="${g.to===x}" data-a="giftto" data-v="${x}">${w(x)}</button>`).join('')}</div>
+    <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:6px">${['따뜻하게','유쾌하게','짧게'].map(x=>`<button aria-pressed="${g.tone===x}" data-a="gifttone" data-v="${x}">${w(x)}</button>`).join('')}</div>
+    <button class="btn sub wide" data-a="giftgen" style="margin-top:6px">${t('giftBtn')}</button>`;
+  if(st&&st.state==='loading') h+=aiSrcLine(st);
+  else if(st&&st.data){ h+=`<div class="gift-opts">${st.data.messages.map((m,i)=>`<button class="gopt" data-a="giftpick" data-i="${i}" aria-pressed="${g.msg===m}">${esc(m)}</button>`).join('')}</div>${aiSrcLine(st)}`; }
+  h+=`<textarea class="field" id="giftMsg" rows="2" maxlength="120" placeholder="${t('giftPh')}" aria-label="${t('giftT')}">${esc(g.msg||'')}</textarea>`;
+  return h;
+}
+// 같은 취향으로 고른 규칙 추천과 AI 추천을 나란히 보여 줌
+function cmpHTML(ranked,picks){
+  const n=Math.max(3,picks.length), R=ranked.slice(0,n).map(x=>x.o), A=picks.map(p=>p.o);
+  const rs=new Set(R.map(o=>o.no)), as=new Set(A.map(o=>o.no)), same=A.filter(o=>rs.has(o.no)).length;
+  const cell=(o,other)=>o?`<td${other.has(o.no)?' class="same"':''}>${other.has(o.no)?'● ':''}${nm(o)}</td>`:'<td>–</td>';
+  let rows=''; for(let i=0;i<n;i++) rows+=`<tr><th>${i+1}</th>${cell(R[i],as)}${cell(A[i],rs)}</tr>`;
+  return `<div class="cmp"><div class="lbl" style="margin:0 0 6px">${t('cmpT')}</div><table><thead><tr><th></th><th>${t('cmpRule')}</th><th>${t('cmpAI')}</th></tr></thead><tbody>${rows}</tbody></table><small>${t('cmpSame').replace('{n}',same).replace('{t}',A.length)}</small></div>`;
+}
+function ruleMini(ranked,n=3){
+  return `<ol class="mini">${ranked.slice(0,n).map((x,i)=>`<li><button class="rk" data-a="detail" data-no="${x.o.no}"><span class="rn">${i+1}</span>${pic(x.o)}<span class="b"><b>${nm(x.o)}</b><span>${esc((x.reasons.filter(y=>y.pts>5&&!y.warn).sort((a,b)=>(/동선/.test(a.ko)?1:0)-(/동선/.test(b.ko)?1:0))[0]||{})[en()?'en':'ko']||tl(x.o))}</span></span><span class="sc fit">${fitWord(x.score)}</span></button></li>`).join('')}</ol>`;
+}
+function aiHTML(ranked){
+  const mode=aiMode(), cur=ai.key===prefKey()?ai:{state:mode==='off'?'fallback':'idle',why:'off'};
+  const st=mode==='off'?{...cur,state:'fallback',why:'off'}:cur;
+  if(st.state==='fallback'&&st.why==='off') return '';
+  let h=`<div class="card aicard" aria-live="polite"><div class="ai-hd"><span class="ai-badge">AI</span><div><div class="lbl" style="margin:0">${t('aiT')}</div>`;
+  if(st.state==='ok'){
+    h+=`<small>${aiDemo==='mock'?t('aiMock'):(LT&&aiDemo==='config'?t('aiLocal'):t('aiNote'))}</small></div></div>${st.summary?`<p class="ai-sum">${esc(st.summary)}</p>`:''}<ol class="mini">${st.picks.map((p,i)=>`<li><button class="rk" data-a="detail" data-no="${p.o.no}"><span class="rn ai">${i+1}</span>${pic(p.o)}<span class="b"><b>${nm(p.o)}</b><span>${esc(p.reason)}</span>${p.tip?`<span class="tip">💡 ${esc(p.tip)}</span>`:''}</span></button></li>`).join('')}</ol>${st.course?`<div class="ai-course"><b>${t('aiCourse')}</b><p>${esc(st.course)}</p></div>`:''}${(st.fixes||[]).length?`<div class="ai-fix"><b>⚠ ${t('aiFixT')}</b><ul>${st.fixes.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}${cmpHTML(ranked,st.picks)}<button class="btn sub wide" data-a="askai">${t('aiAgain')}</button>`;
+  } else if(st.state==='loading'){
+    h+=`<small>${LT&&aiDemo==='config'?t('aiSentLocal'):t('aiSent')}</small></div></div><p class="ai-wait"><span class="dot"></span>${t('aiLoading')}${LT&&aiDemo==='config'?`<br><small>${t('aiSlow')}</small>`:''}</p>`;
+  } else if(st.state==='fallback'){
+    h+=`<small>${t('aiWhy_'+(['off','offline','timeout','cannot','format'].includes(st.why)?st.why:'error'))}</small></div></div><p class="ai-fb">${t('aiFallback')}</p>${ruleMini(ranked)}${mode!=='off'?`<button class="btn sub wide" data-a="askai">${t('aiRetry')}</button>`:''}`;
+  } else {
+    h+=`<small>${t('aiIdle')}</small></div></div><button class="btn main wide" data-a="askai">${t('aiAsk')}</button>`;
+  }
+  return h+'</div>';
+}
+const fitWord=s=>s>=90?L('잘 맞아요','Great match'):s>=75?L('꽤 맞아요','Good match'):s>=60?L('맞는 편','Fair match'):L('조금 맞아요','Partial');
+function top5HTML(ranked){
+  const r=(x)=>x.reasons.filter(y=>y.pts>0&&!y.warn).slice(0,3).map(y=>`<li>✓ ${esc(en()?y.en:y.ko)}</li>`).join('')+x.reasons.filter(y=>y.pts<0||y.warn).map(y=>`<li class="neg">⚠ ${esc(en()?y.en:y.ko)}</li>`).join('')+(x.out?`<li class="neg">↗ ${en()?`In the ${EN[x.o.region]}, outside your pick`:`${x.o.region}쪽이에요 (고른 지역 밖)`}</li>`:'');
+  return `<div class="card top5"><div class="lbl">${t('top5')}</div><p class="en" style="margin:0 0 8px">${t('top5P')}</p><ol>${ranked.slice(0,5).map((x,i)=>`<li><button class="rk" data-a="detail" data-no="${x.o.no}"><span class="rn">${i+1}</span>${pic(x.o)}<span class="b"><b>${nm(x.o)}</b><span class="tl">${tl(x.o)}</span><span class="meter" aria-hidden="true"><i style="width:${x.score}%"></i></span></span><span class="sc fit">${fitWord(x.score)}</span></button><ul class="rs">${r(x)}</ul></li>`).join('')}</ol></div>`;
+}
+function scrHome(){
+  const n=S.stamps.length, next=TIERS.find(x=>x[0]>n), goal=next?next[0]:27, ranked=rankOreums(), top=ranked[0];
+  let h=`<div class="home-hero"><p class="hi">${t('homeHi')(n)}</p><p>${t('homeSub')}</p>
+    <div class="hp"><b>${t('homeProg')(n)}</b><span>${next?t('next')(next[0]-n,en()?next[2]:next[1]):t('allDone')}</span></div><div class="bar"><i style="width:${Math.min(100,n/goal*100)}%"></i></div>
+    <button class="hstep" data-a="tab" data-v="mine"><span>👣 ${L('걸음 스탬프','Step stamps')} <b>${stepStamps()}/50</b></span><span>${stepStamps()>=STEP_MAX?L('모두 모았어요','All done'):L(`다음까지 ${fmtN(STEP_PER-(S.steps||0)%STEP_PER)}보`,`${fmtN(STEP_PER-(S.steps||0)%STEP_PER)} to next`)} ›</span></button></div>`;
+  h+=`<div class="wx"><span aria-hidden="true">☔</span><div>${t('wx')}<small>${t('wxS')}</small></div></div>`;
+  if(top){ const why=top.reasons.filter(y=>y.pts>0&&!y.warn).slice(0,2).map(y=>esc(en()?y.en:y.ko)).join(' · ');
+    h+=`<div class="card home-today"><div class="lbl">${t('homeToday')}</div><button class="stop" data-a="detail" data-no="${top.o.no}">${pic(top.o)}<span class="b"><b>${nm(top.o)}</b><span class="tl">${tl(top.o)}</span><span>No.${top.o.no} · ${top.o.climbMin}${t('min')} · ${w(top.o.difficulty)}</span></span></button>${why?`<div class="why" style="margin-top:8px">✓ ${why}</div>`:''}
+      <button class="btn sub" data-a="prefs" style="margin-top:8px">${t('homePrefs')}</button></div>`; }
+
+  h+=`<div class="lbl">${L('나에게 맞춤','Just for you')}</div><div class="home-quick three">
+    <button data-a="goto" data-v="taste">🍊 ${L('맞는 청','My syrup')}<small>${L('맛 고르기','Pick a taste')}</small></button>
+    <button data-a="goto" data-v="season">📅 ${L('언제 올까','When to come')}<small>${L('달 고르기','Pick a month')}</small></button>
+    <button data-a="goto" data-v="quick">⏱ ${L('남은 시간','Short on time')}<small>${L('짧은 코스','Quick course')}</small></button></div>`;
+  const last=[...S.stamps].reverse().find(no=>(S.notes||{})[no]);
+  h+=last?`<div class="lbl">${t('homeLast')}</div>`+noteCardHTML(last,false):`<div class="state"><p>${t('homeNoNote')}</p></div>`;
+  return h;
+}
+/* ───────── 맞춤 기능 3가지 ─────────
+   ① 나에게 맞는 청 찾기(taste) ② 언제 오면 좋을까(season) ③ 남은 시간 코스(quick)
+   데이터: match-data.json (맛 점수·계절·이동 시간, 모두 확인 필요) + oreums.json
+   규칙(점수)으로 결과를 만들고, 고른 값은 이 브라우저에 저장함 */
+let MD=null;
+const L=(k,e)=>en()?e:k;
+const NOWM=()=>new Date().getMonth()+1;
+function mdEnsure(){
+  S.tq=Object.assign({flavor:'aroma',drink:'tea',low:'any',who:'me'},S.tq||{});
+  S.sq=Object.assign({m:NOWM(),see:'any'},S.sq||{});
+  S.qq=Object.assign({from:'북',h:4,end:'공항',rain:false,buy:true},S.qq||{});
+}
+const mChips=(g,k,opts,cur)=>`<div class="row">${opts.map(([v,ko,e])=>`<button class="chip" aria-pressed="${String(cur)===String(v)}" data-a="mset" data-g="${g}" data-k="${k}" data-v="${v}">${L(ko,e)}</button>`).join('')}</div>`;
+const mQ=(i,label,body)=>`<section class="q"><div class="qh"><span class="qn">${i}</span><h3>${label}</h3></div>${body}</section>`;
+const mDraft=()=>`<p class="note" style="margin-top:4px">⚠ ${L('맛 점수·계절·이동 시간은 아직 확인 전인 초안이에요 (확인 필요).','Taste scores, seasons and travel times are unverified drafts.')}</p>`;
+const mWait=()=>`<div class="state"><p>${L('맞춤 데이터를 읽는 중이에요…','Loading…')}</p></div>`;
+const mHead=(h,p)=>`<div class="prefs-hd"><h2 class="serif">${h}</h2><p>${p}</p></div>`;
+
+/* ① 나에게 맞는 청 찾기 */
+const FLAV=[['sweet','달콤하게','Sweet'],['sour','새콤하게','Tangy'],['aroma','향긋하게','Fragrant'],['bitter','쌉쌀하게','Bittersweet']];
+const DRINK=[['tea','따뜻한 차','Warm tea'],['soda','탄산수','Sparkling water'],['yogurt','요거트·빵','Yogurt & bread']];
+function tasteRank(){
+  const q=S.tq, m=NOWM(), fl=FLAV.find(x=>x[0]===q.flavor), dr=DRINK.find(x=>x[0]===q.drink);
+  return PRODUCTS.map(p=>{
+    const f=MD.taste.products[p.id]; if(!f) return null;
+    let s=f[q.flavor]*20; const why=[], neg=[];
+    if(f[q.flavor]>=4) why.push(L(`${fl[1].replace('하게','한')} 맛이 진해요 (${f[q.flavor]}/5)`,`Strong ${fl[2].toLowerCase()} taste (${f[q.flavor]}/5)`));
+    if(f.drink.includes(q.drink)){ s+=15; why.push(L(`${dr[1]}에 잘 어울려요`,`Goes well with ${dr[2].toLowerCase()}`)); } else s-=10;
+    if(q.low==='yes'){ if(f.lowSugar){ s+=25; why.push(L('설탕을 줄였어요','Less sugar')); } else if(f.sweet>=4){ s-=15; neg.push(L('단맛이 강해요','Quite sweet')); } }
+    if(p.line==='정규'){ s+=q.who==='gift'?12:6; why.push(L('지금 살 수 있어요','Available now')); }
+    else if(p.line==='시즌 한정'){ if(monthIn(p.season,m)){ s+=4; why.push(L(`지금 철이에요 (${p.season})`,`In season now (${p.season})`)); } else { s-=6; neg.push(L(`${p.season}에만 나와요`,`Only in ${p.season}`)); } }
+    else { s-=20; neg.push(L('아직 기획 중인 청이에요','Still being planned')); }
+    return {p,f,s,why,neg};
+  }).filter(Boolean).sort((a,b)=>b.s-a.s);
+}
+function scrTaste(){
+  if(!MD) return mWait();
+  const q=S.tq;
+  let h=mHead(L('나에게 맞는 청 찾기','Find my syrup'),L('네 가지만 고르면 오늘의 맛을 찾아 드려요.','Pick four answers and we will find your taste.'));
+  h+=mQ(1,L('어떤 맛이 좋아요?','Which taste do you like?'),mChips('tq','flavor',FLAV,q.flavor));
+  h+=mQ(2,L('어떻게 마실 거예요?','How will you have it?'),mChips('tq','drink',DRINK,q.drink));
+  h+=mQ(3,L('단맛을 줄이고 싶어요?','Less sugar?'),mChips('tq','low',[['yes','네, 덜 달게','Yes, less sweet'],['any','상관없어요','Does not matter']],q.low));
+  h+=mQ(4,L('누가 마셔요?','Who is it for?'),mChips('tq','who',[['me','나','Me'],['gift','선물','A gift']],q.who));
+  const r=tasteRank(), top=r[0];
+  if(!top) return h;
+  const os=OREUMS.filter(o=>o.product===top.p.id), core=CORE.includes(top.p.id);
+  h+=`<div class="card match-top"><div class="lbl">${L('나에게 맞는 청','Your syrup')}</div>
+    <div class="row" style="justify-content:space-between;align-items:center"><h3 class="serif" style="margin:0">${pn(top.p)}</h3>${lineTag(top.p)}</div>
+    <div class="en">${esc(en()?'':top.p.taste)}${en()?'':' · '}${esc(top.p.season)}${core?' · '+won(PRICE):''}</div>
+    <ul class="mwhy">${top.why.map(x=>`<li>✓ ${esc(x)}</li>`).join('')}${top.neg.map(x=>`<li class="neg">⚠ ${esc(x)}</li>`).join('')}</ul>
+    <p class="mpair">🥄 ${esc(en()?'':top.f.pairing)}${en()?'Stir 1–2 spoons into a cup.':''}</p>
+    ${os.length?`<div class="lbl" style="margin-top:8px">${L('이 맛의 오름','Oreums with this label')}</div>${os.map(o=>`<button class="stop" data-a="detail" data-no="${o.no}">${pic(o)}<span class="b"><b>${nm(o)}</b><span class="tl">${tl(o)}</span></span></button>`).join('')}`:''}
+    ${core?`<button class="btn main wide" data-a="order" data-p="${top.p.id}" style="margin-top:10px">${q.who==='gift'?L('🎁 선물로 보내기','🎁 Send as a gift'):L('📦 이 청 주문하기','📦 Order this syrup')}</button>`
+      :`<button class="btn sub wide" data-a="notify" data-id="${top.p.id}" style="margin-top:10px" ${S.notify.includes(top.p.id)?'disabled':''}>${S.notify.includes(top.p.id)?t('notified'):t('notify')}</button>`}</div>`;
+  h+=`<div class="card"><div class="lbl">${L('이런 청도 어울려요','Also a good match')}</div>${r.slice(1,3).map((x,i)=>`<div class="malt"><span class="rn">${i+2}</span><div><b>${pn(x.p)}</b> ${lineTag(x.p)}<div class="en">${esc(x.why[0]||x.neg[0]||'')}</div></div></div>`).join('')}</div>`;
+  return h+mDraft();
+}
+
+/* ② 언제 오면 좋을까 */
+const MONS=[1,2,3,4,5,6,7,8,9,10,11,12];
+const mName=m=>en()?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]:m+'월';
+function seasonRank(){
+  const m=S.sq.m, SM=MD.seasons.moods, sd=SEE.find(x=>x[0]===S.sq.see)||SEE[0], tags=sd[1]?sd[1].concat(sd[3]||[]):null;
+  const ranked=OREUMS.map(o=>{
+    let s=0; const why=[], neg=[];
+    o.moods.forEach(md=>{ const d=SM[md]; if(!d) return;
+      const on=d.months==='all'||d.months.includes(m), best=d.best.includes(m);
+      if(best){ s+=30; why.push(L(`${m}월은 #${md} 제철이에요`,`${mName(m)} is the best time for ${(EN[md]||md).toLowerCase()}`)); }
+      else if(on&&d.months!=='all'){ s+=18; why.push(L(`#${md}도 ${m}월에 볼 수 있어요`,`You can see ${(EN[md]||md).toLowerCase()} in ${mName(m)}`)); }
+      else if(on) s+=4;
+      else if(tags&&tags.includes(md)) neg.push(L(`#${md} 제철은 ${d.months[0]}~${d.months.at(-1)}월이에요`,`${EN[md]||md}: ${mName(d.months[0])}–${mName(d.months.at(-1))}`));
+    });
+    if(tags){ const hit=o.moods.filter(md=>tags.includes(md)); if(hit.length&&hit.some(md=>{const d=SM[md]; return !d||d.months==='all'||d.months.includes(m);})) s+=40; else s-=40; }
+    if(sd[1]&&o.moods.some(md=>sd[1].includes(md)&&SM[md]&&(SM[md].months==='all'||SM[md].months.includes(m)))) s+=25;
+    if(S.r!=='전체'&&o.region===S.r) s+=5;
+    const cau=MD.seasons.cautions.find(c=>c.oreums&&c.oreums.includes(o.no)&&c.months.includes(m));
+    if(cau){ s-=10; neg.push(cau.text); }
+    return {o,s,why,neg};
+  }).sort((a,b)=>b.s-a.s);
+  let better=null;
+  if(sd[1]){ const bm=new Set(); sd[1].forEach(md=>{const d=SM[md]; if(d) d.best.forEach(x=>bm.add(x));}); if(bm.size&&!bm.has(m)) better=[...bm].sort((a,b)=>a-b); }
+  return {ranked,tags,better};
+}
+function scrSeason(){
+  if(!MD) return mWait();
+  const m=S.sq.m, SM=MD.seasons.moods;
+  let h=mHead(L('언제 오면 좋을까','Best time to visit'),L('여행하는 달을 고르면 그달에 좋은 오름과 청을 알려 드려요.','Pick your travel month to see the oreums and syrups of that month.'));
+  h+=mQ(1,L('몇 월에 여행해요?','When are you travelling?'),`<div class="mgrid">${MONS.map(x=>`<button class="chip" aria-pressed="${m===x}" data-a="mset" data-g="sq" data-k="m" data-v="${x}">${mName(x)}</button>`).join('')}</div>`);
+  h+=mQ(2,t('seeQ'),`<div class="row">${SEE.map(([k,,l])=>`<button class="chip" aria-pressed="${S.sq.see===k}" data-a="mset" data-g="sq" data-k="see" data-v="${k}">${t(l)}</button>`).join('')}</div>`);
+  const {ranked,better}=seasonRank();
+  const scenes=Object.entries(SM).filter(([,d])=>d.best.includes(m)).map(([k,d])=>d.say);
+  h+=`<div class="card"><div class="lbl">${L(`${m}월의 오름 풍경`,`Oreums in ${mName(m)}`)}</div><div class="row">${scenes.map(x=>`<span class="tag">${esc(en()?x.replace(/\s*\(.*\)/,''):x)}</span>`).join('')}</div>
+    ${better?`<p class="mbetter">↗ ${L('고른 풍경은','For this view,')} ${better.map(x=>`<button class="chip mini" data-a="mset" data-g="sq" data-k="m" data-v="${x}">${mName(x)}</button>`).join(' ')} ${L('에 오면 더 좋아요.','is better.')}</p>`:''}</div>`;
+  h+=`<div class="card top5"><div class="lbl">${L(`${m}월에 좋은 오름`,`Good in ${mName(m)}`)}</div><ol>${ranked.slice(0,5).map((x,i)=>`<li><button class="rk" data-a="detail" data-no="${x.o.no}"><span class="rn">${i+1}</span>${pic(x.o)}<span class="b"><b>${nm(x.o)}</b><span class="tl">${tl(x.o)}</span></span></button><ul class="why">${x.why.slice(0,2).map(y=>`<li>✓ ${esc(y)}</li>`).join('')}${x.neg.slice(0,1).map(y=>`<li class="neg">⚠ ${esc(y)}</li>`).join('')}</ul></li>`).join('')}</ol></div>`;
+  const syr=PRODUCTS.filter(p=>p.line==='시즌 한정'&&monthIn(p.season,m));
+  h+=`<div class="card"><div class="lbl">${L(`${m}월에 나오는 청`,`Syrups in ${mName(m)}`)}</div>${syr.length?syr.map(p=>`<div class="malt"><span class="rn">🍊</span><div><b>${pn(p)}</b> ${lineTag(p)}<div class="en">${esc(en()?p.season:p.taste+' · '+p.season)}</div></div></div>`).join(''):`<p class="en" style="margin:0">${L('이달엔 시즌 한정 청이 없어요. 정규 3종은 일 년 내내 있어요.','No seasonal syrup this month; the three regular ones are always available.')}</p>`}</div>`;
+  const cau=MD.seasons.cautions.filter(c=>!c.oreums&&c.months.includes(m));
+  if(cau.length) h+=`<div class="wx"><span aria-hidden="true">⚠</span><div>${cau.map(c=>esc(c.text)).join('<br>')}</div></div>`;
+  return h+mDraft();
+}
+
+/* ③ 남은 시간 코스 */
+const QEND=[['공항','공항','Airport'],['숙소','숙소','My stay']];
+function tmin(a,b){ const T=MD.travel; if(a===b) return a==='공항'?0:T.sameRegion; return T.minutes[a+'-'+b]??T.minutes[b+'-'+a]??60; }
+const clock=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function openAt(h,d){ const r=(h||'').match(/(\d+):(\d+)\D+(\d+):(\d+)/); if(!r) return true; const x=d.getHours()*60+d.getMinutes(); return x>=+r[1]*60+ +r[2] && x<=+r[3]*60+ +r[4]-15; }
+function quickPlan(){
+  const q=S.qq, T=MD.travel, budget=q.h*60, endR=q.end==='공항'?'공항':q.from, start=new Date();
+  const pref=Object.fromEntries(rankOreums().map(x=>[x.o.no,x.score]));
+  let pos=q.from, used=0; const stops=[];
+  const shopNeed=p=>q.buy?Math.min(...SELLERS.map(s=>{const r=T.sellerRegion[s.id]; return tmin(p,r)+T.shopStop+tmin(r,endR);})):tmin(p,endR);
+  for(let i=0;i<3;i++){ let best=null;
+    OREUMS.forEach(o=>{ if(stops.some(s=>s.o===o)) return; if(q.rain&&!o.rainOk) return;
+      const go=tmin(pos,o.region), stay=o.climbMin*2+T.visitExtra;
+      if(used+go+stay+shopNeed(o.region)>budget) return;
+      const val=(pref[o.no]||0)*0.5-go*1.5-(S.stamps.includes(o.no)?20:0);
+      if(!best||val>best.val) best={o,go,stay,val}; });
+    if(!best) break; stops.push(best); used+=best.go+best.stay; pos=best.o.region; }
+  let seller=null;
+  if(q.buy){ const at=new Date(start.getTime()+used*60000);
+    SELLERS.map(s=>{const r=T.sellerRegion[s.id], go=tmin(pos,r), arr=new Date(at.getTime()+go*60000); return {s,r,go,back:tmin(r,endR),open:openAt(s.h,arr),arr};})
+      .filter(x=>used+x.go+T.shopStop+x.back<=budget).sort((a,b)=>(b.open-a.open)||((a.go+a.back)-(b.go+b.back)))
+      .slice(0,1).forEach(x=>{ seller=x; used+=x.go+T.shopStop; pos=x.r; }); }
+  const last=tmin(pos,endR); used+=last;
+  return {stops,seller,last,used,budget,start,end:new Date(start.getTime()+used*60000)};
+}
+function scrQuick(){
+  if(!MD) return mWait();
+  const q=S.qq;
+  let h=mHead(L('남은 시간 코스','Short-on-time course'),L('지금 있는 곳과 남은 시간을 고르면, 시간 안에 돌 수 있는 코스를 짜 드려요.','Pick where you are and how much time you have left.'));
+  h+=mQ(1,L('지금 어디에 있어요?','Where are you now?'),mChips('qq','from',REGIONS.slice(1).map(r=>[r,r,EN[r]||r]),q.from));
+  h+=mQ(2,L('남은 시간은요?','How much time is left?'),mChips('qq','h',[[2,'2시간','2 hrs'],[4,'4시간','4 hrs'],[6,'6시간','6 hrs']],q.h));
+  h+=mQ(3,L('마지막엔 어디로 가요?','Where do you finish?'),mChips('qq','end',QEND,q.end));
+  h+=mQ(4,L('조건','Options'),mChips('qq','rain',[[q.rain?0:1,q.rain?'☔ 비 와요 (켜짐)':'☔ 비 와요',q.rain?'☔ Rainy (on)':'☔ Rainy']],1)+mChips('qq','buy',[[q.buy?0:1,q.buy?'🍊 청 사 가기 (켜짐)':'🍊 청 사 가기',q.buy?'🍊 Buy syrup (on)':'🍊 Buy syrup']],1));
+  const r=quickPlan(), T=MD.travel; let at=new Date(r.start), pos=q.from;
+  const step=(icon,txt,sub)=>`<li class="tstep"><span class="ti">${icon}</span><div>${txt}${sub?`<small>${sub}</small>`:''}</div></li>`;
+  const plus=m=>{ at=new Date(at.getTime()+m*60000); return clock(at); };
+  let tl_=step('📍',L(`${clock(at)} · ${w(q.from)}에서 출발`,`${clock(at)} · Leave from the ${EN[q.from]||q.from}`));
+  r.stops.forEach(x=>{ tl_+=step('🚗',L(`이동 약 ${x.go}분`,`Drive about ${x.go} min`));
+    const arr=plus(x.go); plus(x.stay);
+    tl_+=`<li class="tstep"><span class="ti">⛰</span><button class="stop" data-a="detail" data-no="${x.o.no}">${pic(x.o)}<span class="b"><b>${arr} · ${nm(x.o)}</b><span>${L(`오르고 내려오기 약 ${x.stay}분`,`About ${x.stay} min up and down`)}${S.stamps.includes(x.o.no)?L(' · 도장 있음',' · stamped'):''}</span></span></button></li>`; pos=x.o.region; });
+  if(r.seller){ const s=r.seller; tl_+=step('🚗',L(`이동 약 ${s.go}분`,`Drive about ${s.go} min`)); const arr=plus(s.go); plus(T.shopStop);
+    tl_+=step('🍊',`${arr} · ${esc(nm(s.s))}${L('에서 청 사기',': buy syrup')}`,`${L('영업','Open')} ${s.s.h}${s.open?'':L(' · 도착 때 문을 닫았을 수 있어요',' · may be closed when you arrive')}`); }
+  if(r.last) tl_+=step('🚗',L(`이동 약 ${r.last}분`,`Drive about ${r.last} min`));
+  const left=r.budget-r.used;
+  tl_+=step(q.end==='공항'?'✈':'🏠',`${plus(r.last)} · ${q.end==='공항'?L('공항 도착','Arrive at the airport'):L('숙소 도착','Back at your stay')}`,L(`남는 시간 약 ${left}분`,`About ${left} min to spare`));
+  h+=`<div class="card"><div class="lbl">${L(`${q.h}시간 코스`,`${q.h}-hour course`)} · ${r.stops.length?L(`오름 ${r.stops.length}곳`,`${r.stops.length} oreum${r.stops.length>1?'s':''}`):L('오름 없음','no oreum')}</div>
+    ${r.stops.length?'':`<p class="en">${L('이 시간 안에 오를 수 있는 오름이 없어요. 시간을 늘리거나 출발 지역을 바꿔 보세요.','No oreum fits in this time. Try more time or another area.')}</p>`}
+    <ol class="tline">${tl_}</ol>
+    ${r.stops.length?`<button class="btn main wide" data-a="quickplan" style="margin-top:8px">${t('addPlan')}</button>`:''}</div>`;
+  if(q.end==='공항') h+=`<div class="wx"><span aria-hidden="true">📦</span><div>${L('짐이 무겁다면 청을 택배로 보내요. 출국 공항으로 받으려면 출발 전날까지 주문하는 게 좋아요 (확인 필요).','Too heavy? Ship it. For airport pick-up, order by the day before you fly (unverified).')}</div></div>`;
+  return h+`<p class="note">${L('이동 시간은 차로 가는 대략의 시간이고, 오름 한 곳에 오르는 시간 × 2 + 15분을 잡았어요.','Drive times are rough; each oreum counts climb time × 2 + 15 min.')}</p>`+mDraft();
+}
+function scrCourse(){
+  const ranked=rankOreums(), list=ranked.filter(x=>x.score>=60).map(x=>x.o), c=pickCourse(ranked), weak=ranked[0].score<60;
+  const key=c?'c:'+c.stops.map(o=>o.no).join('-'):'', inPlan=c&&S.plan.some(p=>p.k===key);
+  let h='';
+  if(S.near && !S.offline){ h+=`<div class="banner"><p>📍 ${t('nearQR')}</p><button class="btn main" data-a="qr">${t('nearQRb')}</button></div>`; }
+  if(S.plan.length){ h+=`<div class="card plan"><div class="lbl">${t('plan')}</div><ul>${S.plan.map((p,i)=>`<li><span>${esc(en()?p.en:p.ko)}</span><button class="x" data-a="unplan" data-i="${i}">${t('del')}</button></li>`).join('')}</ul></div>`; }
+  h+=`<div class="wx"><span aria-hidden="true">☔</span><div>${t('wx')}<small>${t('wxS')}</small></div></div>`;
+  h+=`<div class="card prefsum"><div><div class="lbl">${t('myPrefs')}</div><b>${whyLine()}</b></div><button class="btn sub" data-a="prefs">${t('editPrefs')}</button></div>`;
+  const courseAt=h.length;
+  if(weak){
+    const fx=[];
+    if(S.see!=='any') fx.push(`<button class="btn sub" data-a="see" data-v="any">${t('anySee')}</button>`);
+    if(S.walk!=='long') fx.push(`<button class="btn sub" data-a="walk" data-v="long">${t('anyWalk')}</button>`);
+    if(S.rain) fx.push(`<button class="btn sub" data-a="rain">${t('rainOff')}</button>`);
+    if(S.r!=='전체') fx.push(`<button class="btn sub" data-a="region" data-v="전체">${t('allRegion')}</button>`);
+    fx.push(`<button class="btn sub" data-a="prefs">${t('editPrefs')}</button>`);
+    h+=`<div class="state weak">${ic.search}<h3>${t('weakT')}</h3><p>${t('weakP')}</p><div class="row" style="justify-content:center">${fx.join('')}</div></div>`;
+  }
+  const midPart=h.slice(courseAt); h=h.slice(0,courseAt);
+  h+=`<div class="card"><div class="lbl">${t('todayC')}</div><h2>${w(c.region)} · ${t(WHO.find(x=>x[0]===S.w)[1])}</h2><div class="why">✓ ${t('courseWhy')(w(c.region))}</div><div class="en">${en()?`about ${c.hours} hrs`:`약 ${c.hours}시간`} · ${c.stops.length}${en()?' oreums':'곳'}</div><div class="stops">`;
+  c.stops.forEach((o,i)=>{ const got=S.stamps.includes(o.no);
+    h+=`<button class="stop" data-a="detail" data-no="${o.no}"><span class="n">${i+1}</span>${pic(o)}<span class="b"><b>${nm(o)}</b><span class="tl">${tl(o)}</span><span>No.${o.no} · ${o.climbMin}${t('min')} · ${w(o.difficulty)}</span></span><span class="tag ${got?'done':''}">${got?t('stampYes'):t('stampNo')}</span></button>`; });
+  h+=`</div><button class="btn ${inPlan?'sub':'main'} wide" data-a="plan" ${inPlan?'disabled':''}>${inPlan?t('added'):t('addPlan')}</button>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sub" style="flex:1" data-a="goto" data-v="quick">⏱ ${L('시간이 별로 없어요','Short on time')}</button><button class="btn sub" style="flex:1" data-a="goto" data-v="season">📅 ${L('다른 달에 온다면','Another month')}</button></div></div>`;
+  h+=midPart+aiHTML(ranked)+top5HTML(ranked);
+  const s=SELLERS[1], pid=P(c.stops[0].product), core=CORE.includes(pid.id)?pid:P('P02');
+  h+=`<div class="card" style="margin-top:12px"><div class="lbl">${t('near')}</div><button class="stop" data-a="seller" data-id="${s.id}"><span class="b"><b>${nm(s)}</b><span>${pn(core)} ${s.st[core.id]}${t('bottles')} · ${s.dist}</span></span><span aria-hidden="true">→</span></button></div>`;
+  return h;
+}
+function scrDetail(){
+  const o=O(view.p.no), got=S.stamps.includes(o.no), p=P(o.product);
+  let h=`<div class="hero"><div class="no">NO.${o.no} · ${w(o.region)} · ${esc(o.area)}</div><div class="head">${pic(o)}<div><h2 class="serif" style="margin:0">${nm(o)}</h2><div class="en">${en()?o.name:o.nameEn}${o.alias?` · ${en()?'aka':'다른 이름'} ${o.alias.map(esc).join(', ')}`:''}</div><span class="tl">${tl(o)}</span></div></div>
+    ${en()?`<div style="margin:6px 0 8px">${introEnHTML(o)}</div>`:`<p style="font-size:16px;margin:6px 0 8px">${esc(o.intro)}</p>`}<div class="row">${o.moods.map(m=>`<span class="tag">#${w(m)}</span>`).join('')}<span class="tag ${got?'done':''}">${got?t('stampYes'):t('stampNo')}</span></div>
+    <a class="btn main wide dirs" href="${mapUrl(o)}" target="_blank" rel="noopener">🧭 ${L('길 찾기','Directions')}<small>${L('카카오맵으로 열기','Open in Google Maps')}</small></a></div>`;
+  h+=`<div class="card"><div class="info"><span class="k">${t('climb')}</span><span>${o.climbMin}${t('min')} · ${w(o.difficulty)}</span></div>
+    <div class="info"><span class="k">${t('withW')}</span><span>${o.companions.map(w).join(' · ')}</span></div>
+    <div class="info"><span class="k">${t('rainR')}</span><span>${o.rainOk?`☔ ${t('rainYes')}<br><small class="en">${esc(o.rainNote||'')}</small>`:t('rainNo')}</span></div>
+    ${o.check?`<div class="info"><span class="k">${t('check')}</span><span>⚠ ${esc(o.check)}</span></div>`:''}
+    <div class="info"><span class="k"></span><button class="txt" data-a="map">${t('findNear')}</button></div></div>`;
+  h+=askHTML(o);
+  if(got) h+=noteCardHTML(o.no,false);
+  if(o.verify&&o.verify.length) h+=`<div class="card verify"><div class="lbl">⚠ ${en()?'To be verified (prototype data)':'확인 필요 (시제품 데이터)'}</div><ul>${o.verify.map(v=>`<li>${esc(v.replace(/^확인 필요 · /,'').replace(/^\w+: /,''))}</li>`).join('')}</ul></div>`;
+  h+=`<div class="card pcard"><div class="lbl">${t('thisFl')}</div><div class="row" style="justify-content:space-between"><h3>${pn(p)}</h3>${lineTag(p)}</div>
+    <div class="en">${esc(p.taste)} · ${t('season')} ${esc(p.season)}</div>
+    <div class="info"><span class="k">${t('labelIdea')}</span><span>${esc(o.label)}</span></div>
+    <p class="note" style="margin:4px 0 10px">${esc(p.why)}</p>`;
+  if(p.line==='정규'){ const best=SELLERS.filter(s=>s.st[p.id]>0)[0];
+    h+=`<button class="stop" data-a="seller" data-id="${best.id}"><span class="b"><b>${t('buyIt')}</b><span>${nm(best)} · ${best.st[p.id]}${t('bottles')}</span></span><span aria-hidden="true">→</span></button>`; }
+  else { const on=S.notify.includes(p.id); h+=`<p style="font-size:15px;margin-bottom:8px">${t('notYet')}</p><button class="btn sub wide" data-a="notify" data-id="${p.id}" ${on?'disabled':''}>${on?t('notified'):t('notify')}</button>`; }
+  h+=`</div><button class="btn main wide" data-a="qr">${t('qr')}</button>`;
+  return h;
+}
+function scrQR(){
+  const p=view.p;
+  if(p.done){ const o=O(p.done);
+    return `<div class="done"><div class="seal go">${seal(o)}</div><div class="no">NO.${o.no}</div><h2 class="serif">${nm(o)} · ${p.dup?t('again'):t('done')}</h2>
+      <div class="sticker">🏷️ ${t('sticker')}<br><small style="color:var(--sub)">${t('noSign')}</small></div>
+      <div style="text-align:left;width:100%">${noteCardHTML(o.no,true)}</div>
+      <button class="btn main wide" data-a="tab" data-v="mine">${t('seeMine')}</button></div>`; }
+  if(p.bottle){ const b=P(p.bottle), os=OREUMS.filter(o=>o.product===b.id);
+    return `<div class="big"><div class="lbl">${t('bigT')}</div><h2>${pn(b)}</h2><p>${esc(b.taste)}</p><p>150ml · ${won(b.price)}</p>
+      <div class="sticker">🌱 ${t('fund')}</div><div class="lbl">${t('fromOreum')}</div>${os.map(o=>`<button class="stop" data-a="detail" data-no="${o.no}">${pic(o)}<span class="b"><b>${nm(o)}</b><span>No.${o.no}</span></span><span>→</span></button>`).join('')}
+      <button class="btn sub wide" data-a="tab" data-v="qr" style="margin-top:10px">${t('close')}</button></div>`; }
+  if(S.offline) return `<div class="state">${ic.off}<h3>${t('offT')}</h3><p>${t('offP')}</p><button class="btn sub" data-a="retry">${t('retry')}</button></div>`;
+  let h=`<button class="stop" data-a="tab" data-v="mine" style="margin-bottom:12px"><span class="n" style="background:var(--orange)">📒</span><span class="b"><b>${t('mine')}</b><span>${S.stamps.length} / ${OREUMS.length}</span></span><span aria-hidden="true">→</span></button>
+  <div class="cam" aria-label="카메라 미리보기 (시제품)"><div class="frame"><i></i><i></i><i></i><i></i></div><div class="scan"></div><p>${t('camHint')}</p></div>`;
+  if(p.fail){ h+=`<div class="state" style="text-align:left"><h3>${t('failT')}</h3><p>${t('codeP')}</p>
+      <form class="code" data-f="code"><input inputmode="numeric" maxlength="4" pattern="[0-9]*" aria-label="${t('codeBtn')}" placeholder="0000" autocomplete="off"><button class="btn sub" type="submit">${t('ok')}</button></form>
+      ${p.bad?`<div class="err">${t('badCode')}</div>`:''}</div>`; }
+  const pre=view.p.pre||S.plan.find(x=>x.k.startsWith('c:'))?.k.slice(2,4)||'02';
+  h+=`<div class="demo-qr"><div class="lbl">${t('demoQR')}</div><div class="code"><select class="field" id="pickQR" aria-label="${t('demoQR')}">${OREUMS.map(o=>`<option value="${o.no}" ${o.no===pre?'selected':''}>No.${o.no} ${nm(o)}${S.stamps.includes(o.no)?' ✓':''}</option>`).join('')}</select><button class="btn main" data-a="scan">${t('scanBtn')}</button></div>
+    <div class="row" style="margin-top:4px"><button class="txt" data-a="fail">${t('fail')}</button><button class="txt" data-a="fail">${t('codeBtn')}</button></div>
+    <div class="lbl" style="margin-top:8px">${t('bottleQR')}</div><div class="row">${CORE.map(id=>`<button class="btn sub" style="flex:1;padding:0 6px;font-size:14px" data-a="bottle" data-id="${id}">${pn(P(id))}</button>`).join('')}</div></div>`;
+  return h;
+}
+function scrMine(){
+  const n=S.stamps.length, next=TIERS.find(x=>x[0]>n), got=TIERS.filter(x=>x[0]<=n);
+  let h='';
+  if(S.badge){ const top=got.at(-1);
+    h+=`<div class="badge"><div class="m">${en()?'LAB<br>BADGE':'연구원<br>배지'}</div><div><b class="serif" style="font-size:18px">${en()?top[2]:top[1]}</b><div style="font-size:14px;opacity:.85">${t('badgeP')(n)} · ${esc(S.email)}</div></div></div>
+    <div class="coupon"><b>🎟️ ${t('coupon')}</b><div style="font-size:14px;color:var(--sub)">${t('couponP')}</div></div>`; }
+  h+=reportHTML();
+  if(!n){ h+=`<div class="state"><h3>${t('emptyT')}</h3><p>${t('emptyP')}</p><button class="btn sub" data-a="tab" data-v="course">${t('toCourse')}</button></div>`; }
+  const goal=next?next[0]:27;
+  h+=`<div class="card"><div class="prog"><b>${n} / ${goal}</b><span>${next?t('next')(next[0]-n,en()?next[2]:next[1]):t('allDone')}</span></div><div class="bar"><i style="width:${Math.min(100,n/goal*100)}%"></i></div>
+     <div class="tiers">${TIERS.map(x=>`<span class="${n>=x[0]?'on':''}">${x[0]} · ${en()?x[2]:x[1]}</span>`).join('')}</div>
+     ${n>=3&&!S.badge?`<button class="btn main wide" data-a="badge" style="margin-top:10px">${t('getBadge')}</button>`:''}</div>`;
+  h+=stepHTML();
+  REGIONS.slice(1).forEach(r=>{ const os=OREUMS.filter(o=>o.region===r), c=os.filter(o=>S.stamps.includes(o.no)).length;
+    h+=`<div class="lbl">${w(r)} · ${c}/${os.length}</div><div class="board">${os.map(o=>{const f=S.stamps.includes(o.no);return `<button class="slot ${f?'f':''}" data-a="detail" data-no="${o.no}" aria-label="${nm(o)} ${f?t('stampYes'):''}">${pic(o)}<span>No.${o.no}</span><b>${nm(o).replace(/ \(.*\)/,'')}</b></button>`}).join('')}</div>`; });
+  h+=`<div class="lbl" style="text-align:center">${t('tapEmpty')}</div>`;
+  return h;
+}
+function scrShop(){
+  let h='';
+  if(S.offline) return `<div class="state">${ic.off}<h3>${t('offT')}</h3><p>${t('offP')}</p><button class="btn sub" data-a="retry">${t('retry')}</button></div>`;
+  h+=`<button class="card mcta" data-a="goto" data-v="taste"><span>🍊</span><span><b>${L('나에게 맞는 청 찾기','Find my syrup')}</b><small>${L('맛·마시는 법 4가지만 고르면 골라 드려요','Answer 4 quick questions')}</small></span><span aria-hidden="true">›</span></button>`;
+  h+=`<div class="lbl">${L('연구소의 청 · 150ml','Lab syrups · 150ml')}</div><div class="pstrip">${[...CORE,'set'].map(id=>`<button class="pitem" data-a="order" data-p="${id}"><img src="${PIMG[id]}" alt=""><b>${id==='set'?t('set'):pn(P(id))}</b><span>${won(id==='set'?SET:PRICE)}</span><small>${L('담기 +','Add +')}</small></button>`).join('')}</div>`;
+  h+=`<button class="btn main wide" data-a="order">${t('ship')}</button><p class="note" style="margin:6px 0 12px">${t('shipP')}</p>`;
+  if(S.orders.length){ const o=S.orders[S.orders.length-1];
+    h+=`<div class="card order"><div class="lbl">${t('orders')} · #${o.id}</div><div style="font-size:15px">${esc(o.sum)} → ${esc(o.to)}</div>${o.msg?`<div class="note">🎁 “${esc(o.msg)}”</div>`:''}<div class="steps"><span class="on">${t('st1')}</span><span>${t('st2')}</span><span>${t('st3')}</span></div></div>`; }
+  const m=new Date().getMonth()+1, inSeason=PRODUCTS.filter(p=>p.line==='시즌 한정'&&monthIn(p.season,m));
+  inSeason.forEach(p=>{ const on=S.notify.includes(p.id);
+    h+=`<div class="card pcard"><div class="lbl">${t('seasonNow')}</div><div class="row" style="justify-content:space-between"><h3>${pn(p)}</h3>${lineTag(p)}</div><div class="en">${esc(p.taste)} · ${esc(p.season)}</div>
+      <button class="btn sub wide" data-a="notify" data-id="${p.id}" style="margin-top:8px" ${on?'disabled':''}>${on?t('notified'):t('notify')}</button></div>`; });
+  h+=`<div class="seg" style="margin-bottom:12px"><button aria-pressed="${!mapMode}" data-a="mapmode" data-v="0">${t('list')}</button><button aria-pressed="${mapMode}" data-a="mapmode" data-v="1">${t('mapV')}</button></div>`;
+  if(mapMode){
+    h+=`<div class="map"><svg viewBox="0 0 300 140" role="img" aria-label="${t('mapV')}"><ellipse cx="150" cy="72" rx="140" ry="58" fill="#FFFBF2" stroke="#3F6B44" stroke-width="2"/><path d="M110 78 C130 50 170 50 190 78" fill="none" stroke="#3F6B44" stroke-width="1.5" stroke-dasharray="4 3"/>
+      ${SELLERS.map(s=>`<g><circle cx="${s.x}" cy="${s.y}" r="${s.pin?9:7}" fill="${s.pin?'#3F6B44':'#2E2E2E'}"/><text x="${s.x}" y="${s.y+22}" text-anchor="middle" font-size="10" fill="#2E2E2E">${esc(nm(s))}</text></g>`).join('')}</svg></div>`;
+  }
+  const open=view.p.open;
+  SELLERS.forEach(s=>{
+    h+=`<div class="card seller" ${open===s.id?'style="border:2px solid var(--green)"':''} id="s-${s.id}">${s.pin?`<span class="pin">${t('pinned')}</span>`:''}
+      <h3>${nm(s)}</h3><div class="en">${en()?s.atEn:s.at}${s.dist?' · '+s.dist:''} · ${t('hours')} ${s.h}</div>
+      <div class="stock">${CORE.map(id=>s.st[id]>0?`<span>${pn(P(id))} ${s.st[id]}</span>`:`<span class="zero">${pn(P(id))} ${t('soldout')}</span>`).join('')}</div>`;
+    CORE.filter(id=>!s.st[id]).forEach(id=>{ const alt=SELLERS.filter(x=>x.st[id]>0).sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0];
+      h+=`<div class="near">${t('nearest')(pn(P(id)),nm(alt),alt.st[id],alt.dist)}</div>`; });
+    h+=`<div class="row" style="margin-top:8px"><button class="btn sub" data-a="addseller" data-id="${s.id}">${t('addCourse')}</button></div></div>`;
+  });
+  return h;
+}
+function monthIn(season,m){ const r=season.match(/(\d+)~(\d+)/); if(!r) return false; const a=+r[1], b=+r[2]; return a<=b?(m>=a&&m<=b):(m>=a||m<=b); }
+function scrOnb(){
+  return `<div class="onb"><img src="assets/brand/logo.png" alt="오름 감귤연구소 로고"><h1>${T.ko.onbT}<br><span style="font-size:18px;color:var(--sub)">Research Note</span></h1>
+    <p>${T.ko.onbP}</p>
+    <ul class="onb-how"><li>📍<span><b>오름 입구 QR</b>로 도장을 찍어요 · <i lang="en">Stamp at oreum entrances</i></span></li><li>🏅<span><b>3곳</b>을 모으면 연구원 배지와 청 할인 쿠폰 · <i lang="en">3 stamps = badge + syrup coupon</i></span></li><li>🍊<span>오름마다 다른 <b>감귤 청</b>을 가져가요 · <i lang="en">Take home each oreum's syrup</i></span></li></ul>
+    <div class="lbl">${T.ko.onbQ} · ${T.en.onbQ}</div>
+    <button class="btn main" data-a="setlang" data-v="ko">한국어</button><button class="btn sub" data-a="setlang" data-v="en">English</button></div>`;
+}
+
+/* 아래에서 올라오는 창 */
+function sheetHTML(){
+  if(sheet&&sheet.k==='hb'){ const hb=HIDDEN[sheet.i];
+    return `<div class="dim" data-a="closesheet"><div class="sheet hbsheet" role="dialog" aria-label="${L(hb.ko,hb.en)}"><div class="grab"></div>
+      <div class="hbic"><img class="${hb.logo?'logo':''}" src="${hb.img}" alt=""></div><div class="lbl" style="text-align:center">${L(`숨은 배지 발견 · ${sheet.i+1}/5`,`Hidden badge found · ${sheet.i+1}/5`)}</div>
+      <h2 class="serif" style="text-align:center;margin:4px 0">${L(hb.ko,hb.en)}</h2><p style="text-align:center;margin:0 0 14px">${L(hb.dKo,hb.dEn)}</p>
+      <button class="btn main wide" data-a="closesheet">${L('연구 노트에 붙이기','Add to my notes')}</button></div></div>`; }
+  if(sheet==='badge') return `<div class="dim" data-a="closesheet"><div class="sheet" role="dialog" aria-label="${t('signT')}"><div class="grab"></div><h2>${t('signT')}</h2><p class="note" style="margin-bottom:6px">${t('signP')}</p>
+    <form data-f="email" novalidate><input class="field" type="email" placeholder="${t('emailPh')}" aria-label="email" autocomplete="off"><div class="err" hidden>${t('badEmail')}</div><button class="btn main wide" type="submit" style="margin-top:6px">${t('signBtn')}</button></form>
+    <button class="btn sub wide" data-a="closesheet" style="margin-top:8px">${t('close')}</button></div></div>`;
+  if(sheet&&sheet.k==='order'){ const q=sheet.q, sum=CORE.reduce((a,id)=>a+q[id]*PRICE,0)+q.set*SET;
+    return `<div class="dim" data-a="closesheet"><div class="sheet split" role="dialog" aria-label="${t('ship')}"><div class="shead"><div class="grab"></div><h2>${t('ship')}</h2></div><div class="sbody">
+      ${CORE.map(id=>`<div class="qty"><img class="qimg" src="${PIMG[id]}" alt=""><div class="t"><b>${pn(P(id))}</b><span>150ml · ${won(PRICE)}</span></div><div class="stepper"><button data-a="q" data-k="${id}" data-d="-1" aria-label="−">−</button><output>${q[id]}</output><button data-a="q" data-k="${id}" data-d="1" aria-label="+">+</button></div></div>`).join('')}
+      <div class="qty"><img class="qimg" src="${PIMG.set}" alt=""><div class="t"><b>${t('set')}</b><span>${won(SET)}</span></div><div class="stepper"><button data-a="q" data-k="set" data-d="-1" aria-label="−">−</button><output>${q.set}</output><button data-a="q" data-k="set" data-d="1" aria-label="+">+</button></div></div>
+      <div class="lbl" style="margin-top:12px">${t('dest')}</div><div class="seg" style="grid-template-columns:1fr 1fr 1fr">${['home','stayD','airport'].map(d=>`<button aria-pressed="${sheet.to===d}" data-a="dest" data-v="${d}">${t(d)}</button>`).join('')}</div>
+      <input class="field" id="destName" placeholder="${t('destName')}" value="${esc(sheet.name||'')}" autocomplete="off">
+      ${giftHTML()}
+      ${S.badge?`<div class="note">🎟️ ${t('coupApplied')}</div>`:''}
+      </div><div class="sfoot"><div class="total"><span>${t('total')}</span><span>${won(sum)}</span></div>
+      ${sheet.err?`<div class="err">${sheet.err}</div>`:''}
+      <div class="row2"><button class="btn sub" data-a="closesheet">${t('close')}</button><button class="btn main" data-a="placeorder">${t('orderBtn')}</button></div><p class="note">${t('orderNote')}</p></div></div></div>`; }
+  return '';
+}
+
+function render(){
+  document.documentElement.lang=S.lang||'ko';
+  const ph=document.getElementById('phone');
+  if(!ready){ ph.innerHTML=view.err?`<div class="onb"><div class="state">${ic.off}<h3>${t('loadErr')}</h3><p>${t('loadErrP')}</p></div></div>`:''; return; }
+  if(view.n==='onb'){ ph.innerHTML=scrOnb(); return; }
+  mdEnsure();
+  const title={taste:L('나에게 맞는 청','Find my syrup'),season:L('언제 오면 좋을까','Best time to visit'),quick:L('남은 시간 코스','Short on time'),home:t('homeT'),prefs:t('prefs'),course:t('course'),detail:t('detail'),qr:t('qr'),mine:t('mine'),shop:t('shop')}[view.n];
+  const body={taste:scrTaste,season:scrSeason,quick:scrQuick,home:scrHome,prefs:scrPrefs,course:scrCourse,detail:scrDetail,qr:scrQR,mine:scrMine,shop:scrShop}[view.n]();
+  const PAR={prefs:'course',season:'course',quick:'course',taste:'shop'}, base=view.n==='detail'?(stack.at(-1)?.n||'course'):view.n, cur=PAR[base]||base;
+  const sbT=ph.querySelector('.sbody')?.scrollTop||0, scT=ph.querySelector('.scr')?.scrollTop||0, sameV=render._v===view; render._v=view;
+  ph.innerHTML=`<header class="top">${stack.length?`<button class="back" data-a="back" aria-label="뒤로">←</button>`:''}<h1>${title}</h1><button class="lang" data-a="lang" aria-label="언어 변경">🌐 ${en()?'KO':'EN'}</button></header>
+    ${S.offline?`<div class="offline">${ic.off.replace('#2E2E2E','#fff').replace('<svg','<svg width="18" height="18"')} ${t('offT')}<button data-a="retry">${t('retry')}</button></div>`:''}
+    <main class="scr">${body}</main>
+    <nav class="tabbar" aria-label="탭"><button data-a="tab" data-v="home" ${cur==='home'?'aria-current="page"':''}>${ic.home}${t('homeT')}</button><button data-a="tab" data-v="course" ${cur==='course'?'aria-current="page"':''}>${ic.course}${t('course')}</button>
+      <button class="qr" data-a="tab" data-v="qr" aria-label="${t('qr')}" ${cur==='qr'?'aria-current="page"':''}><span class="c">${ic.qr}</span>${t('stamp')}</button>
+      <button data-a="tab" data-v="mine" ${cur==='mine'?'aria-current="page"':''}>${ic.note}${t('noteTab')}</button>
+      <button data-a="tab" data-v="shop" ${cur==='shop'?'aria-current="page"':''}>${ic.shop}${t('shop')}</button></nav>${sheetHTML()}`;
+  if(sbT){ const sb=ph.querySelector('.sbody'); if(sb) sb.scrollTop=sbT; }
+  if(sameV&&scT){ const sc=ph.querySelector('.scr'); if(sc) sc.scrollTop=scT; }
+  if(view.n==='shop'&&view.p.open) document.getElementById('s-'+view.p.open)?.scrollIntoView({block:'center'});
+}
+
+/* ───────── 동작 ───────── */
+function stampOreum(no){
+  const dup=S.stamps.includes(no); if(!dup){S.stamps.push(no); save();}
+  view={n:'qr',p:{done:no,dup}}; render();
+}
+document.getElementById('phone').addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]'); if(!el) return;
+  if(el.classList.contains('dim')&&e.target!==el) return;
+  const a=el.dataset.a, v=el.dataset.v;
+  switch(a){
+    case 'setlang': S.lang=v; save(); view={n:S.prefsDone?'home':'prefs',p:{}}; render(); if(S.prefsDone) toast(t('welcome')); break;
+    case 'lang': S.lang=en()?'ko':'en'; save(); render(); break;
+    case 'back': back(); break;
+    case 'tab': tab(v); break;
+    case 'who': S.w=v; save(); render(); break;
+    case 'region': S.r=v; save(); render(); break;
+    case 'rain': S.rain=!S.rain; save(); render(); break;
+    case 'walk': S.walk=v; save(); render(); break;
+    case 'prefs': go('prefs'); break;
+    case 'askai': askAI(); break;
+    case 'recommend': S.prefsDone=true; save(); tab('course'); toast(t('recDone')); break;
+    case 'see': S.see=v; save(); render(); break;
+    case 'detail': go('detail',{no:el.dataset.no}); break;
+    case 'qr': go('qr',{pre:view.n==='detail'?view.p.no:undefined}); break;
+    case 'plan': { const c=pickCourse(rankOreums()); const k='c:'+c.stops.map(o=>o.no).join('-');
+      S.plan.push({k,ko:'🗺️ '+c.stops.map(o=>o.name).join(' → '),en:'🗺️ '+c.stops.map(o=>o.nameEn).join(' → ')}); save(); render(); toast(t('addedT')); break; }
+    case 'unplan': S.plan.splice(+el.dataset.i,1); save(); render(); break;
+    case 'seller': go('shop',{open:el.dataset.id}); break;
+    case 'addseller': { const s=SELLERS.find(x=>x.id===el.dataset.id); if(!S.plan.some(p=>p.k==='s:'+s.id)) S.plan.push({k:'s:'+s.id,ko:'🍊 '+s.ko,en:'🍊 '+s.en}); save(); tab('course'); toast(t('sellerAdded')); break; }
+    case 'map': toast(t('mapOpen')); break;
+    case 'notify': if(!S.notify.includes(el.dataset.id)) S.notify.push(el.dataset.id); save(); render(); break;
+    case 'scan': stampOreum(document.getElementById('pickQR').value); break;
+    case 'bottle': view={n:'qr',p:{bottle:el.dataset.id}}; render(); break;
+    case 'fail': view={n:'qr',p:{fail:true}}; render(); document.querySelector('.code input')?.focus(); break;
+    case 'retry': S.offline=false; save(); document.getElementById('dOff').checked=false; render(); break;
+    case 'badge': sheet='badge'; render(); document.querySelector('.sheet input')?.focus(); break;
+    case 'closesheet': sheet=null; render(); break;
+    case 'loc': checkLoc(); break;
+    case 'hb': sheet={k:'hb',i:+el.dataset.i}; render(); break;
+    case 'mset': { const g=el.dataset.g, k=el.dataset.k; S[g][k]=['h','m'].includes(k)?+v:(['rain','buy'].includes(k)?v==='1':v); save(); render(); break; }
+    case 'goto': go(v); break;
+    case 'quickplan': { const r=quickPlan(), k='q:'+r.stops.map(x=>x.o.no).join('-'); if(!S.plan.some(p=>p.k===k)) S.plan.push({k,ko:'남은 시간 코스: '+r.stops.map(x=>x.o.name).join(' → '),en:'Short course: '+r.stops.map(x=>x.o.nameEn).join(' → ')}); save(); toast(L('여행 계획에 넣었어요','Added to your plan')); break; }
+    case 'order': sheet={k:'order',q:Object.assign({P01:0,P02:0,P03:0,set:0},{[el.dataset.p||'P02']:1}),to:'stayD',name:'',gift:{to:'가족',tone:'따뜻하게',msg:''}}; delete AX.gift; render(); break;
+    case 'report': runReport(); break;
+    case 'askex': runAsk(el.dataset.no,v); break;
+    case 'giftto': keepSheet(); sheet.gift.to=v; render(); break;
+    case 'gifttone': keepSheet(); sheet.gift.tone=v; render(); break;
+    case 'giftgen': keepSheet(); runGift(); break;
+    case 'giftpick': keepSheet(); sheet.gift.msg=AX.gift.data.messages[+el.dataset.i]; render(); break;
+    case 'q': { const k=el.dataset.k; sheet.name=document.getElementById('destName')?.value||''; sheet.q[k]=Math.max(0,Math.min(9,sheet.q[k]+(+el.dataset.d))); sheet.err=''; render(); break; }
+    case 'dest': sheet.name=document.getElementById('destName')?.value||''; sheet.to=v; render(); break;
+    case 'placeorder': {
+      const q=sheet.q, cnt=CORE.reduce((a,id)=>a+q[id],0)+q.set; sheet.name=document.getElementById('destName')?.value||'';
+      if(!cnt){ sheet.err=t('pickOne'); render(); break; }
+      if(S.offline){ sheet.err=t('offOrder'); render(); break; }
+      const sum=[...CORE.filter(id=>q[id]).map(id=>`${pn(P(id))} ${q[id]}`), ...(q.set?[`${t('set')} ${q.set}`]:[])].join(', ');
+      keepSheet(); S.orders.push({id:String(Date.now()).slice(-5),sum,to:t(sheet.to)+(sheet.name?` (${sheet.name})`:''),msg:(sheet.gift.msg||'').trim()}); save(); sheet=null; mapMode=false; view={n:'shop',p:{}}; render(); toast(t('ordered')); break; }
+    case 'mapmode': mapMode=v==='1'; render(); break;
+  }
+});
+document.getElementById('phone').addEventListener('submit',e=>{
+  e.preventDefault(); const f=e.target.dataset.f;
+  if(f==='code'){ const val=e.target.querySelector('input').value.trim(); const o=OREUMS.find(x=>'24'+x.no===val);
+    if(o) stampOreum(o.no); else { view={n:'qr',p:{fail:true,bad:true}}; render(); document.querySelector('.code input')?.focus(); } }
+  if(f==='note'){ runStampNote(e.target.dataset.no,e.target.querySelector('input').value.trim()); return; }
+  if(f==='ask'){ runAsk(e.target.dataset.no,e.target.querySelector('input').value); return; }
+  if(f==='email'){ const inp=e.target.querySelector('input'); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)){ e.target.querySelector('.err').hidden=false; return; }
+    S.email=inp.value; S.badge=true; save(); sheet=null; render(); }
+});
+// 주문서를 다시 그리기 전에 입력 중인 글을 보관
+function keepSheet(){ if(!sheet||sheet.k!=='order') return; sheet.name=document.getElementById('destName')?.value??sheet.name; const m=document.getElementById('giftMsg'); if(m) sheet.gift.msg=m.value; }
+document.getElementById('phone').addEventListener('input',e=>{ if(e.target.id==='giftMsg'&&sheet) sheet.gift.msg=e.target.value; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet){ sheet=null; render(); } });
+
+/* 조작판 */
+const dNear=document.getElementById('dNear'), dOff=document.getElementById('dOff');
+dNear.checked=S.near; dOff.checked=S.offline;
+dNear.onchange=()=>{S.near=dNear.checked; save(); render();};
+dOff.onchange=()=>{S.offline=dOff.checked; save(); render();};
+const dJeju=document.getElementById('dJeju'); function syncLoc(){ dJeju.checked=S.inJeju===true; } syncLoc();
+dJeju.onchange=()=>{ S.inJeju=dJeju.checked; S.locAt=''; save(); render(); };
+document.querySelectorAll('.dsteps button').forEach(b=>b.onclick=()=>{ if(view.n!=='mine'&&view.n!=='onb'&&view.n!=='prefs') tab('mine'); addSteps(+b.dataset.s); });
+const dAI=document.getElementById('dAI'); if(LT) dAI.options[0].text='config.js 설정대로 (지금: 내 컴퓨터 테스트 서버)'; dAI.onchange=()=>{ aiDemo=dAI.value; ai={key:'',state:'idle'}; for(const k in AX) delete AX[k]; render(); };
+document.getElementById('dReset').onclick=()=>{ localStorage.removeItem(KEY); S=fresh(); stack=[]; sheet=null; mapMode=false; view={n:'onb',p:{}}; dNear.checked=false; dOff.checked=false; dAI.value='config'; aiDemo='config'; ai={key:'',state:'idle'}; render(); };
+
+fetch('match-data.json').then(r=>r.ok?r.json():null).then(d=>{ MD=d; if(ready) render(); }).catch(()=>{});
+fetch(AIC.knowledgePath||'ai-knowledge.json').then(r=>r.ok?r.json():null).then(k=>{ KB=k; }).catch(()=>{});
+fetch('oreums.json').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
+  OREUMS=d.oreums; PRODUCTS=d.products; META=d.meta; ready=true;
+  S.stamps=S.stamps.filter(no=>O(no)); render();
+}).catch(()=>{ view.err=true; render(); });
+render();
+</script>
+</body>
+</html>

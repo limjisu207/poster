@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "오름 감귤연구소 · 맞춤 기능용 데이터",
+    "updated": "2026-12-17",
+    "about": "앱의 맞춤 기능 3가지(나에게 맞는 청 찾기, 언제 오면 좋을까, 남은 시간 코스)가 쓰는 데이터입니다. 오름·청의 기본 정보는 oreums.json에 있고, 여기에는 그 밖에 기능에 필요한 값만 둡니다.",
+    "verifyNote": "이 파일의 값은 모두 AI가 일반 정보와 기획 판단으로 채운 초안이라 status가 '확인 필요'입니다. 맛 점수는 연구소 시음으로, 계절·시각은 비짓제주·기상청으로, 이동 시간은 지도 앱으로 확인한 뒤 status를 '확인함'으로 바꾸세요."
+  },
+
+  "taste": {
+    "status": "확인 필요",
+    "checkWith": "연구소 시음 평가 (맛 점수 1~5), 제품 설명서 (당 함량)",
+    "about": "청마다 단맛·신맛·향·쌉쌀함을 1~5로 매기고, 잘 어울리는 마시는 법을 적었습니다. lowSugar는 설탕을 줄인 청입니다.",
+    "products": {
+      "P01": { "sweet": 5, "sour": 2, "aroma": 3, "bitter": 1, "drink": ["tea", "yogurt"], "lowSugar": false, "pairing": "따뜻한 물에 진하게 타면 귤 맛이 가장 잘 살아나요." },
+      "P02": { "sweet": 4, "sour": 2, "aroma": 5, "bitter": 1, "drink": ["tea", "soda"], "lowSugar": false, "pairing": "향이 진해서 따뜻한 차로 마시면 방 안 가득 향이 퍼져요." },
+      "P03": { "sweet": 2, "sour": 3, "aroma": 2, "bitter": 1, "drink": ["tea", "soda", "yogurt"], "lowSugar": true, "pairing": "덜 달아서 탄산수에 타도 깔끔하고, 매일 마시기 부담이 적어요." },
+      "P04": { "sweet": 2, "sour": 5, "aroma": 3, "bitter": 2, "drink": ["soda"], "lowSugar": false, "pairing": "새콤해서 얼음 넣은 탄산수에 잘 어울려요." },
+      "P05": { "sweet": 4, "sour": 1, "aroma": 3, "bitter": 1, "drink": ["tea", "yogurt"], "lowSugar": false, "pairing": "부드러운 단맛이라 요거트에 얹어 먹기 좋아요." },
+      "P06": { "sweet": 5, "sour": 2, "aroma": 4, "bitter": 1, "drink": ["tea", "yogurt"], "lowSugar": false, "pairing": "겨울철 따뜻한 차로 마시면 붉은 귤 향이 진해요." },
+      "P07": { "sweet": 4, "sour": 2, "aroma": 4, "bitter": 1, "drink": ["tea", "soda"], "lowSugar": false, "pairing": "꽃향이 나서 미지근한 물이나 탄산수에 가볍게 타요." },
+      "P08": { "sweet": 3, "sour": 1, "aroma": 3, "bitter": 3, "drink": ["tea"], "lowSugar": false, "pairing": "생강이 들어가 따뜻한 차로만 마시는 게 어울려요." },
+      "P09": { "sweet": 3, "sour": 3, "aroma": 2, "bitter": 1, "drink": ["tea", "soda", "yogurt"], "lowSugar": false, "pairing": "작은 병이라 여행 중에 하나씩 맛보기 좋아요." },
+      "P10": { "sweet": 4, "sour": 1, "aroma": 2, "bitter": 2, "drink": ["yogurt", "tea"], "lowSugar": false, "pairing": "고소한 맛이라 요거트나 빵에 곁들이기 좋아요." },
+      "P11": { "sweet": 2, "sour": 2, "aroma": 3, "bitter": 4, "drink": ["tea", "soda"], "lowSugar": true, "pairing": "쌉쌀하고 개운해서 식사 뒤 차로 마시기 좋아요." },
+      "P12": { "sweet": 2, "sour": 5, "aroma": 4, "bitter": 1, "drink": ["soda"], "lowSugar": false, "pairing": "아주 상큼해서 탄산수에 타면 에이드가 돼요." }
+    }
+  },
+
+  "seasons": {
+    "status": "확인 필요",
+    "checkWith": "비짓제주 계절 안내, 기상청 일출·일몰 시각",
+    "about": "분위기(moods)마다 보기 좋은 달입니다. 오름마다 따로 적지 않고, 오름의 분위기로 그달에 맞는 오름을 고릅니다. 'all'은 일 년 내내입니다.",
+    "moods": {
+      "억새": { "months": [9, 10, 11], "best": [10], "say": "은빛 억새" },
+      "유채": { "months": [3, 4], "best": [3, 4], "say": "노란 유채꽃" },
+      "노을": { "months": "all", "best": [10, 11, 12, 1], "say": "맑은 날 노을" },
+      "일출": { "months": "all", "best": [11, 12, 1, 2], "say": "해돋이 (겨울엔 해가 늦게 떠서 보기 편해요)" },
+      "숲길": { "months": [4, 5, 6, 7, 8, 9, 10], "best": [6, 7, 8], "say": "시원한 숲 그늘" },
+      "삼나무": { "months": [4, 5, 6, 7, 8, 9, 10], "best": [6, 7, 8], "say": "삼나무 숲 그늘" },
+      "습지": { "months": [5, 6, 7, 8, 9], "best": [6, 7], "say": "비 온 뒤 물이 찬 습지" },
+      "산정 호수": { "months": [6, 7, 8, 9], "best": [7, 8], "say": "물이 찬 산정 호수" },
+      "초원": { "months": [4, 5, 6, 7, 8, 9, 10], "best": [5, 6], "say": "푸른 초원" },
+      "들판": { "months": [4, 5, 6, 7, 8, 9, 10, 11], "best": [5, 10], "say": "넓은 들판" },
+      "바다 전망": { "months": "all", "best": [5, 6, 9, 10], "say": "맑은 바다 전망" },
+      "한라산 전망": { "months": "all", "best": [1, 2, 10, 11], "say": "한라산 전망 (겨울엔 눈 덮인 한라산)" },
+      "분화구": { "months": "all", "best": [4, 5, 10, 11], "say": "분화구 둘레 걷기" },
+      "능선": { "months": "all", "best": [4, 5, 10, 11], "say": "부드러운 능선" }
+    },
+    "cautions": [
+      { "months": [6, 7, 8], "text": "여름엔 덥고 풀숲에 벌레가 많아요. 아침이나 해 질 녘에 걷고, 물과 긴 바지를 챙겨요." },
+      { "months": [7, 8, 9], "text": "태풍이 오는 철이라 바람이 센 날은 오름에 오르지 않아요." },
+      { "months": [12, 1, 2], "text": "겨울엔 정상 바람이 차고 아침 계단이 얼 수 있어요. 장갑과 미끄럽지 않은 신발을 챙겨요." },
+      { "months": [3], "oreums": ["01"], "text": "새별오름은 봄 들불축제 기간에 출입이 막힐 수 있어요. 축제 일정을 먼저 확인해요." }
+    ]
+  },
+
+  "travel": {
+    "status": "확인 필요",
+    "checkWith": "지도 앱 자동차 이동 시간 (평일 낮 기준)",
+    "about": "지역 사이 차로 가는 대략의 시간(분)입니다. 같은 지역 안은 15분으로 봅니다. 공항은 제주국제공항, 숙소는 고른 지역 안에 있다고 봅니다.",
+    "sameRegion": 15,
+    "minutes": {
+      "동-서": 80, "동-남": 60, "동-북": 45, "동-중산간": 25, "동-공항": 55,
+      "서-남": 45, "서-북": 40, "서-중산간": 40, "서-공항": 45,
+      "남-북": 60, "남-중산간": 40, "남-공항": 60,
+      "북-중산간": 30, "북-공항": 15,
+      "중산간-공항": 40
+    },
+    "visitExtra": 15,
+    "shopStop": 20,
+    "visitNote": "오름 한 곳에 머무는 시간 = 오르는 시간 × 2 (내려오기 포함) + 15분 (둘러보기·도장)",
+    "sellerRegion": { "air": "공항", "cafe": "북", "sb": "서", "gj": "동" }
+  }
+}
