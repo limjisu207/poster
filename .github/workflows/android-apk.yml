@@ -1,0 +1,76 @@
+# 연구 노트 안드로이드 앱(APK)을 GitHub에서 자동으로 만듭니다.
+# - android/ 폴더가 바뀌어 main에 올라가거나, Actions 화면에서 "Run workflow"를 누르면 실행됩니다.
+# - 서명 키는 저장소 Settings → Secrets and variables → Actions 에만 둡니다(코드에 넣지 않음).
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+#   네 개가 모두 있으면 정식 서명 APK(release), 없으면 시험용 APK(debug)를 만듭니다.
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: 서명 키 준비 (Secrets가 있을 때만)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            {
+              echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks"
+              echo "ANDROID_KEYSTORE_PASSWORD=$KS_PASS"
+              echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+              echo "ANDROID_KEY_PASSWORD=$KEY_PASS"
+              echo "BUILD_KIND=release"
+            } >> "$GITHUB_ENV"
+            echo "정식 서명 키로 만듭니다."
+          else
+            echo "BUILD_KIND=debug" >> "$GITHUB_ENV"
+            echo "서명 키 Secrets가 없어 시험용(debug) APK를 만듭니다."
+          fi
+
+      - name: APK 만들기
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          if [ "$BUILD_KIND" = release ]; then gradle --no-daemon assembleRelease; else gradle --no-daemon assembleDebug; fi
+          mkdir -p ../dist
+          cp app/build/outputs/apk/*/*.apk ../dist/
+          for f in ../dist/*.apk; do mv "$f" "../dist/oreum-research-note-${BUILD_KIND}-${{ github.run_number }}.apk"; done
+          ls -l ../dist
+
+      - name: 서명 키 지우기
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oreum-research-note-apk
+          path: dist/*.apk
+          retention-days: 30

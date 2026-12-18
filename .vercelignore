@@ -4,3 +4,6 @@ test-server/
 supabase/
 .claude/
 .env
+# 안드로이드 앱 소스와 GitHub 자동 빌드 설정
+android/
+.github/

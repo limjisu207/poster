@@ -10,3 +10,17 @@ test-server/queue/
 
 # 가입자·기록 (아이디, 비밀번호 해시, 사용 기록)
 test-server/data/
+
+# 안드로이드 앱: 서명 키·비밀번호·빌드 결과물은 올리지 않음
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+*.apk
+*.aab
