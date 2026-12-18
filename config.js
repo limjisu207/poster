@@ -44,5 +44,27 @@ window.OREUM_CONFIG = {
       endpoint: '/api/recommend',
       timeoutMs: 180000     // 테스트 AI(하위 에이전트)는 답이 느려서 3분까지 기다림
     }
+  },
+
+  // 가입·로그인과 '내 기록' 저장소 (Supabase). 표와 접근 규칙: supabase/schema.sql
+  // 여기에는 프로젝트 주소와 "공개용 키(publishable 또는 anon)"만 넣어요. 공개돼도 되는 키예요.
+  // ⚠ 관리자용 키(service_role, sb_secret_…)는 절대 넣지 마세요.
+  supabase: {
+    url: 'https://cishyzptkldbeokglpzq.supabase.co',             // 프로젝트 oreum-citrus-lab (서울)
+    publishableKey: 'sb_publishable_LY-T4HrVa8_KVozoo4EP-w_yv_y1E-i',   // 공개용 키 (RLS가 데이터를 지켜 줌)
+    idDomain: 'users.oreum-lab.app'   // 아이디를 가짜 메일 주소로 바꿀 때 붙이는 뒷부분 (schema.sql과 같아야 함)
+  },
+
+  // 오른쪽 아래 대화창 챗봇. 저장된 정보(oreums.json · ai-knowledge.json · match-data.json · docs) 안에서만 답함
+  chat: {
+    // 'off': AI 없이 앱이 저장된 자료에서 낱말로 찾아 답함 (지금) · 'proxy': endpoint 중계 서버로 보냄
+    mode: 'off',
+    endpoint: '',
+    systemPromptPath: 'prompts/system-prompt.md',   // 「일 7. 대화창 (chat)」
+    schemaVersion: 'oreum-chat/1',
+    timeoutMs: 15000,
+    historyTurns: 6,
+    // 내 컴퓨터 테스트: http://localhost:8790 에서 열면 하위 에이전트 챗봇이 답함
+    localTest: { port: 8790, endpoint: '/api/chat', timeoutMs: 180000 }
   }
 };

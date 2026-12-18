@@ -5,10 +5,11 @@
 #
 # 하는 일
 #   1) 프로젝트 파일(app.html, oreums.json, img …)을 그대로 보여 줌
-#   2) POST /api/recommend 로 온 요청을 test-server/queue/requests/<id>.json 에 저장
+#   2) POST /api/recommend (추천·글쓰기), POST /api/chat (대화창 챗봇) 으로 온 요청을 test-server/queue/requests/<id>.json 에 저장
 #   3) "AI 역할" 하위 에이전트가 queue/responses/<id>.json 에 답을 쓰면 그 답을 앱에 돌려줌
 #   4) TimeoutSec 안에 답이 없으면 504를 돌려줌 → 앱은 규칙 추천을 대신 보여 줌
 #
+# 가입·로그인과 '내 기록'은 Supabase로 옮겼습니다 (supabase/schema.sql, config.js의 supabase).
 # 이 서버는 내 컴퓨터(localhost)에서만 열립니다. API 키는 쓰지 않습니다.
 param([int]$Port = 8790, [int]$TimeoutSec = 170)
 
@@ -39,7 +40,9 @@ function Handle-Static($ctx) {
   if ($rel -eq '') { $rel = 'app.html' }
   $full = [IO.Path]::GetFullPath((Join-Path $Root $rel))
   # 프로젝트 밖, 대기열 폴더, 숨김 폴더(.git, .claude), 비밀 설정 파일은 보여 주지 않음
-  $blocked = (-not $full.StartsWith($Root)) -or $full.StartsWith($Queue) -or ($rel -match '(^|/)\.') -or ($rel -match '오늘뭐먹지/config\.js$') -or ($rel -match '\.env$')
+  # test-server 폴더(서버 코드, 대기열)는 통째로 보여 주지 않음. Windows 파일 이름은 대소문자를 가리지 않으므로 비교도 똑같이
+  $ic = [StringComparison]::OrdinalIgnoreCase
+  $blocked = (-not $full.StartsWith($Root, $ic)) -or $full.StartsWith($PSScriptRoot, $ic) -or ($rel -match '(^|/)\.') -or ($rel -match '오늘뭐먹지/config\.js$') -or ($rel -match '\.env$')
   if ($blocked -or -not (Test-Path -LiteralPath $full -PathType Leaf)) { Send-Bytes $ctx 404 'text/plain' $utf8.GetBytes('not found'); return 404 }
   $ext = [IO.Path]::GetExtension($full).ToLower()
   $type = $(if ($types.ContainsKey($ext)) { $types[$ext] } else { 'application/octet-stream' })
@@ -60,10 +63,10 @@ while ($l.IsListening) {
     $ctx = $next.Result; $next = $l.GetContextAsync()
     $path = $ctx.Request.Url.AbsolutePath
     try {
-      if ($path -eq '/api/recommend' -and $ctx.Request.HttpMethod -eq 'POST') {
+      if (($path -eq '/api/recommend' -or $path -eq '/api/chat') -and $ctx.Request.HttpMethod -eq 'POST') {
         $sr = New-Object IO.StreamReader($ctx.Request.InputStream, $utf8); $body = $sr.ReadToEnd(); $sr.Close()
         try { $null = $body | ConvertFrom-Json } catch { Send-Json $ctx 400 '{"error":"bad json"}'; Write-Host "400 $path"; continue }
-        $id = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 6))
+        $id = $(if ($path -eq '/api/chat') { 'chat-' } else { '' }) + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 6))
         $tmp = Join-Path $ReqDir "$id.tmp"
         [IO.File]::WriteAllText($tmp, $body, $utf8)
         Move-Item -LiteralPath $tmp -Destination (Join-Path $ReqDir "$id.json")   # 다 쓴 뒤에 이름을 바꿔, 반쯤 쓴 파일을 읽지 않게 함

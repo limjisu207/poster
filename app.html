@@ -39,7 +39,7 @@
   .scr::-webkit-scrollbar{width:0}
 
   /* 탭 바 */
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--line);padding:0 6px 14px}
+  .tabbar{position:relative;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--line);padding:0 6px 14px}
   .tabbar button{min-width:0;white-space:nowrap;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:14px;color:var(--sub);border-radius:12px}
   .tabbar button svg{width:24px;height:24px}
   .tabbar button[aria-current="page"]{color:var(--green);font-weight:700}
@@ -195,6 +195,58 @@
   .onb h1{font:700 28px/1.25 var(--serif);margin-bottom:6px}
   .onb p{color:var(--sub);margin-bottom:22px}
   .onb .btn{width:100%;margin-bottom:10px;min-height:54px;font-size:17px}
+  /* 처음 화면 선택 · 로그인 · 내 기록 */
+  .onb .note{margin:-4px 0 18px;font-size:13px;color:var(--sub)}
+  .onb.auth{justify-content:flex-start;overflow-y:auto;text-align:left}
+  .onb.auth img{width:96px}
+  .onb.auth h1{text-align:center;margin-bottom:14px}
+  .onb.auth label{display:block;font-size:14px;font-weight:700;margin-top:10px}
+  .onb.auth form small{display:block;font-size:13px;color:var(--sub)}
+  .onb.auth form .btn{margin-top:14px}
+  .onb .err{justify-content:center;font-weight:700;color:#B3261E}
+  .err[hidden]{display:none}
+  .linkbtn{background:none;border:0;color:var(--sub);font-size:15px;padding:10px;text-decoration:underline;cursor:pointer}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .acct b{font-size:18px}
+  .acct .btn{flex:none;min-height:40px;padding:0 14px;font-size:14px}
+  .reclist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+  .recitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+  .recitem:hover{border-color:var(--line2)}
+  .recitem .t{flex:1;min-width:0}
+  .recitem .t b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recitem .t small{display:block;color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recitem .d{flex:none;color:var(--sub);font-size:12px;text-align:right;line-height:1.3}
+  .recdl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:15px}
+  .recdl dt{color:var(--sub)}
+  .recdl dd{margin:0;overflow-wrap:anywhere}
+  .btn.danger{color:#B3261E;border-color:#B3261E}
+  .btn.main.danger{background:#B3261E;color:#fff}
+  /* 공지 · 관리자 */
+  .notice{border-left:4px solid var(--accent,#C8641E);background:var(--paper)}
+  .notice b{display:block;font-size:16px}
+  .notice p{margin:4px 0 0;font-size:14px;color:var(--sub);white-space:pre-line}
+  .admbtn{margin-top:6px}
+  .admtabs{display:grid;gap:6px;margin-bottom:12px}
+  .admtabs button{min-height:44px;font-size:14px}
+  .admstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .admstats div{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+  .admstats b{display:block;font-size:24px}
+  .admstats span{font-size:13px;color:var(--sub)}
+  .chkf{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .chkf:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .chkf .k{font-weight:700;font-size:15px}
+  .chkf .why{font-size:13px;color:var(--sub);margin:2px 0 4px}
+  .chkf .st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px}
+  .chkf .st.ok{background:#E3F1E4;color:#1E6B2A}
+  .chkf .st.no{background:#FBEBD8;color:#8A4B12}
+  .chkf .row2{display:flex;gap:8px;margin-top:6px}
+  .chkf .row2 .btn{flex:1;min-height:42px;font-size:14px}
+  .nitem{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .nitem .t{flex:1;min-width:0}
+  .nitem .t b{display:block}
+  .nitem .t small{color:var(--sub)}
+  .nitem .acts{display:flex;flex-direction:column;gap:6px;flex:none}
+  .nitem .acts .btn{min-height:36px;padding:0 12px;font-size:13px}
 
   /* 코스 필터 · 오름 목록 · 단계 */
   .hscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
@@ -233,6 +285,26 @@
   .stepc .big{font:700 26px var(--mono);display:block;margin-top:2px}
   .stepc .big small,.stepc .cnt small{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px}
   .stepc .cnt{font:700 22px var(--mono);color:var(--orange-ink)}
+  /* 연구 노트의 짧은 걸음 스탬프 칸 */
+  .stepmini{cursor:pointer;padding:16px;overflow:hidden;transition:box-shadow .15s}
+  .stepmini:hover{box-shadow:0 4px 14px rgba(46,46,46,.08)}
+  .stepmini:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .stepmini .shead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .stepmini .shead .lbl{margin:0;display:flex;align-items:center;gap:6px}
+  .stepmini .cnt{display:flex;align-items:baseline;gap:2px;white-space:nowrap}
+  .stepmini .more{color:var(--sub);font:600 20px/1 var(--sans,inherit);margin-left:6px;align-self:center}
+  .stepmini .big{margin:6px 0 0}
+  .stepmini .bar{margin-top:12px}
+  .goalrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;font-size:15px;flex-wrap:wrap}
+  .goalrow b{font-family:var(--mono)}
+  .goalrow small{font-size:14px;color:var(--sub)}
+  .stepmini .locrow{margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+  .hblist{display:grid;gap:8px}
+  .hbi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink)}
+  .hbi:disabled{background:transparent;color:var(--sub);cursor:default}
+  .hbi b{display:block;font-size:15px}
+  .hbi small{display:block;font-size:13px;color:var(--sub)}
+  .hbi .hb{flex:none;display:grid;place-items:center}
   .locrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
   .locrow .btn{padding:8px 12px;font-size:14px;min-height:0;flex:none}
   .loc{font-size:14px;color:var(--sub)} .loc.on{color:var(--green);font-weight:600} .loc.off{color:#9E3B1B}
@@ -248,7 +320,9 @@
   .demo .dsteps .btn{padding:6px 10px;font-size:13px;min-height:0}
   .tiers span{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--sub)}
   .tiers span.on{background:var(--green);border-color:var(--green);color:#fff}
-  .board{grid-template-columns:repeat(4,1fr) !important;gap:8px !important}
+  .board{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px !important}
+  .slot{min-width:0;overflow:hidden}
+  .slot b,.slot span{max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
   .slot b{font-size:12px !important}
   .slot span{font-size:11px !important}
   .pcard{border-left:4px solid var(--orange)}
@@ -388,6 +462,42 @@
   .demo ol{padding-left:18px;color:var(--sub);margin:8px 0 0;line-height:1.6}
   .demo .codes{font:500 13px var(--mono);color:var(--sub);margin-top:8px}
 
+  /* 대화창 챗봇: 화면 오른쪽 아래에 늘 떠 있음 (휴대폰 화면 밖, render와 따로) */
+  /* 대화 버튼: 어느 화면에서도, 대화창이 열려 있어도 늘 오른쪽 아래 맨 위에 보임 */
+  .chat-fab{position:fixed!important;right:24px;bottom:24px;z-index:2147483000!important;visibility:visible!important;opacity:1!important;width:60px;height:60px;border-radius:50%;border:0;background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(46,46,46,.28);display:grid;place-items:center;cursor:pointer;padding:0}
+  .chat-fab svg{width:28px;height:28px}
+  .chat-fab:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .chat-panel{position:fixed;right:24px;bottom:96px;z-index:2147482999;width:360px;height:min(540px,calc(100vh - 130px));background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(46,46,46,.25);display:flex;flex-direction:column;overflow:hidden;animation:chatIn .18s ease-out}
+  .chat-panel[hidden]{display:none}
+  @keyframes chatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .chat-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:var(--green);color:#fff}
+  .chat-hd .av{width:34px;height:34px;border-radius:50%;background:#FFFBF2;display:grid;place-items:center;font-size:18px;flex:none}
+  .chat-hd b{display:block;font-size:16px}
+  .chat-hd small{font-size:12px;opacity:.85}
+  .chat-hd button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+  .chat-log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:var(--cream)}
+  .cmsg{display:flex;gap:6px;align-items:flex-end;max-width:88%}
+  .cmsg.user{align-self:flex-end;flex-direction:row-reverse}
+  .cmsg .cav{width:26px;height:26px;border-radius:50%;background:#FFFBF2;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;flex:none}
+  .cmsg .cb{padding:9px 12px;border-radius:16px;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .cmsg.bot .cb{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
+  .cmsg.user .cb{background:var(--orange-ink);color:#fff;border-bottom-right-radius:4px}
+  .cmsg .cb small{display:block;margin-top:4px;font-size:12px;color:var(--sub)}
+  .cmsg.think .cb{color:var(--sub);display:flex;align-items:center;gap:8px}
+  .cdots{display:inline-flex;gap:3px}
+  .cdots i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:cdot 1s infinite ease-in-out}
+  .cdots i:nth-child(2){animation-delay:.15s}.cdots i:nth-child(3){animation-delay:.3s}
+  @keyframes cdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){.cdots i,.chat-panel{animation:none}}
+  .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--paper)}
+  .chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .chat-form button{border:0;border-radius:12px;padding:0 16px;background:var(--orange-ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .chat-form button:disabled{opacity:.5;cursor:default}
+  @media (max-width:760px){
+    .chat-fab{right:14px;bottom:calc(86px + env(safe-area-inset-bottom));width:54px;height:54px}
+    /* 휴대폰: 대화창은 거의 전체 화면, 아래쪽에 대화 버튼 자리를 남김 */
+    .chat-panel{left:8px;right:8px;top:8px;bottom:calc(150px + env(safe-area-inset-bottom));width:auto;height:auto;border-radius:18px}
+  }
   @media (max-width:760px){
     body{padding:0;display:block;background:var(--cream)}
     .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
@@ -401,10 +511,18 @@
 
 <div class="phone" id="phone" aria-live="polite"></div>
 
+<!-- 대화창 챗봇: 어느 화면에서든 오른쪽 아래에 떠 있음 -->
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="대화창 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="28" height="28"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
+  <div class="chat-hd"><span class="av" aria-hidden="true">🍊</span><div><b id="chatTitle">연구소 안내원</b><small id="chatSub">저장된 정보 안에서만 답해요</small></div><button type="button" id="chatClose" aria-label="대화창 닫기">✕</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm"><input id="chatIn" maxlength="300" autocomplete="off" aria-label="질문 입력" placeholder="예: 비 와도 갈 수 있는 오름은?"><button id="chatSend" type="submit">보내기</button></form>
+</section>
+
 <aside class="demo" aria-label="시제품 조작판">
   <h2>PROTOTYPE</h2>
   <div class="t">연구 노트 앱 시제품</div>
-  <p>왼쪽 휴대폰 화면을 눌러 써 보세요. 숫자·재고·날씨는 예시이고, 실제 주문·결제·가입은 되지 않습니다. 기록은 이 브라우저에만 저장됩니다.</p>
+  <p>왼쪽 휴대폰 화면을 눌러 써 보세요. 숫자·재고·날씨는 예시이고, 실제 주문·결제는 되지 않습니다. 로그인하고 쓰면 기록이 Supabase DB에 저장되고, 로그인 없이 쓰면 기록이 남지 않습니다.</p>
   <label><input type="checkbox" id="dNear"> 오름 입구 가까이 있기</label>
   <label><input type="checkbox" id="dOff"> 인터넷 끊기</label>
   <label><input type="checkbox" id="dJeju"> 제주 안에 있기 (위치 흉내)</label>
@@ -422,6 +540,8 @@
 </aside>
 
 <script src="config.js"></script>
+<!-- Supabase 공식 라이브러리 (버전 고정). 로그인하고 쓸 때만 씀 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 /* ───────── 데이터: oreums.json에서 읽음 ───────── */
 let OREUMS=[], PRODUCTS=[], META={};
@@ -465,10 +585,27 @@ function addSteps(k){
   const b=stepStamps(); if(b>=STEP_MAX){ toast(L('걸음 스탬프 50개를 모두 모았어요','All 50 step stamps collected')); return; }
   S.steps=Math.min(STEP_MAX*STEP_PER,(S.steps||0)+k); const a=stepStamps(); save();
   const hb=Math.floor(a/10)>Math.floor(b/10)?Math.floor(a/10)-1:-1;
+  if(a>b) addRecord('steps',{steps:S.steps,stamps:a,badge:hb>=0?HIDDEN[hb].ko:''});
   if(hb>=0){ sheet={k:'hb',i:hb}; render(); }
   else { render(); toast(a>b?L(`걸음 스탬프 +${a-b} · ${a}/50`,`Step stamp +${a-b} · ${a}/50`):L(`+${fmtN(k)}보 · 다음 스탬프까지 ${fmtN(STEP_PER-S.steps%STEP_PER)}보`,`+${fmtN(k)} steps · ${fmtN(STEP_PER-S.steps%STEP_PER)} to the next stamp`)); }
 }
+/* 연구 노트 탭의 짧은 걸음 스탬프 칸: 스탬프 수 · 걸음 수 · 게이지 · 내 위치 확인 · 목표 걸음 수만. 나머지는 눌러서 '걸음 스탬프' 화면에서 */
 function stepHTML(){
+  const s=S.steps||0, n=stepStamps(s), full=n>=STEP_MAX, goal=Math.min(STEP_MAX,n+1)*STEP_PER;
+  const loc=S.inJeju===true?`<span class="loc on">📍 ${L('제주 안','In Jeju')}</span>`:S.inJeju===false?`<span class="loc off">📍 ${L('제주 밖','Outside Jeju')}</span>`:`<span class="loc">📍 ${L('위치 확인 전','Not checked')}</span>`;
+  return `<div class="card stepc stepmini" data-a="steps" role="link" tabindex="0" aria-label="${L('걸음 스탬프 자세히 보기','Open step stamps')}">
+    <div class="shead"><div class="lbl">👣 ${L('걸음 스탬프','Step stamps')}</div><b class="cnt">${n}<small>/50</small><span class="more" aria-hidden="true">›</span></b></div>
+    <b class="big">${fmtN(s)}<small>${L('보','steps')}</small></b>
+    <div class="bar"><i style="width:${full?100:(s%STEP_PER)/STEP_PER*100}%"></i></div>
+    <div class="goalrow"><span>${full?L('50개를 모두 모았어요','All 50 collected'):L(`목표 <b>${fmtN(goal)}</b>보`,`Goal <b>${fmtN(goal)}</b> steps`)}</span>${full?'':`<small>${L(`${fmtN(goal-s)}보 남음`,`${fmtN(goal-s)} to go`)}</small>`}</div>
+    <div class="locrow">${loc}<button class="btn sub" data-a="loc">${L('내 위치 확인','Check location')}</button></div></div>`;
+}
+/* 걸음 스탬프 화면: 스탬프 판 50칸, 숨은 배지 5개, 규칙 */
+function scrSteps(){
+  return stepFull()+`<div class="card"><div class="lbl" style="margin-top:0">${L('숨은 배지','Hidden badges')}</div>
+    <div class="hblist">${HIDDEN.map((hb,i)=>{const got=stepStamps()>=hb.n;return `<button class="hbi ${got?'got':''}" ${got?`data-a="hb" data-i="${i}"`:'disabled'}><span class="hb ${got?'got':''}">${got?`<img class="${hb.logo?'logo':''}" src="${hb.img}" alt="">`:'?'}</span><span><b>${got?L(hb.ko,hb.en):L(`스탬프 ${hb.n}개에서 열려요`,`Opens at ${hb.n} stamps`)}</b><small>${got?L(hb.dKo,hb.dEn):L('어떤 배지인지는 열어 봐야 알아요','Unlock to find out')}</small></span></button>`}).join('')}</div></div>`;
+}
+function stepFull(){
   const s=S.steps||0, n=stepStamps(s), full=n>=STEP_MAX, left=STEP_PER-s%STEP_PER;
   const loc=S.inJeju===true?`<span class="loc on">📍 ${L('제주 안 · 걸음이 쌓이는 중','In Jeju · steps counting')}${S.locAt?` <small>${S.locAt}</small>`:''}</span>`
     :S.inJeju===false?`<span class="loc off">📍 ${L('제주 밖 · 걸음이 쌓이지 않아요','Outside Jeju · not counting')}</span>`
@@ -577,10 +714,14 @@ const T = {
 
 /* ───────── 상태 ───────── */
 const KEY='oreum-app-v2';
-const fresh=()=>({lang:null,stamps:[],plan:[],orders:[],badge:false,email:'',w:'커플',r:'전체',walk:'long',see:'any',rain:false,prefsDone:false,near:false,offline:false,notify:[],notes:{},report:null,introEn:{},steps:0,inJeju:null,locAt:''});
-let S; try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-let view={n:S.lang?(S.prefsDone?'course':'prefs'):'onb',p:{}}, stack=[], sheet=null, toastT=null, mapMode=false, ready=false;
+const fresh=()=>({lang:null,mode:null,stamps:[],plan:[],orders:[],badge:false,email:'',w:'커플',r:'전체',walk:'long',see:'any',rain:false,prefsDone:false,near:false,offline:false,notify:[],notes:{},report:null,introEn:{},steps:0,inJeju:null,locAt:''});
+/* 브라우저(localStorage)에는 언어·취향 같은 설정만 저장. 스탬프·걸음·주문·노트 같은 기록은 남기지 않음.
+   로그인하고 쓰면 기록은 서버(test-server/data)에 저장하고, 앱을 열 때 서버에서 다시 불러옴 */
+const KEEP=['lang','mode','w','r','walk','see','rain','prefsDone','near','offline','notify','plan','introEn','tq','sq','qq'];
+const pickKeep=o=>{ const r={}; KEEP.forEach(k=>{ if(o&&o[k]!==undefined) r[k]=o[k]; }); return r; };
+let S; try{S=Object.assign(fresh(),pickKeep(JSON.parse(localStorage.getItem(KEY)||'{}')))}catch(e){S=fresh()}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(pickKeep(S)));
+let view={n:!S.lang?'onb':!S.mode?'start':(S.prefsDone?'course':'prefs'),p:{}}, stack=[], sheet=null, toastT=null, mapMode=false, ready=false;
 const en=()=>S.lang==='en';
 const t=k=>T[S.lang||'ko'][k];
 const w=k=>en()?(EN[k]||k):k;
@@ -595,6 +736,222 @@ const diffRank={쉬움:0,보통:1,어려움:2};
 function go(n,p={}){ stack.push(view); view={n,p}; sheet=null; render(); document.querySelector('.scr')?.scrollTo(0,0); }
 function tab(n){ stack=[]; view={n,p:{}}; sheet=null; render(); document.querySelector('.scr')?.scrollTo(0,0); }
 function back(){ view=stack.pop()||{n:'course',p:{}}; render(); }
+
+/* ───────── 로그인과 '내 기록' : 로그인하면 Supabase DB에 저장, 로그인 없이 쓰면 아무 데도 남기지 않음 ─────────
+   표·접근 규칙: supabase/schema.sql · 연결 정보: config.js의 supabase (공개용 키만)
+   아이디 jisu207 → 가짜 메일 jisu207@users.oreum-lab.app 으로 Supabase Auth에 넘김. 비밀번호는 Supabase가 bcrypt 해시로만 저장 */
+const ACC={name:'',list:null,busy:false};
+const SBC=Object.assign({url:'',publishableKey:'',idDomain:'users.oreum-lab.app'},(window.OREUM_CONFIG||{}).supabase||{});
+let sbc=null;
+function sbClient(){ if(sbc) return sbc; if(!window.supabase||!SBC.url||!SBC.publishableKey) return null;
+  sbc=window.supabase.createClient(SBC.url,SBC.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'oreum-auth'}}); return sbc; }
+const toEmail=u=>`${u}@${SBC.idDomain}`;
+const toRec=r=>{ const d=new Date(r.created_at), p=n=>String(n).padStart(2,'0');
+  return {id:r.id,type:r.type,data:r.data,createdAt:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3,'0')}`}; };
+function authErr(e){ const c=e.code||'', m=String(e.message||'');
+  if(c==='user_already_exists'||/already registered/i.test(m)) return 'taken';
+  if(c==='invalid_credentials'||/invalid login/i.test(m)) return 'wrong_login';
+  if(c==='weak_password') return 'bad_password';
+  if(c==='email_not_confirmed') return 'confirm';
+  if(e.status===429||/rate limit/i.test(m)) return 'rate';
+  if(c==='unexpected_failure'||/database error/i.test(m)) return 'refused';   // 예약 아이디 등 DB 규칙에 걸림
+  if(e.name==='AuthRetryableFetchError'||/fetch/i.test(m)) return 'offline';
+  return 'server'; }
+function dbErr(e){ const m=String(e.message||'');
+  if(e.code==='PGRST301'||e.code==='42501'||/jwt|not_logged_in/i.test(m)) return 'unauthorized';
+  if(/too_many/.test(m)) return 'too_many';
+  if(/bad_data/.test(m)) return 'bad_data';
+  if(/fetch/i.test(m)) return 'offline';
+  return 'server'; }
+const REC_COLS='id,type,data,created_at';
+/* 앱의 나머지 코드는 예전 서버 주소 모양 그대로 부르고, 여기서 Supabase 요청으로 바꿔 보냄 */
+async function api(method,path,body){
+  const c=sbClient(); if(!c) return {ok:false,error:'noserver'};
+  try{
+    if(path==='/api/signup'){ const {data,error}=await c.auth.signUp({email:toEmail(body.username),password:body.password});
+      if(error) return {ok:false,error:authErr(error)};
+      if(!data.session) return {ok:false,error:data.user&&data.user.identities&&!data.user.identities.length?'taken':'confirm'};
+      return {ok:true,username:body.username}; }
+    if(path==='/api/login'){ const {error}=await c.auth.signInWithPassword({email:toEmail(body.username),password:body.password});
+      return error?{ok:false,error:authErr(error)}:{ok:true,username:body.username}; }
+    if(path==='/api/logout'){ await c.auth.signOut(); return {ok:true}; }
+    if(path==='/api/me'){ const {data:{session}}=await c.auth.getSession(); if(!session) return {ok:false,error:'unauthorized'};
+      const {data,error}=await c.from('profiles').select('username').eq('id',session.user.id).maybeSingle();
+      if(error) return {ok:false,error:dbErr(error)}; return data?{ok:true,username:data.username}:{ok:false,error:'unauthorized'}; }
+    if(path==='/api/records'&&method==='GET'){ const {data,error}=await c.from('records').select(REC_COLS).order('created_at',{ascending:false});
+      return error?{ok:false,error:dbErr(error)}:{ok:true,records:data.map(toRec)}; }
+    if(path==='/api/records'&&method==='POST'){ const {data,error}=await c.from('records').insert({type:body.type,data:body.data}).select(REC_COLS).single();
+      return error?{ok:false,error:dbErr(error)}:{ok:true,record:toRec(data)}; }
+    const m=path.match(/^\/api\/records\/(.+)$/), id=m&&decodeURIComponent(m[1]);
+    if(m&&method==='GET'){ const {data,error}=await c.from('records').select(REC_COLS).eq('id',id).maybeSingle();
+      if(error) return {ok:false,error:/uuid/i.test(error.message)?'not_found':dbErr(error)}; return data?{ok:true,record:toRec(data)}:{ok:false,error:'not_found'}; }
+    if(m&&method==='DELETE'){ const {data,error}=await c.from('records').delete().eq('id',id).select('id');
+      if(error) return {ok:false,error:/uuid/i.test(error.message)?'not_found':dbErr(error)}; return data.length?{ok:true}:{ok:false,error:'not_found'}; }
+  }catch(e){ return {ok:false,error:'offline'}; }
+  return {ok:false,error:'not_found'};
+}
+const AERR=e=>({bad_username:L('아이디는 영문 소문자·숫자·_ 로 4~20자예요','Use 4–20 lowercase letters, digits or _'),
+  bad_password:L('비밀번호는 8자 이상으로 정해 주세요','Use a password of 8 or more characters'),
+  taken:L('이미 쓰고 있는 아이디예요','That ID is already taken'),
+  reserved:L('관리자나 연구소로 오해할 수 있는 아이디는 쓸 수 없어요 (admin, root, oreum 등)','IDs that look like an admin or the lab cannot be used (admin, root, oreum…)'),
+  wrong_login:L('아이디 또는 비밀번호가 맞지 않아요','Wrong ID or password'),
+  unauthorized:L('로그인이 끝났어요 · 다시 로그인해 주세요','Your login has ended · please log in again'),
+  not_found:L('없는 기록이에요','Record not found'),
+  noserver:L('로그인 연결 정보가 아직 없어요 (config.js의 supabase)','Login is not set up yet (supabase in config.js)'),
+  confirm:L('가입 확인 설정 때문에 가입을 마치지 못했어요 · 연구소에 알려 주세요','Sign-up could not finish because of a confirmation setting'),
+  refused:L('이 아이디로는 가입할 수 없어요','This ID cannot be used'),
+  rate:L('요청이 너무 많아요 · 잠시 뒤 다시 해 주세요','Too many tries · please wait a moment'),
+  too_many:L('기록은 2,000개까지 저장할 수 있어요','You can keep up to 2,000 records'),
+  bad_data:L('저장할 수 없는 기록이에요','This record could not be saved'),
+  offline:L('서버에 연결하지 못했어요','Could not reach the server')}[e]||L('잠시 뒤 다시 해 주세요','Please try again later'));
+function resetRecords(){ ACC.admin=false; Object.assign(S,{stamps:[],orders:[],notes:{},report:null,steps:0,badge:false,email:'',inJeju:null,locAt:''}); }
+/* 서버 기록으로 앱 상태를 다시 만듦: 탐방 → 오름 스탬프, 걸음 → 걸음 수, 주문 → 주문 */
+function applyRecords(list){
+  const asc=[...list].sort((a,b)=>a.createdAt<b.createdAt?-1:1);
+  S.stamps=[]; S.orders=[]; S.steps=0;
+  asc.forEach(r=>{ const d=r.data||{};
+    if(r.type==='visit'&&O(d.no)&&!S.stamps.includes(d.no)) S.stamps.push(d.no);
+    if(r.type==='steps') S.steps=Math.max(S.steps,+d.steps||0);
+    if(r.type==='order') S.orders.push({id:d.orderId,sum:(d.items||[]).map(i=>`${i.name} ${i.qty}`).join(', '),to:'',msg:''}); });
+}
+async function loadRecords(){ const j=await api('GET','/api/records');
+  if(!j.ok){ if(j.error==='unauthorized') sessionLost(); return false; }
+  ACC.list=j.records; applyRecords(ACC.list); return true; }
+function addRecord(type,data){ if(S.mode!=='user') return;
+  api('POST','/api/records',{type,data}).then(j=>{
+    if(j.ok){ if(ACC.list) ACC.list.unshift(j.record); if(view.n==='records') render(); }
+    else if(j.error==='unauthorized') sessionLost();
+    else toast(L('기록을 서버에 저장하지 못했어요 · ','Could not save the record · ')+AERR(j.error)); }); }
+function sessionLost(){ S.mode=null; save(); ACC.name=''; ACC.list=null; resetRecords(); stack=[]; sheet=null; view={n:'auth',p:{msg:AERR('unauthorized')}}; render(); }
+async function userBoot(){ const j=await api('GET','/api/me');
+  if(!j.ok){ S.mode=null; save(); stack=[]; sheet=null;
+    view=j.error==='unauthorized'?{n:'auth',p:{msg:L('다시 로그인해 주세요','Please log in again')}}:{n:'start',p:{msg:AERR(j.error)}}; render(); return; }
+  ACC.name=j.username; await loadRecords(); await loadAdminFlag(); render(); }
+/* 서버와 같은 규칙으로 화면에서도 먼저 알려 줌 (최종 판단은 서버) */
+const RESERVED=n=>{ const c=n.replace(/[_0-9]/g,''); return ['admin','administrator','root','manager','master','operator','sysop','staff','support','moderator','system','superuser','owner','official','oreum','citrus','citruslab','lab'].some(w=>w.length<=3?c===w:c.includes(w)); };
+async function authSubmit(form){
+  if(ACC.busy) return; const adm=!!view.p.adm, su=!adm&&!!view.p.su, err=form.querySelector('.err'), btn=form.querySelector('button[type=submit]'), F=form.elements;
+  const show=m=>{ err.textContent=m; err.hidden=false; };
+  const username=F.username.value.trim().toLowerCase(), password=F.password.value;
+  if(su){ if(!/^[a-z0-9_]{4,20}$/.test(username)) return show(AERR('bad_username'));
+    if(RESERVED(username)) return show(AERR('reserved'));
+    if(password.length<8) return show(AERR('bad_password'));
+    if(password!==F.password2.value) return show(L('비밀번호 두 칸이 서로 달라요','The two passwords do not match')); }
+  else if(!username||!password) return show(L('아이디와 비밀번호를 넣어 주세요','Enter your ID and password'));
+  ACC.busy=true; btn.disabled=true; btn.textContent=L('확인하는 중…','Checking…');
+  const j=await api('POST',su?'/api/signup':'/api/login',{username,password});
+  ACC.busy=false;
+  if(!j.ok){ btn.disabled=false; btn.textContent=su?L('가입하고 시작하기','Sign up and start'):L('로그인','Log in'); F.password.value=''; if(su) F.password2.value=''; return show(AERR(j.error)); }
+  if(adm){ const prev=S.mode; S.mode='user'; await loadAdminFlag();
+    if(!ACC.admin){ await api('POST','/api/logout'); S.mode=prev; btn.disabled=false; btn.textContent=L('로그인','Log in'); F.password.value='';
+      return show(L('관리자로 정해진 계정이 아니에요. 일반 로그인을 써 주세요.','This account is not an admin. Please use the normal login.')); } }
+  S.mode='user'; save(); ACC.name=j.username; resetRecords(); await loadRecords(); await loadAdminFlag();
+  stack=[]; sheet=null;
+  if(adm&&ACC.admin){ view={n:'mine',p:{}}; go('records'); ADM.stats=null; ADM.notices=null; go('admin',{tab:'stats'}); loadAdmin('stats'); toast(L(`관리자 ${j.username}님, 어서 오세요`,`Welcome, admin ${j.username}`)); return; } view={n:S.prefsDone?'course':'prefs',p:{}}; render();
+  toast(su?L(`가입했어요 · 이제 기록이 서버에 저장돼요`,`Signed up · your records are now saved on the server`):L(`${j.username}님, 어서 오세요`,`Welcome back, ${j.username}`)); }
+async function logout(){ await api('POST','/api/logout'); S.mode=null; save(); ACC.name=''; ACC.list=null; resetRecords(); stack=[]; sheet=null; view={n:'start',p:{}}; render(); toast(L('로그아웃했어요','Logged out')); }
+function openRecord(id){ go('record',{id});
+  api('GET','/api/records/'+encodeURIComponent(id)).then(j=>{ if(view.n!=='record'||view.p.id!==id) return;
+    if(j.ok) view.p.rec=j.record; else { if(j.error==='unauthorized') return sessionLost(); view.p.err=AERR(j.error); } render(); }); }
+function delRecord(){ const id=view.p.id; sheet=null; render();
+  api('DELETE','/api/records/'+encodeURIComponent(id)).then(j=>{
+    if(!j.ok){ if(j.error==='unauthorized') return sessionLost(); toast(AERR(j.error)); return; }
+    ACC.list=(ACC.list||[]).filter(r=>r.id!==id); applyRecords(ACC.list); back(); toast(L('기록을 지웠어요','Record deleted')); }); }
+
+/* ───────── 공지 · 확인된 오름 정보 (누구나 읽기) · 관리자 기능 ─────────
+   표·규칙: supabase/admin.sql. 관리자 여부는 DB의 profiles.is_admin (대시보드에서만 바꿈).
+   버튼을 숨기는 건 보기 좋게 하려는 것뿐이고, 실제로 막는 건 DB 접근 규칙(RLS) */
+const PUB={notices:[],checks:[]}, ADM={stats:null,notices:null,err:''};
+let ORIG=[];   // oreums.json 원본. 확인된 값을 덮어쓸 때마다 여기서 다시 시작
+function applyChecks(){
+  if(!ORIG.length) return;
+  OREUMS=JSON.parse(JSON.stringify(ORIG));
+  PUB.checks.forEach(r=>{ const o=OREUMS.find(x=>x.no===r.oreum_no); if(!o) return;
+    o[r.field]=r.value; o.verify=(o.verify||[]).filter(v=>!String(v).includes(' · '+r.field+':')); });
+}
+async function loadPublic(){ const c=sbClient(); if(!c) return;
+  const [n,k]=await Promise.all([
+    c.from('notices').select('id,title,body,created_at').eq('active',true).order('created_at',{ascending:false}).limit(3),
+    c.from('oreum_checks').select('oreum_no,field,value,confirmed_at')]);
+  if(!n.error) PUB.notices=n.data;
+  if(!k.error){ PUB.checks=k.data; applyChecks(); }
+  if(ready) render(); }
+async function loadAdminFlag(){ ACC.admin=false; const c=sbClient(); if(!c||S.mode!=='user') return;
+  const {data,error}=await c.rpc('is_admin'); ACC.admin=!error&&data===true;
+  if(ACC.admin&&ACC.name) try{ localStorage.setItem(ADMIN_ID_KEY,ACC.name); }catch(e){} }
+const ADMIN_ID_KEY='oreum-admin-id';   // 관리자 로그인 화면에 띄울 아이디만 저장 (비밀번호는 저장하지 않음)
+const lastAdminId=()=>{ try{ return localStorage.getItem(ADMIN_ID_KEY)||''; }catch(e){ return ''; } };
+function admErr(e){ const m=String(e&&e.message||'');
+  if(e&&(e.code==='42501'||/row-level security|permission|not_admin/i.test(m))) return L('관리자만 할 수 있어요','Admins only');
+  if(e&&(e.code==='23514'||/check constraint/i.test(m))) return L('값이 규칙에 맞지 않아요','That value is not allowed');
+  if(/jwt/i.test(m)) return AERR('unauthorized');
+  return L('저장하지 못했어요 · 잠시 뒤 다시 해 주세요','Could not save · try again later'); }
+async function loadAdmin(tab){ const c=sbClient(); if(!c) return; ADM.err='';
+  if(tab==='stats'){ const {data,error}=await c.rpc('admin_stats'); if(error) ADM.err=admErr(error); else ADM.stats=data; }
+  if(tab==='notices'){ const {data,error}=await c.from('notices').select('id,title,body,active,created_at').order('created_at',{ascending:false}); if(error) ADM.err=admErr(error); else ADM.notices=data; }
+  if(tab==='checks') await loadPublic();
+  if(view.n==='admin') render(); }
+const CHK_FIELDS={rainOk:['비 오는 날 걷기','Walkable in rain'],climbMin:['정상까지 걸리는 시간(분)','Minutes to the top'],difficulty:['난이도','Difficulty'],
+  check:['방문 전 확인할 점 (출입 제한·입장료 등)','Check before visiting'],intro:['소개 글','Intro'],region:['지역','Region'],area:['행정 구역','Area']};
+function chkInput(f,v){
+  const sel=(opts)=>`<select class="field" name="v">${opts.map(([val,lab])=>`<option value="${esc(String(val))}" ${String(v)===String(val)?'selected':''}>${esc(lab)}</option>`).join('')}</select>`;
+  if(f==='rainOk') return sel([[true,L('예 · 비 와도 걸을 수 있어요','Yes · OK in rain')],[false,L('아니요 · 비 오면 피하세요','No · avoid in rain')]]);
+  if(f==='difficulty') return sel(['쉬움','보통','어려움'].map(x=>[x,w(x)]));
+  if(f==='region') return sel(['동','서','남','북','중산간'].map(x=>[x,w(x)]));
+  if(f==='climbMin') return `<input class="field" name="v" type="number" min="1" max="600" step="1" value="${esc(String(v??''))}">`;
+  const max=f==='area'?60:200;
+  return f==='area'?`<input class="field" name="v" maxlength="${max}" value="${esc(String(v??''))}">`:`<textarea class="field" name="v" maxlength="${max}">${esc(String(v??''))}</textarea>`;
+}
+function noticeHTML(){ return PUB.notices.map(n=>`<div class="card notice" role="status"><b>📢 ${esc(n.title)}</b>${n.body?`<p>${esc(n.body)}</p>`:''}</div>`).join(''); }
+function scrAdmin(){
+  if(!ACC.admin) return `<div class="state"><h3>${L('관리자만 볼 수 있어요','Admins only')}</h3></div>`;
+  const tb=view.p.tab||'stats';
+  let h=`<div class="seg admtabs" style="grid-template-columns:1fr 1fr 1fr">${[['stats','현황','Stats'],['checks','오름 정보 확인','Oreum info'],['notices','공지','Notices']].map(([k,ko,e])=>`<button aria-pressed="${tb===k}" data-a="admintab" data-v="${k}">${L(ko,e)}</button>`).join('')}</div>`;
+  if(ADM.err) h+=`<div class="err" role="alert">${esc(ADM.err)}</div>`;
+  if(tb==='stats'){ const s=ADM.stats; if(!s) return h+`<p class="note">${L('불러오는 중…','Loading…')}</p>`;
+    const tile=(n,l)=>`<div><b>${fmtN(n)}</b><span>${l}</span></div>`;
+    return h+`<div class="admstats">${tile(s.users,L('가입자','Users'))}${tile(s.signups7d,L('최근 7일 가입','New in 7 days'))}${tile(s.visit,L('탐방 기록','Visits'))}${tile(s.steps,L('걸음 기록','Step records'))}${tile(s.order,L('주문 기록','Orders'))}${tile(s.records7d,L('최근 7일 기록','Records in 7 days'))}</div>
+      <p class="note">${L(`관리자 ${s.admins}명 · 숫자만 보여요. 사람마다의 기록 내용은 관리자도 볼 수 없어요.`,`${s.admins} admin(s) · counts only; admins cannot read anyone's records.`)}</p>`; }
+  if(tb==='checks'){
+    const list=ORIG.map(o0=>({o0,fs:(o0.verify||[]).map(v=>{ const m=String(v).match(/ · (\w+): ?(.*)$/); return m&&CHK_FIELDS[m[1]]?{f:m[1],why:m[2]}:null; }).filter(Boolean)})).filter(x=>x.fs.length);
+    const total=list.reduce((a,x)=>a+x.fs.length,0), done=list.reduce((a,x)=>a+x.fs.filter(y=>PUB.checks.some(r=>r.oreum_no===x.o0.no&&r.field===y.f)).length,0);
+    h+=`<p class="note" style="margin-bottom:10px">${L(`확인 필요 ${total}개 중 <b>${done}개</b> 확인됨. 저장하면 앱 추천과 챗봇이 바로 그 값을 써요.`,`<b>${done}</b> of ${total} items confirmed. Saved values are used by the app and chatbot right away.`)}</p>`;
+    return h+list.map(({o0,fs})=>`<div class="card"><div class="lbl">No.${esc(o0.no)} · ${esc(en()?o0.nameEn||o0.name:o0.name)}</div>${fs.map(({f,why})=>{
+      const r=PUB.checks.find(x=>x.oreum_no===o0.no&&x.field===f), cur=r?r.value:o0[f];
+      return `<form class="chkf" data-f="chk" data-no="${esc(o0.no)}" data-field="${f}"><div><span class="k">${L(...CHK_FIELDS[f])}</span><span class="st ${r?'ok':'no'}">${r?L('확인됨','Confirmed')+' · '+esc(String(r.confirmed_at).slice(0,10)):L('확인 필요','To check')}</span></div>
+        <div class="why">${esc(why)}</div>${chkInput(f,cur)}
+        <div class="row2"><button class="btn main" type="submit">${r?L('고쳐서 저장','Update'):L('확인하고 저장','Confirm')}</button>${r?`<button class="btn sub" type="button" data-a="chkdel" data-no="${esc(o0.no)}" data-field="${f}">${L('확인 취소','Undo')}</button>`:''}</div></form>`; }).join('')}</div>`).join(''); }
+  if(tb==='notices'){
+    h+=`<form class="card" data-f="notice"><div class="lbl">${L('새 공지','New notice')}</div><input class="field" name="title" maxlength="40" placeholder="${L('제목 (40자까지)','Title (up to 40)')}"><textarea class="field" name="body" maxlength="200" placeholder="${L('내용 (200자까지, 비워도 돼요)','Text (up to 200, optional)')}"></textarea><button class="btn main wide" type="submit">${L('공지 올리기','Post')}</button><p class="note">${L('켜진 공지는 홈 화면 맨 위에 최근 3개까지 보여요.','Active notices show at the top of Home (latest 3).')}</p></form>`;
+    if(!ADM.notices) return h+`<p class="note">${L('불러오는 중…','Loading…')}</p>`;
+    if(!ADM.notices.length) return h+`<p class="note">${L('아직 공지가 없어요.','No notices yet.')}</p>`;
+    return h+ADM.notices.map(n=>`<div class="card nitem"><div class="t"><b>${n.active?'📢':'💤'} ${esc(n.title)}</b>${n.body?`<small>${esc(n.body)}</small><br>`:''}<small>${esc(String(n.created_at).slice(0,10))} · ${n.active?L('홈에 보이는 중','Showing'):L('꺼짐','Hidden')}</small></div>
+      <div class="acts"><button class="btn sub" data-a="ntoggle" data-id="${esc(n.id)}">${n.active?L('끄기','Hide'):L('켜기','Show')}</button><button class="btn sub danger" data-a="ndel" data-id="${esc(n.id)}">${L('지우기','Delete')}</button></div></div>`).join(''); }
+  return h;
+}
+async function saveCheck(form){ const c=sbClient(), no=form.dataset.no, f=form.dataset.field, raw=form.elements.v.value; let v;
+  if(f==='rainOk') v=raw==='true';
+  else if(f==='climbMin'){ v=parseInt(raw,10); if(!(v>=1&&v<=600)) return toast(L('1~600 사이 숫자로 넣어 주세요','Enter a number from 1 to 600')); }
+  else { v=raw.trim(); if(f!=='check'&&!v) return toast(L('내용을 넣어 주세요','Please enter a value')); }
+  const {error}=await c.from('oreum_checks').upsert({oreum_no:no,field:f,value:v},{onConflict:'oreum_no,field'});
+  if(error) return toast(admErr(error));
+  await loadPublic(); toast(L('확인했어요 · 앱과 챗봇이 바로 이 값을 써요','Confirmed · the app and chatbot now use this value')); }
+async function delCheck(no,f){ const {data,error}=await sbClient().from('oreum_checks').delete().eq('oreum_no',no).eq('field',f).select('field');
+  if(error||!data.length) return toast(error?admErr(error):L('관리자만 할 수 있어요','Admins only'));
+  await loadPublic(); toast(L('확인을 취소했어요 · 다시 "확인 필요"로 돌아가요','Undone · back to "to check"')); }
+async function addNotice(form){ const title=form.elements.title.value.trim(), body=form.elements.body.value.trim();
+  if(!title) return toast(L('제목을 넣어 주세요','Please enter a title'));
+  const {error}=await sbClient().from('notices').insert({title,body,active:true});
+  if(error) return toast(admErr(error));
+  form.reset(); await loadAdmin('notices'); await loadPublic(); toast(L('공지를 올렸어요','Notice posted')); }
+async function toggleNotice(id){ const n=(ADM.notices||[]).find(x=>x.id===id); if(!n) return;
+  const {data,error}=await sbClient().from('notices').update({active:!n.active}).eq('id',id).select('id');
+  if(error||!data.length) return toast(error?admErr(error):L('관리자만 할 수 있어요','Admins only'));
+  await loadAdmin('notices'); await loadPublic(); }
+async function delNotice(id){ sheet=null; render();
+  const {data,error}=await sbClient().from('notices').delete().eq('id',id).select('id');
+  if(error||!data.length) return toast(error?admErr(error):L('관리자만 할 수 있어요','Admins only'));
+  await loadAdmin('notices'); await loadPublic(); toast(L('공지를 지웠어요','Notice deleted')); }
 function toast(msg){ clearTimeout(toastT); document.querySelector('.toast')?.remove(); const d=document.createElement('div'); d.className='toast'; d.setAttribute('role','status'); d.textContent=msg; document.getElementById('phone').appendChild(d); toastT=setTimeout(()=>d.remove(),2600); }
 
 /* ───────── 그림 조각 ───────── */
@@ -869,12 +1226,18 @@ const RULETXT={
     if(r.lang==='en') return {status:'ok',title:`${EN[top]||top} researcher`,summary:`You have studied ${r.stamped.length} of ${r.total} oreums. You walked most in the ${(EN[topR]||topR).toLowerCase()} and often met #${EN[top]||top}.`,next:{no:nx.no,reason:`It fits your answers best among the oreums you have not visited.`}};
     return {status:'ok',title:`${top}파 연구원`,summary:`오름 ${r.total}곳 중 ${r.stamped.length}곳을 연구했어요. ${topR}쪽을 가장 많이 걸었고 #${josa(top,'을','를')} 자주 만났어요.`,next:{no:nx.no,reason:'아직 안 간 오름 중 고른 취향에 가장 잘 맞아요.'}}; },
   ask(r){ const o=r.oreum, q=r.question, e=r.lang==='en'; let a;
+    /* system-prompt 3·5번: 확인 필요·없는 정보는 말하지 않고, 솔직히 + 같은 오름의 확인된 정보 + 확인할 곳 */
+    const known=vfy(o,'climbMin')?'':(e?` What is confirmed: about ${o.climbMin} min to climb.`:` 대신 오르는 데 ${o.climbMin}분 걸리는 곳으로 정리돼 있어요.`);
+    const unk=first=>({status:'unknown',answer:first+known+(e?' Please check the official info before you go.':' 방문 전 공식 안내에서 확인해 주세요.')});
+    const NOTYET=e?"That detail hasn't been confirmed yet, so I can't share it.":'그 정보는 아직 확인되지 않아 알려 드리기 어려워요.';
+    if(/비|rain|미끄/i.test(q)&&vfy(o,'rainOk')) return unk(NOTYET);
+    if(/시간|분|걸려|얼마|힘들|난이도|long|hard|time/i.test(q)&&(vfy(o,'climbMin')||vfy(o,'difficulty'))) return unk(NOTYET);
     if(/비|rain|미끄/i.test(q)) a=o.rainOk?(e?`It is walkable in the rain. ${o.rainNote}`:`비 와도 걸을 수 있는 편이에요. ${o.rainNote}`):(e?'It can be slippery in the rain.':'비 오는 날은 미끄러울 수 있어요.');
     else if(/아이|가족|어르신|kid|child|family/i.test(q)) a=e?`Good with: ${o.companions.map(x=>EN[x]||x).join(', ')}. About ${o.climbMin} min, ${(EN[o.difficulty]||o.difficulty).toLowerCase()}.`:`${o.companions.join('·')}에게 맞는 오름이에요. ${o.climbMin}분, ${o.difficulty} 길이에요.`;
     else if(/시간|분|걸려|얼마|힘들|난이도|long|hard|time/i.test(q)) a=e?`About ${o.climbMin} min to climb, ${(EN[o.difficulty]||o.difficulty).toLowerCase()}.`:`오르는 데 ${o.climbMin}분쯤, 난이도는 ${o.difficulty}예요.`;
     else { const nt=notesFor(r).find(n=>(KB.notes.find(k=>k.id===n.id).keys||[]).some(k=>q.toLowerCase().includes(k.toLowerCase())));
-      if(nt) return {status:'ok',answer:nt.text+(e?' Please check official info before you go.':' 방문 전 공식 안내를 확인해 주세요.')}; }
-    if(!a) return {status:'unknown',answer:e?'The notebook has no answer for that. Please check official info before you go.':'연구 노트에는 그 정보가 없어요. 방문 전 공식 안내를 확인해 주세요.'};
+      if(nt) return unk(NOTYET); }
+    if(!a) return unk(e?"That's not in the saved information.":'저장된 정보에는 없어요.');
     return {status:'ok',answer:a+(o.needsCheck?(e?' Please check official info before you go.':' 방문 전 공식 안내를 확인해 주세요.'):'')}; },
   introEn(r){ const o=r.oreum; return {status:'ok',intro:`${o.nameEn}: a place for ${o.moods.slice(0,2).map(x=>(EN[x]||x).toLowerCase()).join(" and ")}. About ${o.climbMin} min to climb (${(EN[o.difficulty]||o.difficulty).toLowerCase()}). The full introduction is in Korean only.`}; },
   gift(r){ const it=r.items[0]||{name:'청',nameEn:'syrup',taste:''}, oe=r.oreums[0], e=r.lang==='en';
@@ -1245,7 +1608,9 @@ function scrQR(){
 }
 function scrMine(){
   const n=S.stamps.length, next=TIERS.find(x=>x[0]>n), got=TIERS.filter(x=>x[0]<=n);
-  let h='';
+  let h=S.mode==='user'
+    ?`<button class="card mcta" data-a="myrec"><span>🗂️</span><span><b>${L('내 기록','My records')}</b><small>${esc(ACC.name)} · ${L('탐방·걸음·주문 기록 보기','visits, steps and orders')}</small></span><span aria-hidden="true">›</span></button>`
+    :`<button class="card mcta" data-a="authgo"><span>🔒</span><span><b>${L('로그인 없이 쓰는 중','Using without login')}</b><small>${L('기록이 남지 않아요 · 눌러서 로그인하기','Nothing is saved · tap to log in')}</small></span><span aria-hidden="true">›</span></button>`;
   if(S.badge){ const top=got.at(-1);
     h+=`<div class="badge"><div class="m">${en()?'LAB<br>BADGE':'연구원<br>배지'}</div><div><b class="serif" style="font-size:18px">${en()?top[2]:top[1]}</b><div style="font-size:14px;opacity:.85">${t('badgeP')(n)} · ${esc(S.email)}</div></div></div>
     <div class="coupon"><b>🎟️ ${t('coupon')}</b><div style="font-size:14px;color:var(--sub)">${t('couponP')}</div></div>`; }
@@ -1268,7 +1633,7 @@ function scrShop(){
   h+=`<div class="lbl">${L('연구소의 청 · 150ml','Lab syrups · 150ml')}</div><div class="pstrip">${[...CORE,'set'].map(id=>`<button class="pitem" data-a="order" data-p="${id}"><img src="${PIMG[id]}" alt=""><b>${id==='set'?t('set'):pn(P(id))}</b><span>${won(id==='set'?SET:PRICE)}</span><small>${L('담기 +','Add +')}</small></button>`).join('')}</div>`;
   h+=`<button class="btn main wide" data-a="order">${t('ship')}</button><p class="note" style="margin:6px 0 12px">${t('shipP')}</p>`;
   if(S.orders.length){ const o=S.orders[S.orders.length-1];
-    h+=`<div class="card order"><div class="lbl">${t('orders')} · #${o.id}</div><div style="font-size:15px">${esc(o.sum)} → ${esc(o.to)}</div>${o.msg?`<div class="note">🎁 “${esc(o.msg)}”</div>`:''}<div class="steps"><span class="on">${t('st1')}</span><span>${t('st2')}</span><span>${t('st3')}</span></div></div>`; }
+    h+=`<div class="card order"><div class="lbl">${t('orders')} · #${o.id}</div><div style="font-size:15px">${esc(o.sum)}${o.to?` → ${esc(o.to)}`:''}</div>${o.msg?`<div class="note">🎁 “${esc(o.msg)}”</div>`:''}<div class="steps"><span class="on">${t('st1')}</span><span>${t('st2')}</span><span>${t('st3')}</span></div></div>`; }
   const m=new Date().getMonth()+1, inSeason=PRODUCTS.filter(p=>p.line==='시즌 한정'&&monthIn(p.season,m));
   inSeason.forEach(p=>{ const on=S.notify.includes(p.id);
     h+=`<div class="card pcard"><div class="lbl">${t('seasonNow')}</div><div class="row" style="justify-content:space-between"><h3>${pn(p)}</h3>${lineTag(p)}</div><div class="en">${esc(p.taste)} · ${esc(p.season)}</div>
@@ -1290,6 +1655,60 @@ function scrShop(){
   return h;
 }
 function monthIn(season,m){ const r=season.match(/(\d+)~(\d+)/); if(!r) return false; const a=+r[1], b=+r[2]; return a<=b?(m>=a&&m<=b):(m>=a||m<=b); }
+/* 처음 화면: 로그인하고 쓰기 / 로그인 없이 쓰기 */
+function scrStart(){ const m=view.p.msg;
+  return `<div class="onb"><img src="assets/brand/logo.png" alt="오름 감귤연구소 로고"><h1>${L('어떻게 쓸까요?','How would you like to start?')}</h1>
+    <p>${L('로그인하면 탐방·걸음·주문 기록이 서버에 남아 다음에도 다시 볼 수 있어요.','Log in to keep your visits, steps and orders on the server.')}</p>
+    ${m?`<div class="err" role="alert">${esc(m)}</div>`:''}
+    <button class="btn main" data-a="authgo">${L('로그인하고 쓰기','Log in and use')}</button>
+    <p class="note">${L('아이디와 비밀번호만 받아요. 실명·전화번호·이메일은 받지 않아요.','Only an ID and a password. No name, phone number or email.')}</p>
+    <button class="btn sub" data-a="guest">${L('로그인 없이 쓰기','Use without logging in')}</button>
+    <p class="note">${L('기록이 남지 않아요. 창을 닫으면 스탬프·걸음·주문이 사라져요.','Nothing is saved. Stamps, steps and orders disappear when you close the page.')}</p>
+    <button class="linkbtn" data-a="admlogin">🛠️ ${L('관리자 로그인','Admin login')}</button></div>`; }
+function scrAuth(){ const adm=!!view.p.adm, su=!adm&&!!view.p.su, m=view.p.msg;
+  return `<div class="onb auth"><img src="assets/brand/logo.png" alt="오름 감귤연구소 로고"><h1>${adm?'🛠️ '+L('관리자 로그인','Admin login'):su?L('가입하기','Sign up'):L('로그인','Log in')}</h1>
+    ${adm?`<p class="note">${L('관리자로 정해진 계정으로 로그인하면 바로 관리자 화면이 열려요. 관리자 지정은 Supabase 대시보드에서만 할 수 있어요.','Log in with an account marked as admin to open the admin screen. Admins are set only in the Supabase dashboard.')}</p>`:''}
+    <form data-f="auth" novalidate>
+      <label for="auId">${L('아이디','ID')}</label><input class="field" id="auId" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" value="${adm?esc(lastAdminId()):''}">
+      ${su?`<small>${L('영문 소문자·숫자·_ 로 4~20자','4–20 lowercase letters, digits or _')}</small>`:''}
+      <label for="auPw">${L('비밀번호','Password')}</label><input class="field" id="auPw" name="password" type="password" autocomplete="${su?'new-password':'current-password'}" maxlength="64">
+      ${su?`<small>${L('8자 이상 · 서버에는 되돌릴 수 없는 해시로만 저장돼요','8 or more characters · stored only as a one-way hash')}</small>
+      <label for="auPw2">${L('비밀번호 확인','Confirm password')}</label><input class="field" id="auPw2" name="password2" type="password" autocomplete="new-password" maxlength="64">`:''}
+      <div class="err" role="alert" ${m?'':'hidden'}>${esc(m||'')}</div>
+      <button class="btn main wide" type="submit">${su?L('가입하고 시작하기','Sign up and start'):L('로그인','Log in')}</button>
+    </form>
+    ${adm?'':`<button class="btn sub wide" data-a="authsw">${su?L('이미 아이디가 있어요 · 로그인','I have an ID · Log in'):L('처음이에요 · 가입하기','New here · Sign up')}</button>`}
+    <button class="linkbtn" data-a="authback">← ${S.mode?L('돌아가기','Go back'):L('처음 화면으로','Back to start')}</button></div>`; }
+/* 내 기록: 목록 → 자세히 → 지우기 */
+function recTitle(r){ const d=r.data||{};
+  if(r.type==='visit'){ const o=O(d.no); return `📍 ${o?nm(o):'No.'+d.no} ${L('탐방','visit')}`; }
+  if(r.type==='steps') return `👣 ${L(`걸음 스탬프 ${d.stamps}개`,`Step stamps: ${d.stamps}`)}`;
+  if(r.type==='order') return `🍊 ${L('주문','Order')} #${d.orderId}`;
+  return r.type; }
+function recSub(r){ const d=r.data||{};
+  if(r.type==='visit') return d.memo?`“${d.memo}”`:L('메모 없음','No memo');
+  if(r.type==='steps'){ const hb=HIDDEN.find(x=>x.ko===d.badge); return fmtN(d.steps)+L('보',' steps')+(hb?` · ${L('배지','Badge')}: ${L(hb.ko,hb.en)}`:''); }
+  if(r.type==='order') return (d.items||[]).map(i=>`${i.name} ${i.qty}`).join(', ')+' · '+won(d.total||0);
+  return ''; }
+const recWhen=r=>String(r.createdAt||'').slice(0,16).replace('T',' ');
+function scrRecords(){ return recordsBody()+(ACC.admin?`<button class="card mcta admbtn" data-a="admin"><span>🛠️</span><span><b>${L('관리자','Admin')}</b><small>${L('현황 · 오름 정보 확인 · 공지','Stats · oreum info · notices')}</small></span><span aria-hidden="true">›</span></button>`:''); }
+function recordsBody(){
+  let h=`<div class="card acct"><div><div class="lbl">${L('로그인한 아이디','Logged in as')}</div><b>${esc(ACC.name)}</b></div><button class="btn sub" data-a="logout">${L('로그아웃','Log out')}</button></div>`;
+  if(ACC.list===null) return h+`<p class="note">${L('불러오는 중…','Loading…')}</p>`;
+  if(!ACC.list.length) return h+`<div class="state"><h3>${L('아직 기록이 없어요','No records yet')}</h3><p>${L('오름 스탬프를 찍거나, 걸음 스탬프를 받거나, 청을 주문하면 여기에 쌓여요.','Stamp an oreum, earn a step stamp or order a syrup and it shows up here.')}</p></div>`;
+  return h+`<div class="lbl">${L(`지난 기록 ${ACC.list.length}개 · 최신 순`,`${ACC.list.length} records · newest first`)}</div>
+    <ul class="reclist">${ACC.list.map(r=>`<li><button class="recitem" data-a="rec" data-id="${esc(r.id)}"><span class="t"><b>${esc(recTitle(r))}</b><small>${esc(recSub(r))}</small></span><span class="d">${esc(recWhen(r)).replace(' ','<br>')}</span><span aria-hidden="true">›</span></button></li>`).join('')}</ul>`; }
+function scrRecord(){ const r=view.p.rec;
+  if(view.p.err) return `<div class="state"><h3>${esc(view.p.err)}</h3><button class="btn sub" data-a="back">${L('목록으로','Back to list')}</button></div>`;
+  if(!r) return `<p class="note">${L('불러오는 중…','Loading…')}</p>`;
+  const d=r.data||{}; let rows=[];
+  if(r.type==='visit'){ const o=O(d.no); rows=[[L('오름','Oreum'),o?`${nm(o)} (No.${d.no})`:'No.'+d.no],[L('다녀온 날','Date'),d.date],[L('메모','Memo'),d.memo||L('메모 없음','No memo')]]; }
+  if(r.type==='steps'){ const hb=HIDDEN.find(x=>x.ko===d.badge); rows=[[L('걸음 수','Steps'),fmtN(d.steps)+L('보',' steps')],[L('걸음 스탬프','Step stamps'),`${d.stamps} / 50`],[L('연 숨은 배지','Badge unlocked'),hb?L(hb.ko,hb.en):L('없음','None')]]; }
+  if(r.type==='order') rows=[[L('주문 번호','Order no.'),'#'+d.orderId],...(d.items||[]).map(i=>[L('상품','Item'),`${i.name} × ${i.qty}`]),[L('합계','Total'),won(d.total||0)]];
+  rows.push([L('기록한 시각','Saved at'),recWhen(r)]);
+  return `<div class="card"><h2 class="serif" style="margin:0 0 12px">${esc(recTitle(r))}</h2><dl class="recdl">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(String(v))}</dd>`).join('')}</dl></div>
+    <button class="btn sub wide danger" data-a="recdel">${L('이 기록 지우기','Delete this record')}</button>
+    <p class="note" style="margin-top:6px">${L('지운 기록은 되돌릴 수 없어요.','Deleted records cannot be restored.')}</p>`; }
 function scrOnb(){
   return `<div class="onb"><img src="assets/brand/logo.png" alt="오름 감귤연구소 로고"><h1>${T.ko.onbT}<br><span style="font-size:18px;color:var(--sub)">Research Note</span></h1>
     <p>${T.ko.onbP}</p>
@@ -1300,6 +1719,12 @@ function scrOnb(){
 
 /* 아래에서 올라오는 창 */
 function sheetHTML(){
+  if(sheet&&sheet.k==='delnotice') return `<div class="dim" data-a="closesheet"><div class="sheet" role="dialog" aria-label="${L('공지 지우기','Delete notice')}"><div class="grab"></div>
+    <h2>${L('이 공지를 지울까요?','Delete this notice?')}</h2><p class="note" style="margin-bottom:12px">${L('지우면 되돌릴 수 없어요. 잠깐 내리려면 "끄기"를 쓰세요.','This cannot be undone. Use "Hide" to take it down for now.')}</p>
+    <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn sub" data-a="closesheet">${L('취소','Cancel')}</button><button class="btn main danger" data-a="ndelok">${L('지우기','Delete')}</button></div></div></div>`;
+  if(sheet&&sheet.k==='delrec') return `<div class="dim" data-a="closesheet"><div class="sheet" role="dialog" aria-label="${L('기록 지우기','Delete record')}"><div class="grab"></div>
+    <h2>${L('이 기록을 지울까요?','Delete this record?')}</h2><p class="note" style="margin-bottom:12px">${L('서버에서 지워지고 되돌릴 수 없어요. 탐방 기록을 지우면 그 오름 스탬프도 빠질 수 있어요.','It is removed from the server for good. Deleting a visit may also remove that oreum stamp.')}</p>
+    <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn sub" data-a="closesheet">${L('취소','Cancel')}</button><button class="btn main danger" data-a="recdelok">${L('지우기','Delete')}</button></div></div></div>`;
   if(sheet&&sheet.k==='hb'){ const hb=HIDDEN[sheet.i];
     return `<div class="dim" data-a="closesheet"><div class="sheet hbsheet" role="dialog" aria-label="${L(hb.ko,hb.en)}"><div class="grab"></div>
       <div class="hbic"><img class="${hb.logo?'logo':''}" src="${hb.img}" alt=""></div><div class="lbl" style="text-align:center">${L(`숨은 배지 발견 · ${sheet.i+1}/5`,`Hidden badge found · ${sheet.i+1}/5`)}</div>
@@ -1327,10 +1752,12 @@ function render(){
   const ph=document.getElementById('phone');
   if(!ready){ ph.innerHTML=view.err?`<div class="onb"><div class="state">${ic.off}<h3>${t('loadErr')}</h3><p>${t('loadErrP')}</p></div></div>`:''; return; }
   if(view.n==='onb'){ ph.innerHTML=scrOnb(); return; }
+  if(view.n==='start'){ ph.innerHTML=scrStart(); return; }
+  if(view.n==='auth'){ ph.innerHTML=scrAuth(); return; }
   mdEnsure();
-  const title={taste:L('나에게 맞는 청','Find my syrup'),season:L('언제 오면 좋을까','Best time to visit'),quick:L('남은 시간 코스','Short on time'),home:t('homeT'),prefs:t('prefs'),course:t('course'),detail:t('detail'),qr:t('qr'),mine:t('mine'),shop:t('shop')}[view.n];
-  const body={taste:scrTaste,season:scrSeason,quick:scrQuick,home:scrHome,prefs:scrPrefs,course:scrCourse,detail:scrDetail,qr:scrQR,mine:scrMine,shop:scrShop}[view.n]();
-  const PAR={prefs:'course',season:'course',quick:'course',taste:'shop'}, base=view.n==='detail'?(stack.at(-1)?.n||'course'):view.n, cur=PAR[base]||base;
+  const title={taste:L('나에게 맞는 청','Find my syrup'),season:L('언제 오면 좋을까','Best time to visit'),quick:L('남은 시간 코스','Short on time'),steps:L('걸음 스탬프','Step stamps'),records:L('내 기록','My records'),record:L('기록 자세히','Record'),admin:L('관리자','Admin'),home:t('homeT'),prefs:t('prefs'),course:t('course'),detail:t('detail'),qr:t('qr'),mine:t('mine'),shop:t('shop')}[view.n];
+  const body={taste:scrTaste,season:scrSeason,quick:scrQuick,steps:scrSteps,records:scrRecords,record:scrRecord,admin:scrAdmin,home:()=>noticeHTML()+scrHome(),prefs:scrPrefs,course:scrCourse,detail:scrDetail,qr:scrQR,mine:scrMine,shop:scrShop}[view.n]();
+  const PAR={prefs:'course',season:'course',quick:'course',taste:'shop',steps:'mine',records:'mine',record:'mine',admin:'mine'}, base=view.n==='detail'?(stack.at(-1)?.n||'course'):view.n, cur=PAR[base]||base;
   const sbT=ph.querySelector('.sbody')?.scrollTop||0, scT=ph.querySelector('.scr')?.scrollTop||0, sameV=render._v===view; render._v=view;
   ph.innerHTML=`<header class="top">${stack.length?`<button class="back" data-a="back" aria-label="뒤로">←</button>`:''}<h1>${title}</h1><button class="lang" data-a="lang" aria-label="언어 변경">🌐 ${en()?'KO':'EN'}</button></header>
     ${S.offline?`<div class="offline">${ic.off.replace('#2E2E2E','#fff').replace('<svg','<svg width="18" height="18"')} ${t('offT')}<button data-a="retry">${t('retry')}</button></div>`:''}
@@ -1346,7 +1773,7 @@ function render(){
 
 /* ───────── 동작 ───────── */
 function stampOreum(no){
-  const dup=S.stamps.includes(no); if(!dup){S.stamps.push(no); save();}
+  const dup=S.stamps.includes(no); if(!dup){S.stamps.push(no); save(); addRecord('visit',{no,date:today(),memo:''});}
   view={n:'qr',p:{done:no,dup}}; render();
 }
 document.getElementById('phone').addEventListener('click',e=>{
@@ -1354,7 +1781,7 @@ document.getElementById('phone').addEventListener('click',e=>{
   if(el.classList.contains('dim')&&e.target!==el) return;
   const a=el.dataset.a, v=el.dataset.v;
   switch(a){
-    case 'setlang': S.lang=v; save(); view={n:S.prefsDone?'home':'prefs',p:{}}; render(); if(S.prefsDone) toast(t('welcome')); break;
+    case 'setlang': S.lang=v; save(); if(!S.mode){ view={n:'start',p:{}}; render(); break; } view={n:S.prefsDone?'home':'prefs',p:{}}; render(); if(S.prefsDone) toast(t('welcome')); break;
     case 'lang': S.lang=en()?'ko':'en'; save(); render(); break;
     case 'back': back(); break;
     case 'tab': tab(v); break;
@@ -1382,6 +1809,7 @@ document.getElementById('phone').addEventListener('click',e=>{
     case 'badge': sheet='badge'; render(); document.querySelector('.sheet input')?.focus(); break;
     case 'closesheet': sheet=null; render(); break;
     case 'loc': checkLoc(); break;
+    case 'steps': go('steps'); break;
     case 'hb': sheet={k:'hb',i:+el.dataset.i}; render(); break;
     case 'mset': { const g=el.dataset.g, k=el.dataset.k; S[g][k]=['h','m'].includes(k)?+v:(['rain','buy'].includes(k)?v==='1':v); save(); render(); break; }
     case 'goto': go(v); break;
@@ -1389,6 +1817,22 @@ document.getElementById('phone').addEventListener('click',e=>{
     case 'order': sheet={k:'order',q:Object.assign({P01:0,P02:0,P03:0,set:0},{[el.dataset.p||'P02']:1}),to:'stayD',name:'',gift:{to:'가족',tone:'따뜻하게',msg:''}}; delete AX.gift; render(); break;
     case 'report': runReport(); break;
     case 'askex': runAsk(el.dataset.no,v); break;
+    case 'guest': S.mode='guest'; save(); ACC.name=''; ACC.list=null; resetRecords(); stack=[]; view={n:S.prefsDone?'home':'prefs',p:{}}; render(); toast(L('로그인 없이 써요 · 기록은 남지 않아요','Using without login · nothing is saved')); break;
+    case 'admlogin': stack=[]; sheet=null; view={n:'auth',p:{adm:true}}; render(); document.getElementById(lastAdminId()?'auPw':'auId')?.focus(); break;
+    case 'authgo': stack=[]; sheet=null; view={n:'auth',p:{}}; render(); document.getElementById('auId')?.focus(); break;
+    case 'authsw': view={n:'auth',p:{su:!view.p.su}}; render(); document.getElementById('auId')?.focus(); break;
+    case 'authback': view={n:S.mode?'mine':'start',p:{}}; render(); break;
+    case 'myrec': go('records'); loadRecords().then(()=>{ if(view.n==='records') render(); }); break;
+    case 'rec': openRecord(el.dataset.id); break;
+    case 'recdel': sheet={k:'delrec'}; render(); break;
+    case 'recdelok': delRecord(); break;
+    case 'logout': logout(); break;
+    case 'admin': ADM.stats=null; ADM.notices=null; go('admin',{tab:'stats'}); loadAdmin('stats'); break;
+    case 'admintab': view.p.tab=v; ADM.err=''; render(); loadAdmin(v); break;
+    case 'chkdel': delCheck(el.dataset.no,el.dataset.field); break;
+    case 'ntoggle': toggleNotice(el.dataset.id); break;
+    case 'ndel': sheet={k:'delnotice',id:el.dataset.id}; render(); break;
+    case 'ndelok': delNotice(sheet.id); break;
     case 'giftto': keepSheet(); sheet.gift.to=v; render(); break;
     case 'gifttone': keepSheet(); sheet.gift.tone=v; render(); break;
     case 'giftgen': keepSheet(); runGift(); break;
@@ -1400,7 +1844,9 @@ document.getElementById('phone').addEventListener('click',e=>{
       if(!cnt){ sheet.err=t('pickOne'); render(); break; }
       if(S.offline){ sheet.err=t('offOrder'); render(); break; }
       const sum=[...CORE.filter(id=>q[id]).map(id=>`${pn(P(id))} ${q[id]}`), ...(q.set?[`${t('set')} ${q.set}`]:[])].join(', ');
-      keepSheet(); S.orders.push({id:String(Date.now()).slice(-5),sum,to:t(sheet.to)+(sheet.name?` (${sheet.name})`:''),msg:(sheet.gift.msg||'').trim()}); save(); sheet=null; mapMode=false; view={n:'shop',p:{}}; render(); toast(t('ordered')); break; }
+      const oid=String(Date.now()).slice(-5);
+      addRecord('order',{orderId:oid,items:[...CORE.filter(k=>q[k]).map(k=>({name:pn(P(k)),qty:q[k]})),...(q.set?[{name:t('set'),qty:q.set}]:[])],total:CORE.reduce((x,k)=>x+q[k]*PRICE,0)+q.set*SET});
+      keepSheet(); S.orders.push({id:oid,sum,to:t(sheet.to)+(sheet.name?` (${sheet.name})`:''),msg:(sheet.gift.msg||'').trim()}); save(); sheet=null; mapMode=false; view={n:'shop',p:{}}; render(); toast(t('ordered')); break; }
     case 'mapmode': mapMode=v==='1'; render(); break;
   }
 });
@@ -1408,7 +1854,10 @@ document.getElementById('phone').addEventListener('submit',e=>{
   e.preventDefault(); const f=e.target.dataset.f;
   if(f==='code'){ const val=e.target.querySelector('input').value.trim(); const o=OREUMS.find(x=>'24'+x.no===val);
     if(o) stampOreum(o.no); else { view={n:'qr',p:{fail:true,bad:true}}; render(); document.querySelector('.code input')?.focus(); } }
-  if(f==='note'){ runStampNote(e.target.dataset.no,e.target.querySelector('input').value.trim()); return; }
+  if(f==='auth'){ authSubmit(e.target); return; }
+  if(f==='chk'){ saveCheck(e.target); return; }
+  if(f==='notice'){ addNotice(e.target); return; }
+  if(f==='note'){ const no=e.target.dataset.no, memo=e.target.querySelector('input').value.trim(); runStampNote(no,memo); if(memo) addRecord('visit',{no,date:today(),memo}); return; }
   if(f==='ask'){ runAsk(e.target.dataset.no,e.target.querySelector('input').value); return; }
   if(f==='email'){ const inp=e.target.querySelector('input'); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)){ e.target.querySelector('.err').hidden=false; return; }
     S.email=inp.value; S.badge=true; save(); sheet=null; render(); }
@@ -1416,7 +1865,8 @@ document.getElementById('phone').addEventListener('submit',e=>{
 // 주문서를 다시 그리기 전에 입력 중인 글을 보관
 function keepSheet(){ if(!sheet||sheet.k!=='order') return; sheet.name=document.getElementById('destName')?.value??sheet.name; const m=document.getElementById('giftMsg'); if(m) sheet.gift.msg=m.value; }
 document.getElementById('phone').addEventListener('input',e=>{ if(e.target.id==='giftMsg'&&sheet) sheet.gift.msg=e.target.value; });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet){ sheet=null; render(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet){ sheet=null; render(); }
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.stepmini')){ e.preventDefault(); go('steps'); } });
 
 /* 조작판 */
 const dNear=document.getElementById('dNear'), dOff=document.getElementById('dOff');
@@ -1427,13 +1877,140 @@ const dJeju=document.getElementById('dJeju'); function syncLoc(){ dJeju.checked=
 dJeju.onchange=()=>{ S.inJeju=dJeju.checked; S.locAt=''; save(); render(); };
 document.querySelectorAll('.dsteps button').forEach(b=>b.onclick=()=>{ if(view.n!=='mine'&&view.n!=='onb'&&view.n!=='prefs') tab('mine'); addSteps(+b.dataset.s); });
 const dAI=document.getElementById('dAI'); if(LT) dAI.options[0].text='config.js 설정대로 (지금: 내 컴퓨터 테스트 서버)'; dAI.onchange=()=>{ aiDemo=dAI.value; ai={key:'',state:'idle'}; for(const k in AX) delete AX[k]; render(); };
-document.getElementById('dReset').onclick=()=>{ localStorage.removeItem(KEY); S=fresh(); stack=[]; sheet=null; mapMode=false; view={n:'onb',p:{}}; dNear.checked=false; dOff.checked=false; dAI.value='config'; aiDemo='config'; ai={key:'',state:'idle'}; render(); };
+document.getElementById('dReset').onclick=()=>{ if(S.mode==='user') api('POST','/api/logout'); ACC.name=''; ACC.list=null; localStorage.removeItem(KEY); S=fresh(); stack=[]; sheet=null; mapMode=false; view={n:'onb',p:{}}; dNear.checked=false; dOff.checked=false; dAI.value='config'; aiDemo='config'; ai={key:'',state:'idle'}; render(); };
+
+/* ───────── 대화창 챗봇 ─────────
+   역할·말투·형식: prompts/system-prompt.md의 「일 7. 대화창 (chat)」 · 설정: config.js의 chat · 설명: docs/챗봇.md
+   내 컴퓨터 테스트(localhost:8790)에서는 하위 에이전트가 답하고,
+   그 밖에서는(또는 AI가 답하지 못하면) 저장된 자료에서 낱말로 찾아 답함. 없으면 "저장된 정보에는 없어요." */
+const CHC=Object.assign({mode:'off',endpoint:'',timeoutMs:15000,historyTurns:6,schemaVersion:'oreum-chat/1'},(window.OREUM_CONFIG||{}).chat||{});
+const CHLT=(CHC.localTest&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&String(location.port)===String(CHC.localTest.port))?CHC.localTest:null;
+const chat={open:false,log:[],busy:false};
+const chEl=id=>document.getElementById(id);
+const NOT_FOUND=()=>L('저장된 정보에는 없어요.',"That's not in the saved information.");
+const ICON_CHAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>';
+const ICON_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function chatTexts(){
+  chEl('chatTitle').textContent=L('연구소 안내원','Lab guide');
+  chEl('chatSub').textContent=CHLT?L('테스트: 하위 에이전트가 답해요','Test: a sub-agent answers'):L('저장된 정보 안에서만 답해요','Answers only from saved info');
+  chEl('chatIn').placeholder=L('예: 비 와도 갈 수 있는 오름은?','e.g. Which oreums are OK in the rain?');
+  chEl('chatIn').setAttribute('aria-label',L('질문 입력','Your question'));
+  chEl('chatSend').textContent=L('보내기','Send');
+  chEl('chatClose').setAttribute('aria-label',L('대화창 닫기','Close chat'));
+}
+function chatRender(){
+  const box=chEl('chatLog');
+  box.innerHTML=chat.log.map(m=>`<div class="cmsg ${m.role}">${m.role==='bot'?'<span class="cav" aria-hidden="true">🍊</span>':''}<div class="cb">${esc(m.text).replace(/\n/g,'<br>')}${m.note?`<small>${esc(m.note)}</small>`:''}</div></div>`).join('')
+    +(chat.busy?`<div class="cmsg bot think" role="status"><span class="cav" aria-hidden="true">🍊</span><div class="cb"><span class="cdots" aria-hidden="true"><i></i><i></i><i></i></span>${L('생각하는 중…','Thinking…')}</div></div>`:'');
+  box.scrollTop=box.scrollHeight; chEl('chatSend').disabled=chat.busy;
+}
+function chatToggle(open,back){
+  chat.open=open; const f=chEl('chatFab');
+  chEl('chatPanel').hidden=!open; document.body.classList.toggle('chat-open',open);
+  f.setAttribute('aria-expanded',String(open)); f.innerHTML=open?ICON_X:ICON_CHAT; f.setAttribute('aria-label',open?L('대화창 닫기','Close chat'):L('대화창 열기','Open chat'));
+  if(open){ chatTexts(); if(!chat.log.length) chat.log.push({role:'bot',text:L('안녕하세요, 오름 감귤연구소 안내원이에요 🍊\n오름, 청, 앱 쓰는 법 중 궁금한 것을 물어보세요.','Hello, I am the Oreum Citrus Lab guide 🍊\nAsk me about oreums, syrups or how to use this app.')}); chatRender(); setTimeout(()=>chEl('chatIn').focus(),60); }
+  else if(back) f.focus();
+}
+/* AI가 없을 때: 저장된 자료에서 낱말로 찾아 답함 (prompts/system-prompt.md 3~5번과 같은 규칙)
+   없거나 '확인 필요'인 정보는 말하지 않고, 솔직히 말한 다음 가까운 대안을 알려 줌 */
+const vfy=(o,f)=>[].concat((o&&o.verify)||[]).some(v=>String(v).includes(' · '+f+':'));
+const SORRY=()=>L('그 정보는 아직 확인되지 않아 알려 드리기 어려워요.',"That detail hasn't been confirmed yet, so I can't share it.");
+const OFFICIAL=()=>L(' 방문 전 공식 안내에서 확인해 주세요.',' Please check the official info before you go.');
+/* 같은 조건을 만족하는 확인된 다른 오름 (같은 지역 먼저, 짧은 순) */
+function altOreum(o,ok){
+  const c=OREUMS.filter(x=>x!==o&&ok(x)).sort((a,b)=>(a.region===o.region?0:1)-(b.region===o.region?0:1)||a.climbMin-b.climbMin)[0];
+  return c||null;
+}
+/* 비 오는 날 정보가 확인되지 않았을 때의 대안: 비가 그친 사이 짧게 오를 수 있는, 시간·난이도가 확인된 쉬운 오름 */
+function rainAlt(o){
+  const a=OREUMS.filter(x=>x!==o&&x.difficulty==='쉬움'&&!vfy(x,'climbMin')&&!vfy(x,'difficulty')).sort((p,q)=>p.climbMin-q.climbMin)[0];
+  return a?L(` 비가 그친 사이에 짧게 다녀오려면 오르는 시간이 확인된 ${josa(nm(a),'이','가')} 있어요 (${a.climbMin}분, 쉬움).`,` For a short walk between showers, ${nm(a)} is confirmed at ${a.climbMin} min (easy).`):'';
+}
+function knownLine(o){ /* 같은 오름의 확인된 다른 정보 한 줄 */
+  const n=nm(o), bits=[];
+  if(!vfy(o,'climbMin')) bits.push(L(`오르는 데 ${o.climbMin}분`,`${o.climbMin} min to climb`));
+  if(o.companions&&o.companions.length) bits.push(L(`${o.companions.join('·')}와 걷기 좋은 곳`,`good with ${o.companions.map(w).join(', ')}`));
+  return bits.length?L(` 대신 ${josa(n,'은','는')} ${bits.join(', ')}으로 정리돼 있어요.`,` What is confirmed: ${n}, ${bits.join(', ')}.`):'';
+}
+function chatLocal(q){
+  const s=q.replace(/\s+/g,'').toLowerCase(), has=re=>re.test(q);
+  let o=null, best=0;
+  OREUMS.forEach(x=>[x.name,x.name.replace(/오름$/,''),(x.nameEn||'').replace(/\s*oreum$/i,'')].forEach(n=>{ const k=(n||'').replace(/\s+/g,'').toLowerCase(); if(k.length>=2&&s.includes(k)&&k.length>best){ best=k.length; o=x; } }));
+  const p=PRODUCTS.find(x=>{ const k=x.name.replace(/\s*청$/,''); return k.length>=2&&s.includes(k.toLowerCase()); });
+  const tool=L(' 앱의 "남은 시간 코스"나 "언제 오면 좋을까"로 비슷한 곳을 찾아볼 수 있어요.',' Try "Short on time" or "Best time to visit" in the app.');
+  if(o&&!(p&&has(/청|syrup/i))){
+    const n=nm(o);
+    if(has(/입장료|요금|주차|화장실|운영|통제|예약|버스|fee|parking|toilet|open|bus/i))
+      return NOT_FOUND()+knownLine(o)+OFFICIAL();
+    if(has(/비|rain/i)){
+      if(vfy(o,'rainOk')){ const a=altOreum(o,x=>x.rainOk&&!vfy(x,'rainOk')); return SORRY()+(a?L(` 비 와도 걸을 수 있다고 확인된 가까운 곳은 ${josa(nm(a),'이에요','예요')} (${a.region}).`,` A confirmed rain-friendly option nearby is ${nm(a)}.`):rainAlt(o))+OFFICIAL(); }
+      if(o.rainOk) return L(`${josa(n,'은','는')} 비 와도 걸을 수 있는 오름이에요.`,`${n} is walkable in the rain.`);
+      const a=altOreum(o,x=>x.rainOk&&!vfy(x,'rainOk'));
+      return L(`${josa(n,'은','는')} 비 오는 날엔 미끄러워 다른 날을 추천해요.`,`${n} gets slippery in the rain.`)+(a?L(` 비 오는 날이면 ${josa(nm(a),'이','가')} 비 와도 걸을 수 있어요 (${a.region}, ${a.climbMin}분).`,` On rainy days, ${nm(a)} (${a.climbMin} min) is walkable.`):rainAlt(o));
+    }
+    if(has(/얼마|시간|걸려|몇\s*분|힘들|난이도|how long|time|hard/i)){
+      if(vfy(o,'climbMin')||vfy(o,'difficulty')){ const a=altOreum(o,x=>!vfy(x,'climbMin')&&x.climbMin<=20); return SORRY()+(a?L(` 오르는 시간이 확인된 짧은 오름으로는 ${josa(nm(a),'이','가')} 있어요 (${a.climbMin}분).`,` A confirmed short one: ${nm(a)} (${a.climbMin} min).`):tool); }
+      return L(`${josa(n,'은','는')} 오르는 데 ${o.climbMin}분쯤 걸리고, 난이도는 ${o.difficulty}이에요.`,`${n} takes about ${o.climbMin} min (${EN[o.difficulty]||o.difficulty}).`);
+    }
+    if(has(/누구|아이|가족|데이트|혼자|친구|어르신|with|kid|family/i)) return L(`${josa(n,'은','는')} ${o.companions.join('·')}에게 어울리는 오름이에요.`,`${n} suits: ${o.companions.map(w).join(', ')}.`);
+    return L(`${n} (${o.region}쪽): ${o.tagline}.`,`${n} (${EN[o.region]||o.region}): ${o.taglineEn||o.tagline}.`)+(vfy(o,'intro')?'':L(` ${o.intro}`,''))+(vfy(o,'climbMin')?'':L(`\n오르는 데 ${o.climbMin}분 · ${o.difficulty}`,` About ${o.climbMin} min to climb.`));
+  }
+  if(p){
+    const seasonOk=!vfy(p,'season');
+    let a=L(`${pn(p)}: ${p.taste}`,`${pn(p)}: ${p.taste}`)+(seasonOk?` · ${p.season}`:'');
+    if(p.line==='후보'){ const reg=PRODUCTS.find(x=>x.line==='정규'&&x.id!==p.id); a+=L(`\n아직 만들기 전인 후보 청이에요.${reg?` 지금 살 수 있는 청으로는 ${pn(reg)}이 있어요.`:''}`,`\nNot made yet.${reg?` Available now: ${pn(reg)}.`:''}`); }
+    if(!seasonOk&&has(/언제|철|시기|season|when/i)){ const reg=PRODUCTS.find(x=>x.line==='정규'&&!vfy(x,'season')); return SORRY()+L(`\n확인된 것: ${pn(p)}은 ${p.taste}이에요.`,`\nConfirmed: ${pn(p)} tastes ${p.taste}.`)+(reg?L(` 철에 상관없이 살 수 있는 청으로는 ${pn(reg)}이 있어요 (${reg.season}).`,` Available now: ${pn(reg)} (${reg.season}).`):''); }
+    if(p.line==='정규'&&has(/얼마|가격|원|price/i)) a+=L(`\n시제품 예시 가격은 150ml ${won(PRICE)}이에요.`,`\nPrototype price: ${won(PRICE)} for 150ml.`);
+    return a;
+  }
+  if(has(/가격|얼마|price|cost/i)) return L(`시제품 예시로는 청 150ml 한 병 ${won(PRICE)}, 3종 세트 ${won(SET)}이에요.`,`Prototype prices: ${won(PRICE)} per 150ml jar, ${won(SET)} for the set of 3.`);
+  if(has(/걸음|만\s*보|step/i)) return L(`제주 안에서 3만 보를 걸을 때마다 걸음 스탬프 1개를 받아요. 최대 50개이고, 10개마다 숨은 배지가 열려요 (모두 5개).`,`Walk 30,000 steps in Jeju for 1 step stamp, up to 50. Every 10 stamps unlocks a hidden badge (5 in all).`);
+  if(has(/배지|도장|스탬프|badge|stamp/i)) return L(`오름 입구의 QR로 도장을 찍어요. 3곳이면 연구원 배지와 청 할인 쿠폰, 10곳이면 선임 연구원, 27곳이면 수석 연구원이에요.`,`Scan the QR at an oreum entrance for a stamp. 3 = researcher badge + syrup coupon, 10 = senior, 27 = chief researcher.`);
+  if(has(/택배|배송|보내|ship|deliver/i)) return L(`사기·받기 탭에서 집·숙소·출국 공항으로 청을 택배로 보낼 수 있어요 (시제품이라 실제 주문은 되지 않아요).`,`In Shop you can ship syrups to home, your stay or the airport (prototype: no real orders).`);
+  if(has(/오름.*(몇|개수|몇\s*곳)|how many oreum/i)) return L(`연구 노트에는 오름 ${OREUMS.length}곳이 있어요.`,`The notes cover ${OREUMS.length} oreums.`);
+  /* 비 오는 날 추천 (이유: 날씨 + 걷는 시간) */
+  if(has(/비|rain/i)&&has(/오름|추천|갈|어디|where|recommend/i)){
+    const r=OREUMS.filter(x=>x.rainOk&&!vfy(x,'rainOk')).sort((a,b)=>a.climbMin-b.climbMin).slice(0,3);
+    if(r.length) return L(`비 와도 걸을 수 있다고 확인된 곳이에요.\n`,`Confirmed rain-friendly oreums:\n`)+r.map(x=>L(`${nm(x)} · ${x.region} · ${vfy(x,'climbMin')?'시간 확인 중':x.climbMin+'분'}`,`${nm(x)} · ${vfy(x,'climbMin')?'time tbc':x.climbMin+' min'}`)).join('\n');
+    return L('비 오는 날 걸어도 되는 오름은 아직 확인 중이라 알려 드리기 어려워요.',"Which oreums are safe in the rain hasn't been confirmed yet.")+rainAlt(null)+OFFICIAL();
+  }
+  /* 노트(모두 '확인 필요')에 걸리는 질문은 내용을 말하지 않고 솔직히 + 대안 */
+  const kn=((KB&&KB.notes)||[]).find(x=>(x.keys||[]).some(k=>k&&q.includes(k)));
+  if(kn) return SORRY()+tool+OFFICIAL();
+  return NOT_FOUND()+L(' 이 대화창에서는 오름, 청, 앱 쓰는 법을 물어볼 수 있어요.',' You can ask me about oreums, syrups or how to use the app.');
+}
+async function chatAsk(q){
+  q=q.trim().slice(0,300); if(!q||chat.busy) return;
+  chat.log.push({role:'user',text:q}); chat.busy=true; chatRender();
+  const req={schema:CHC.schemaVersion,task:'chat',lang:S.lang||'ko',question:q,
+    history:chat.log.slice(0,-1).slice(-(CHC.historyTurns||6)).map(m=>({role:m.role,text:m.text})),
+    screen:{view:view.n,oreumNo:(view.p&&view.p.no)||null},
+    knowledge:['oreums.json','ai-knowledge.json','match-data.json','docs/*.md']};
+  const ep=CHLT?CHLT.endpoint:(CHC.mode==='proxy'&&CHC.endpoint?CHC.endpoint:''), tmo=CHLT?(CHLT.timeoutMs||180000):CHC.timeoutMs;
+  let ans, note='';
+  if(ep&&!S.offline){
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),tmo);
+    try{ const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req),signal:ctl.signal});
+      if(!r.ok) throw 0; const j=await r.json(); const a=sStr(j&&j.answer,600); if(!a||j.status!=='ok') throw 0;
+      ans=j.found===false&&!/^(저장된 정보에는 없어요|그 정보는 아직 확인되지|That.s not in the saved|That detail hasn.t been confirmed)/.test(a)?NOT_FOUND():a; }
+    catch(e){ ans=chatLocal(q); note=L('AI가 답하지 못해 저장된 자료에서 찾은 답이에요','The AI could not answer, so this came from the saved data'); }
+    finally{ clearTimeout(tm); }
+  } else { await sleep(500); ans=chatLocal(q); }
+  chat.busy=false; chat.log.push({role:'bot',text:ans,note}); chatRender();
+}
+chEl('chatFab').innerHTML=ICON_CHAT;
+chEl('chatFab').onclick=()=>chatToggle(!chat.open);
+chEl('chatClose').onclick=()=>chatToggle(false,true);
+chEl('chatForm').onsubmit=e=>{ e.preventDefault(); const i=chEl('chatIn'); const v=i.value; i.value=''; chatAsk(v); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&chat.open) chatToggle(false,true); });
 
 fetch('match-data.json').then(r=>r.ok?r.json():null).then(d=>{ MD=d; if(ready) render(); }).catch(()=>{});
 fetch(AIC.knowledgePath||'ai-knowledge.json').then(r=>r.ok?r.json():null).then(k=>{ KB=k; }).catch(()=>{});
 fetch('oreums.json').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
-  OREUMS=d.oreums; PRODUCTS=d.products; META=d.meta; ready=true;
+  ORIG=JSON.parse(JSON.stringify(d.oreums)); OREUMS=d.oreums; PRODUCTS=d.products; META=d.meta; ready=true;
+  loadPublic();   // 공지와 관리자가 확인한 오름 정보 (누구나 읽기, 기록은 남기지 않음)
   S.stamps=S.stamps.filter(no=>O(no)); render();
+  if(S.mode==='user') userBoot();
 }).catch(()=>{ view.err=true; render(); });
 render();
 </script>
