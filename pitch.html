@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 감귤연구소 · 최종 발표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4E4; --paper:#FFFBF2; --ink:#2E2E2E; --sub:#5F574D;
+    --line:#E6D9BD; --orange:#B85A0E; --orange-ink:#9E4C0A; --green:#3F6B44;
+    --serif:"Gowun Batang","Batang","바탕",serif;
+    --sans:"IBM Plex Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    --mono:"IBM Plex Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1f1c18;overflow:hidden}
+  body{display:grid;place-items:center;font-family:var(--sans);color:var(--ink)}
+
+  /* 1600×900(16:9) 무대를 창 크기에 맞춰 늘리고 줄임 */
+  #stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center}
+  .slide{position:absolute;inset:0;background:var(--cream);padding:90px 110px 100px;
+    display:none;flex-direction:column;overflow:hidden}
+  .slide.on{display:flex}
+  .slide::after{content:"";position:absolute;inset:28px;border:2px solid var(--line);border-radius:18px;pointer-events:none}
+
+  .tag{font-family:var(--mono);font-size:26px;letter-spacing:.12em;color:var(--orange-ink);text-transform:uppercase}
+  h1{font-family:var(--serif);font-weight:700;font-size:76px;line-height:1.2;margin:18px 0 0;letter-spacing:-.01em}
+  .lead{font-size:38px;line-height:1.5;color:var(--sub);margin-top:22px}
+  b.o{color:var(--orange-ink)}
+
+  /* 1장: 숫자 */
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;margin-top:auto}
+  .stat{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:34px 36px}
+  .stat .n{font-family:var(--mono);font-size:120px;line-height:1;color:var(--orange)}
+  .stat .t{font-size:34px;line-height:1.4;margin-top:16px}
+  .stat.g .n{color:var(--green)}
+  .src{font-size:24px;color:var(--sub);margin-top:22px}
+
+  /* 2장: 해결 */
+  .two{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:40px;flex:1;min-height:0}
+  .points{list-style:none;display:flex;flex-direction:column;gap:26px;justify-content:center}
+  .points li{font-size:38px;line-height:1.4;padding-left:58px;position:relative}
+  .points li::before{content:attr(data-n);position:absolute;left:0;top:4px;width:42px;height:42px;border-radius:50%;
+    background:var(--orange);color:#fff;font:600 24px/42px var(--mono);text-align:center}
+  .pic{border-radius:22px;overflow:hidden;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center}
+  .pic img{width:100%;height:100%;object-fit:cover}
+
+  /* 3장: 시연 */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:auto}
+  .step{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:30px 26px;position:relative}
+  .step .no{font-family:var(--mono);font-size:30px;color:var(--orange)}
+  .step .nm{font-family:var(--serif);font-weight:700;font-size:42px;margin-top:10px}
+  .step .ds{font-size:28px;line-height:1.4;color:var(--sub);margin-top:12px}
+  .step .sec{position:absolute;top:26px;right:24px;font-family:var(--mono);font-size:24px;color:var(--sub)}
+  .url{font-family:var(--mono);font-size:30px;color:var(--green);margin-top:34px}
+
+  /* 4장: 배운 점 */
+  .learn{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:auto}
+  .card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:44px 44px}
+  .card .k{font-family:var(--mono);font-size:30px;color:var(--orange)}
+  .card .h{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.3;margin-top:14px}
+  .card .d{font-size:32px;line-height:1.5;color:var(--sub);margin-top:18px}
+
+  /* 5장: 마무리 */
+  .end{display:grid;grid-template-columns:1fr 380px;gap:70px;align-items:center;flex:1}
+  .qr{background:#fff;border-radius:22px;padding:18px;border:2px solid var(--line)}
+  .qr img{width:100%;display:block}
+  .logo{position:absolute;right:110px;top:84px;width:110px;height:110px;border-radius:50%;object-fit:cover;z-index:1}
+
+  /* 아래 표시줄 */
+  .foot{position:absolute;left:110px;right:110px;bottom:52px;display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:22px;color:var(--sub);z-index:1}
+  #bar{position:absolute;left:0;bottom:0;height:8px;background:var(--orange);transition:width .3s;z-index:2}
+  #hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#bdb3a3;font:14px var(--sans);opacity:.8}
+  @media print{#hint{display:none}}
+
+  .learn .d{word-break:keep-all}
+  .learn .lesson{color:var(--orange-ink);font-weight:700;margin-top:12px;word-break:keep-all}
+  /* 음성과 함께 재생 */
+  #play{position:fixed;right:18px;bottom:18px;z-index:10;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;
+    background:var(--orange);color:#fff;font:700 16px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  #play:hover{background:var(--orange-ink)}
+  body.playing #play{opacity:.25}
+  body.playing #play:hover{opacity:1}
+  body.playing #hint{display:none}
+  /* 자막: 무대 아래쪽, 재생할 때만 */
+  #cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:1560px;white-space:nowrap;z-index:3;display:none;
+    background:rgba(43,38,32,.88);color:#fff;font:500 28px/1.4 var(--sans);padding:8px 24px;border-radius:16px;text-align:center}
+  body.playing #cap{display:block}
+  body.playing .foot{visibility:hidden}
+  #cap:empty{display:none!important}
+  /* 시연 장면: 재생 중엔 지금 말하는 단계만 진하게, 누를 곳은 마지막 단계에서 나타남 */
+  .demo.sync .press li{opacity:.3;transition:opacity .3s}
+  .demo.sync .press li.now,.demo.sync .press li.did{opacity:1}
+  .demo.sync .press li.now::before{box-shadow:0 0 0 6px rgba(184,90,14,.25)}
+  .demo.sync .tap{opacity:0;transition:opacity .3s}
+  .demo.sync.taptime .tap{opacity:1}
+
+  /* → 를 누를 때마다 data-step 순서대로 나타남 */
+  [data-step]{opacity:0;transform:translateY(28px);transition:opacity .45s ease,transform .45s ease}
+  [data-step].in{opacity:1;transform:none}
+  /* 3장: 카드 5장이 한 번에 차례로 */
+  .flow[data-step]{opacity:1;transform:none}
+  .flow .step{opacity:0;transform:translateY(28px);transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--k)*.12s)}
+  .flow.in .step{opacity:1;transform:none}
+  /* 3장: 주소 밑줄 */
+  .url{align-self:flex-start;position:relative}
+  .url::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:4px;border-radius:2px;background:var(--green);
+    transform:scaleX(0);transform-origin:left;transition:transform .6s ease .35s}
+  .url.in::after{transform:scaleX(1)}
+  /* 4장: 화살표가 그려짐 */
+  .arr{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path .5s ease .45s;color:var(--orange-ink);font-weight:700}
+  .card.in .arr{clip-path:inset(0 0 0 0)}
+  /* 5장: QR 튀어 오르고 테두리 깜빡임 */
+  .qr[data-step]{transform:scale(.85)}
+  .qr.in{transform:none;transition:opacity .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1);animation:qrblink 1s ease .6s 3}
+  @keyframes qrblink{50%{box-shadow:0 0 0 10px var(--orange)}}
+  /* ← 로 돌아온 장, 애니메이션 줄이기 설정: 움직임 없이 바로 */
+  .instant [data-step],.instant .step,.instant .url::after,.instant .arr{transition:none!important;animation:none!important}
+  @media (prefers-reduced-motion:reduce){
+    [data-step],.step,.url::after,.arr{transition:none!important;animation:none!important}
+  }
+  .dots{letter-spacing:.15em;margin-left:14px;color:var(--orange)}
+  .flow{grid-template-columns:repeat(4,1fr)}
+
+  /* 시연 장면: 왼쪽 설명, 오른쪽 휴대폰 사진 + 누를 곳 표시 */
+  .demo{padding-top:80px}
+  .dwrap{display:grid;grid-template-columns:1fr 316px;gap:70px;flex:1;min-height:0;margin-top:10px}
+  .dtext{display:flex;flex-direction:column;justify-content:center}
+  .dtext h1{font-size:88px;margin:0}
+  .press{list-style:none;counter-reset:p;margin-top:40px;display:flex;flex-direction:column;gap:18px}
+  .press li{counter-increment:p;font-size:40px;line-height:1.3;padding-left:66px;position:relative}
+  .press li::before{content:counter(p);position:absolute;left:0;top:2px;width:48px;height:48px;border-radius:50%;
+    border:3px solid var(--orange);color:var(--orange-ink);font:600 26px/42px var(--mono);text-align:center}
+  .press li:last-child::before{background:var(--orange);color:#fff}
+  .desc{font-size:34px;line-height:1.5;color:var(--sub);margin-top:40px;padding-top:30px;border-top:2px solid var(--line)}
+  .shot{position:relative;width:316px;height:684px;align-self:start;border-radius:40px;border:10px solid #2B2620;
+    background:#fff;overflow:hidden;box-shadow:0 18px 40px rgba(43,38,32,.18);margin-top:-50px}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .shot .ph{display:none}
+  .shot.missing img{display:none}
+  .shot.missing .ph{display:flex;position:absolute;inset:0;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;gap:6px;font-size:22px;line-height:1.5;color:var(--sub);background:repeating-linear-gradient(45deg,#f6efe0 0 14px,#fbf6ea 14px 28px)}
+  .shot.missing .ph b{color:var(--orange-ink);font-family:var(--mono);font-size:20px}
+  /* 누를 곳: 주황 원 + 이름표, 원이 퍼지며 깜빡임 */
+  .tap{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;
+    border:5px solid var(--orange);background:rgba(184,90,14,.18);font-size:0;pointer-events:none}
+  .tap::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:5px solid var(--orange);animation:tapring 1.4s ease-out infinite}
+  .tap::after{content:"👆 " attr(data-label);position:absolute;top:84px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    background:var(--orange);color:#fff;font:700 22px/1 var(--sans);padding:10px 14px;border-radius:999px}
+  .tap.up::after{top:auto;bottom:84px}
+  .tap.r::after{left:auto;right:-6px;transform:none}
+  .tap.l::after{left:-6px;transform:none}
+  @keyframes tapring{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.tap::before{animation:none}}
+  /* M 키: 누를 곳 위치 고치기 */
+  .adjust .shot{cursor:crosshair;outline:4px dashed var(--green);outline-offset:6px}
+  .adjust .shot::after{content:attr(data-pos);position:absolute;left:8px;top:8px;background:var(--green);color:#fff;font:600 16px var(--mono);padding:4px 8px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. 문제 · 20초 -->
+  <section class="slide on" data-time="20초">
+    <img class="logo" src="assets/brand/logo.png" alt="오름 감귤연구소 로고">
+    <div class="tag">01 · 문제</div>
+    <h1>감귤 기념품, 왜 기억에 안 남을까?</h1>
+    <p class="lead">관광객 설문 50명에게 물어봤습니다.</p>
+    <div class="stats">
+      <div class="stat" data-step="1"><div class="n" data-v="40">40%</div><div class="t">기존 감귤 기념품이<br><b class="o">"어디서나 비슷해 식상하다"</b></div></div>
+      <div class="stat" data-step="2"><div class="n" data-v="12">12%</div><div class="t">기존 기념품에<br><b class="o">"만족한다"</b>는 사람은 이만큼뿐</div></div>
+      <div class="stat g" data-step="3"><div class="n" data-v="44">44%</div><div class="t">오름 탐방은<br><b class="o">"기회가 되면"</b> — 참여 문턱이 높음</div></div>
+    </div>
+    <p class="src">출처: 오름 감귤연구소 관광객 설문 (응답 50명)</p>
+  </section>
+
+  <!-- 2. 해결 · 25초 -->
+  <section class="slide" data-time="25초">
+    <img class="logo" src="assets/brand/logo.png" alt="">
+    <div class="tag">02 · 해결</div>
+    <h1>오름 감귤연구소<br><span style="color:var(--orange-ink)">오름을 맛으로 수집하다</span></h1>
+    <div class="two">
+      <ul class="points">
+        <li data-n="1" data-step="1">오름마다 <b class="o">다른 맛의 청</b>과 오름 라벨<br><span style="font-size:.8em;color:var(--sub)">150ml 8,900원 · 공항과 오름 입구 매점</span></li>
+        <li data-n="2" data-step="2">앱 <b class="o">"연구 노트"</b> — QR 스탬프 · 맞춤 코스 · 남은 재고</li>
+        <li data-n="3" data-step="3"><b class="o">로그인 없이</b> QR 한 번이면 첫 스탬프</li>
+      </ul>
+      <div class="pic"><img src="assets/brand/package.webp" alt="오름 감귤연구소 청 패키지"></div>
+    </div>
+  </section>
+
+  <!-- 3. 시연 · 60초 -->
+  <section class="slide" data-time="10초">
+    <div class="tag">03 · 시연</div>
+    <h1>연구 노트, 네 단계</h1>
+    <p class="lead">실제 앱 화면으로, 네 단계를 보여 드립니다.</p>
+    <div class="flow" data-step="1">
+      <div class="step" style="--k:0"><div class="no">①</div><div class="nm">맞춤 코스</div><div class="ds">취향 고르기 → 오늘의 코스</div></div>
+      <div class="step" style="--k:1"><div class="no">②</div><div class="nm">QR 스탬프</div><div class="ds">오름 QR 찍기 → 도장</div></div>
+      <div class="step" style="--k:2"><div class="no">③</div><div class="nm">사기·받기</div><div class="ds">재고 보기 → 택배 주문</div></div>
+      <div class="step" style="--k:3"><div class="no">④</div><div class="nm">내 기록</div><div class="ds">다른 기기에도 그대로</div></div>
+    </div>
+    <p class="url" data-step="2">poster-orpin-zeta.vercel.app/app.html</p>
+  </section>
+
+  <!-- 3-1 ~ 3-4. 시연 장면 (사진: 시연캡처 폴더) -->
+  <section class="slide demo" data-time="12초">
+    <div class="tag">03 · 시연 ①</div>
+    <div class="dwrap">
+      <div class="dtext">
+        <h1>맞춤 코스</h1>
+        <ol class="press"><li>홈 → <b>취향 다시 고르기</b></li><li>동행 · 비 오는 날 고르기</li><li><b class="o">추천 받기</b></li></ol>
+        <p class="desc">누구와 왔는지, 비가 오는지만 고르면<br>오늘 갈 오름 코스를 골라 줍니다.</p>
+      </div>
+      <div class="shot" data-tap="1" style="--x:50%;--y:83%"><img src="시연캡처/1-맞춤코스.jpg" alt="취향 고르기 화면, 추천 받기 버튼" onerror="this.parentNode.classList.add('missing')"><div class="ph">사진 자리<br><b>시연캡처/1-맞춤코스.jpg</b><br>취향 고르기 화면<br>(추천 받기 버튼이 보이게)</div><span class="tap up" data-label="추천 받기"></span></div>
+    </div>
+  </section>
+
+  <section class="slide demo" data-time="13초">
+    <div class="tag">03 · 시연 ②</div>
+    <div class="dwrap">
+      <div class="dtext">
+        <h1>QR 스탬프</h1>
+        <ol class="press"><li>가운데 <b>스탬프</b> 버튼</li><li>오름 하나 고르기</li><li><b class="o">이 QR 찍기</b></li></ol>
+        <p class="desc">오름 입구 QR을 찍으면 도장이 찍히고,<br>세 곳을 모으면 배지와 할인 쿠폰을 받아요.</p>
+      </div>
+      <div class="shot" data-tap="2" style="--x:81%;--y:70%"><img src="시연캡처/2-QR스탬프.jpg" alt="QR 스탬프 화면, 이 QR 찍기 버튼" onerror="this.parentNode.classList.add('missing')"><div class="ph">사진 자리<br><b>시연캡처/2-QR스탬프.jpg</b><br>QR 스탬프 화면<br>(이 QR 찍기 버튼이 보이게)</div><span class="tap" data-label="이 QR 찍기"></span></div>
+    </div>
+  </section>
+
+  <section class="slide demo" data-time="15초">
+    <div class="tag">03 · 시연 ③</div>
+    <div class="dwrap">
+      <div class="dtext">
+        <h1>사기·받기</h1>
+        <ol class="press"><li>아래 <b>사기·받기</b> 탭</li><li>판매처 재고 보기</li><li><b class="o">📦 택배로 보내기</b> → 주문하기</li></ol>
+        <p class="desc">어디에 몇 병 남았는지 보고,<br>무거운 병은 숙소나 공항으로 보냅니다.</p>
+      </div>
+      <div class="shot" data-tap="3" style="--x:50%;--y:45%"><img src="시연캡처/3-사기받기.jpg" alt="사기·받기 화면, 택배로 보내기 버튼" onerror="this.parentNode.classList.add('missing')"><div class="ph">사진 자리<br><b>시연캡처/3-사기받기.jpg</b><br>사기·받기 화면<br>(재고와 택배로 보내기 버튼이 보이게)</div><span class="tap" data-label="택배로 보내기"></span></div>
+    </div>
+  </section>
+
+  <section class="slide demo" data-time="10초">
+    <div class="tag">03 · 시연 ④</div>
+    <div class="dwrap">
+      <div class="dtext">
+        <h1>내 기록</h1>
+        <ol class="press"><li>아래 <b>연구 노트</b> 탭</li><li><b class="o">내 기록</b></li></ol>
+        <p class="desc">로그인하면 탐방·걸음·주문 기록이 남아<br>다른 기기에서도 그대로 보입니다.</p>
+      </div>
+      <div class="shot" data-tap="4" style="--x:50%;--y:15%"><img src="시연캡처/4-내기록.jpg" alt="연구 노트 화면, 내 기록 버튼" onerror="this.parentNode.classList.add('missing')"><div class="ph">사진 자리<br><b>시연캡처/4-내기록.jpg</b><br>연구 노트 화면<br>(맨 위 내 기록이 보이게)</div><span class="tap" data-label="내 기록"></span></div>
+    </div>
+  </section>
+
+  <!-- 4. 배운 점 · 20초 -->
+  <section class="slide" data-time="15초">
+    <div class="tag">04 · 만든 방법</div>
+    <h1>AI와 대화하며 만들었습니다</h1>
+    <p class="lead">코드를 직접 쓰는 대신, Claude Code에게 말로 설명하고 결과를 확인했습니다.</p>
+    <div class="flow" data-step="1">
+      <div class="step" style="--k:0"><div class="no">①</div><div class="nm">화면</div><div class="ds">HTML 한 파일에<br>앱 화면 전부</div></div>
+      <div class="step" style="--k:1"><div class="no">②</div><div class="nm">로그인·기록</div><div class="ds">Supabase에<br>내 기록 저장</div></div>
+      <div class="step" style="--k:2"><div class="no">③</div><div class="nm">웹 주소</div><div class="ds">Vercel로<br>올리면 자동 배포</div></div>
+      <div class="step" style="--k:3"><div class="no">④</div><div class="nm">안드로이드</div><div class="ds">GitHub가<br>APK 자동 빌드</div></div>
+    </div>
+  </section>
+
+  <section class="slide" data-time="25초">
+    <div class="tag">05 · 어려웠던 점과 배운 점</div>
+    <h1>막혔던 곳에서 배운 두 가지</h1>
+    <div class="learn">
+      <div class="card" data-step="1"><div class="k">어려웠던 점 1</div><div class="h">막연하게 말하면<br>AI도 막연하다</div><div class="d">"2분 20초 안"처럼 숫자로 말함</div><div class="d lesson"><span class="arr">→</span> 배운 점 · 구체적일수록 결과가 좋다</div></div>
+      <div class="card" data-step="2"><div class="k">어려웠던 점 2</div><div class="h">만든 내 눈엔<br>문제가 안 보였다</div><div class="d">AI에게 담당자 역할을 맡겨 7곳 수정</div><div class="d lesson"><span class="arr">→</span> 배운 점 · AI를 검토자로도 쓰기</div></div>
+    </div>
+  </section>
+
+  <!-- 5. 마무리 · 10초 -->
+  <section class="slide" data-time="10초">
+    <img class="logo" src="assets/brand/logo.png" alt="">
+    <div class="tag">06 · 마무리</div>
+    <div class="end">
+      <div>
+        <h1>다음 연구는<br>제주 현장에서</h1>
+        <p class="lead" data-step="1"><b class="o">지금 QR을 찍으면 앱을 받을 수 있어요.</b></p>
+        <p class="lead" data-step="1" style="font-family:var(--serif);font-size:44px;color:var(--ink);margin-top:40px">감사합니다 · 오름 감귤연구소</p>
+      </div>
+      <div class="qr" data-step="1"><img src="assets/qr/research-note-apk-qr.png" alt="연구 노트 안드로이드 앱 다운로드 QR코드"></div>
+    </div>
+  </section>
+
+  <div class="foot"><span>OREUM CITRUS LAB · 연구 노트</span><span id="pg"></span></div>
+  <div id="cap" aria-live="polite"></div>
+  <div id="bar"></div>
+</div>
+<button id="play" type="button">▶ 음성과 함께 재생 (연습용)</button>
+<div id="hint">← → 로 넘기기 · F 전체 화면 · P 연습 재생 · M 누를 곳 옮기기</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const maxStep=s=>Math.max(0,...[...s.querySelectorAll('[data-step]')].map(e=>+e.dataset.step));
+  let i=0, st=0;
+
+  // 숫자가 0에서 목표까지 올라감 (1장)
+  function countUp(el,instant){
+    const v=+el.dataset.v;
+    if(instant||calm.matches){el.textContent=v+'%';return}
+    const t0=performance.now(), dur=900;
+    (function tick(t){const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(v*(1-Math.pow(1-p,3)))+'%';if(p<1)requestAnimationFrame(tick)})(t0);
+  }
+  // 지금 장에서 st 단계까지 보이게
+  function apply(instant){
+    const s=slides[i];
+    s.classList.toggle('instant',!!instant);
+    s.querySelectorAll('[data-step]').forEach(e=>{
+      const on=+e.dataset.step<=st, was=e.classList.contains('in');
+      e.classList.toggle('in',on);
+      const n=e.querySelector('.n[data-v]');
+      if(n){ if(on&&!was) countUp(n,instant); if(!on) n.textContent='0%'; }
+    });
+    const m=maxStep(s);
+    document.getElementById('pg').innerHTML=`${i+1} / ${slides.length} · ${s.dataset.time}`+
+      (m?`<span class="dots">${'●'.repeat(st)}${'○'.repeat(m-st)}</span>`:'');
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  }
+  // n번째 장으로. full이면 다 나타난 상태로(← 로 돌아올 때)
+  function show(n,full){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    st=full?maxStep(slides[i]):0;
+    apply(true);
+    history.replaceState(null,'','#'+(i+1));
+  }
+  function next(){ if(st<maxStep(slides[i])){st++;apply(false)} else if(i<slides.length-1) show(i+1,false) }
+  function prev(){ if(st>0){st--;apply(true)} else if(i>0) show(i-1,true) }
+  function fit(){
+    const s=Math.min(innerWidth/1600,innerHeight/900);
+    document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`;
+  }
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='Home')show(0,false);
+    else if(e.key==='End')show(slides.length-1,true);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  addEventListener('resize',fit);
+
+  // 누를 곳 표시 위치: M 키를 누르고 사진을 클릭하면 그 자리로 옮겨지고, 이 컴퓨터에 기억됨
+  const shots=[...document.querySelectorAll('.shot[data-tap]')];
+  const posKey=s=>'pitch-tap-'+s.dataset.tap;
+  function setPos(s,x,y){s.style.setProperty('--x',x+'%');s.style.setProperty('--y',y+'%');s.dataset.pos=`x ${x}% · y ${y}%`;
+    const t=s.querySelector('.tap'); t.classList.toggle('up',y>78); t.classList.toggle('r',x>66); t.classList.toggle('l',x<34);}
+  shots.forEach(s=>{
+    const saved=JSON.parse(localStorage.getItem(posKey(s))||'null');
+    if(saved) setPos(s,saved.x,saved.y); else setPos(s,parseFloat(s.style.getPropertyValue('--x')),parseFloat(s.style.getPropertyValue('--y')));
+    s.addEventListener('click',e=>{
+      if(!document.body.classList.contains('adjust'))return;
+      const r=s.getBoundingClientRect();
+      const x=Math.round((e.clientX-r.left)/r.width*100), y=Math.round((e.clientY-r.top)/r.height*100);
+      setPos(s,x,y); localStorage.setItem(posKey(s),JSON.stringify({x,y}));
+    });
+  });
+  addEventListener('keydown',e=>{ if(e.key==='m'||e.key==='M') document.body.classList.toggle('adjust'); });
+  // ── 음성과 함께 재생: 문장 k를 읽고 끝나면 → 한 번 (발표음성/00.wav ~ 19.wav) ──
+  const LINES=[
+    '감귤 기념품, 기억나세요? 관광객 오십 명에게 물었습니다.',
+    '사십 퍼센트가 어디서나 비슷해 식상하다고 했습니다.',
+    '만족한다는 답은 십이 퍼센트뿐입니다.',
+    '오름 탐방도 기회가 되면 하겠다가 사십사 퍼센트입니다.',
+    '그래서 오름을 맛으로 수집하는, 오름 감귤연구소를 만들었습니다.',
+    '오름마다 다른 맛의 청에 오름 라벨을 붙여, 한 병 팔천구백 원에 공항과 오름 입구에서 팝니다.',
+    '앱 연구 노트로 큐알 스탬프, 맞춤 코스, 재고를 봅니다.',
+    '로그인 없이 큐알만 찍어도 첫 스탬프를 받습니다.',
+    '실제 앱 화면으로 보여 드리겠습니다.',
+    '맞춤 코스부터 내 기록까지, 네 단계입니다.',
+    '누구나 이 주소로 열 수 있습니다.',
+    '누구와 왔는지, 비가 오는지 고르고 추천 받기를 누르면 오늘의 코스가 나옵니다.',
+    '스탬프 버튼에서 오름을 고르고 이 큐알 찍기. 세 곳을 모으면 배지와 쿠폰을 받습니다.',
+    '판매처마다 남은 재고를 보고, 택배로 보내기와 주문하기로 숙소나 공항에 보냅니다.',
+    '로그인하면 탐방과 주문 기록이 남아, 다른 기기에서도 보입니다.',
+    '만드는 건 AI 코딩 도구, 클로드 코드와 말로 대화하며 진행했습니다.',
+    '화면은 HTML 한 파일, 로그인과 기록은 수파베이스, 웹은 버셀, 안드로이드 앱은 깃허브가 자동으로 만듭니다.',
+    '어려웠던 점은 두 가지였습니다.',
+    '첫째, AI에게 막연하게 말하면 원하는 결과가 안 나왔습니다. 시간과 조건을 숫자로 말할수록 결과가 좋아진다는 걸 배웠습니다.',
+    '둘째, 만든 제 눈엔 문제가 안 보였습니다. AI에게 담당자 역할을 맡겨 일곱 곳을 고치며, 검토도 맡길 수 있다는 걸 배웠습니다.',
+    '다음 연구도 제주 현장에서 이어 가겠습니다.',
+    '지금 이 큐알을 찍으면 앱을 받을 수 있습니다. 감사합니다.'
+  ];
+  const GAP=300;                       // 문장 사이 쉬는 시간(ms)
+  const audio=new Audio(); audio.preload='auto';
+  const cap=document.getElementById('cap'), playBtn=document.getElementById('play');
+  let k=-1, playing=false, gapTimer=null, demoTimers=[];
+
+  function clearDemo(){
+    demoTimers.forEach(clearTimeout); demoTimers=[];
+    document.querySelectorAll('.demo').forEach(s=>{s.classList.remove('sync','taptime');s.querySelectorAll('.press li').forEach(li=>li.classList.remove('now','did'))});
+  }
+  // 시연 장면: 음성 길이를 단계 수로 나눠 ①②③을 차례로 켜고, 마지막 단계에서 누를 곳 표시
+  function syncDemo(dur){
+    const s=slides[i]; if(!s.classList.contains('demo')) return;
+    const lis=[...s.querySelectorAll('.press li')]; s.classList.add('sync');
+    lis.forEach((li,n)=>demoTimers.push(setTimeout(()=>{
+      lis.forEach((x,m)=>{x.classList.toggle('now',m===n);x.classList.toggle('did',m<n)});
+      if(n===lis.length-1) s.classList.add('taptime');
+    }, dur*1000*n/lis.length)));
+  }
+  function say(n){
+    k=n; cap.textContent=LINES[k]||'';
+    audio.src=`발표음성/${String(k).padStart(2,'0')}.wav`;
+    audio.onloadedmetadata=()=>{ clearDemo(); syncDemo(audio.duration); };
+    audio.play().catch(()=>stopPlay('음성 파일을 찾지 못했어요: 발표음성/'+String(k).padStart(2,'0')+'.wav'));
+  }
+  audio.onended=()=>{
+    if(!playing) return;
+    if(k>=LINES.length-1){ stopPlay(); return; }
+    gapTimer=setTimeout(()=>{ next(); say(k+1); }, GAP);
+  };
+  function startPlay(fromStart){
+    playing=true; document.body.classList.add('playing'); playBtn.textContent='⏸ 멈춤';
+    if(fromStart||k<0||k>=LINES.length-1){ show(0,false); say(0); }
+    else audio.play();
+  }
+  function stopPlay(msg){
+    playing=false; clearTimeout(gapTimer); audio.pause();
+    document.body.classList.remove('playing'); playBtn.textContent=msg?'▶ 다시 재생':'▶ 음성과 함께 재생 (연습용)';
+    clearDemo(); if(msg) alert(msg);
+  }
+  // 멈췄다 다시 누르면 이어서, 끝까지 갔으면 처음부터
+  playBtn.onclick=()=>{ playing?stopPlay():startPlay(false); playBtn.blur(); };
+  addEventListener('keydown',e=>{
+    if(e.key==='p'||e.key==='P'){ playing?stopPlay():startPlay(false); }
+    else if(playing&&['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Home','End'].includes(e.key)){ stopPlay(); k=-1; }
+  },true);
+
+  fit(); show((parseInt(location.hash.slice(1))||1)-1,false);
+</script>
+</body>
+</html>
