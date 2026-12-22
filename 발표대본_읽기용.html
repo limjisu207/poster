@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>발표 대본 · 임지수 · 오름 감귤연구소</title>
+<style>
+  :root{--ink:#2B2620;--sub:#7A7065;--line:#EADFCF;--bg:#F7F1E6;--card:#fff;--o:#C2610F;--o-soft:#FDF0E2;--g:#3F6B3A;--g-soft:#EEF4EC}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 21px/1.7 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+
+  /* 위쪽 장 바로가기 */
+  nav{position:sticky;top:0;z-index:5;background:rgba(43,38,32,.94);display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+  nav a{flex:none;color:#F3E6D3;text-decoration:none;font-size:15px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  nav a:hover{background:rgba(255,255,255,.12)}
+  nav a.on{background:var(--o);color:#fff}
+  nav a small{font-weight:400;opacity:.7;margin-left:4px}
+
+  main{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+  header h1{font-size:30px;line-height:1.35;margin:0 0 6px;letter-spacing:-.5px}
+  header .who{font-size:17px;color:var(--sub)}
+  .how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 30px;font-size:16px;color:var(--sub)}
+  .how span{display:flex;align-items:center;gap:8px}
+
+  .key{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:32px;padding:0 8px;border-radius:8px;font:700 18px/1 sans-serif;background:var(--o);color:#fff;box-shadow:0 3px 0 #8E4508}
+  .key.start{background:#E9E0D2;color:var(--sub);box-shadow:0 3px 0 #CFC3B1;font-size:14px}
+
+  section{background:var(--card);border-radius:18px;margin:0 0 22px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(60,40,20,.06);break-inside:avoid}
+  .hd{display:flex;align-items:center;gap:14px;padding:14px 22px;background:var(--o-soft);border-bottom:1px solid #F3DDC4}
+  .num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--o);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;line-height:1.1;text-align:center}
+  .ttl{flex:1;font-weight:700;font-size:22px;line-height:1.35}
+  .ttl small{display:block;font-weight:400;font-size:15px;color:var(--sub)}
+  .tm{flex:none;text-align:right;font-size:13px;color:var(--sub);line-height:1.3}
+  .tm b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .line{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 22px;border-top:1px solid #F4ECE0}
+  .line:first-of-type{border-top:0}
+  .line .key{margin-top:4px}
+  .say{font-size:23px;line-height:1.65}
+  .say .br{display:block}
+  .say b{color:var(--o)}
+  .say .tag{display:inline-block;font-size:15px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:0 8px;margin-right:6px;vertical-align:3px}
+  .tip{margin:0;padding:12px 22px 14px 90px;background:var(--g-soft);color:var(--g);font-size:16px;line-height:1.55}
+  .tip::before{content:"✓  "}
+
+  .must{outline:3px solid var(--o);outline-offset:-3px}
+  .must .hd{background:var(--o);border-color:var(--o)}
+  .must .hd .ttl,.must .hd .tm,.must .hd .tm b,.must .hd .ttl small{color:#fff}
+  .must .num{background:#fff;color:var(--o)}
+
+  .end{background:var(--card);border-radius:18px;padding:20px 24px;font-size:18px;line-height:1.6}
+  .end h3{margin:0 0 6px;font-size:18px;color:var(--o)}
+  .end h3:not(:first-child){margin-top:16px}
+  .end ul{margin:0;padding-left:22px}
+
+  @media (max-width:600px){
+    body{font-size:18px}
+    .say{font-size:20px}
+    .line{grid-template-columns:46px 1fr;padding:14px 16px}
+    .hd{padding:12px 16px}
+    .ttl{font-size:19px}
+    .tip{padding-left:16px}
+  }
+  @media print{
+    nav{display:none}
+    body{background:#fff;font-size:15px}
+    main{padding:0;max-width:none}
+    section{box-shadow:none;border:1px solid #ddd;margin-bottom:10px}
+    .say{font-size:16.5px;line-height:1.5}
+    .line{padding:8px 14px;grid-template-columns:46px 1fr}
+    .hd{padding:8px 14px}
+    .tip{padding:6px 14px 8px 74px;font-size:13px}
+    .key{box-shadow:none;height:26px;min-width:36px;font-size:15px}
+    .how,.end{font-size:13px}
+    @page{size:A4;margin:12mm}
+  }
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="#s1">1 문제<small>0:20</small></a>
+  <a href="#s2">2 해결<small>0:45</small></a>
+  <a href="#s3">3 시연 소개<small>0:55</small></a>
+  <a href="#s4">시연 ①~④<small>1:45</small></a>
+  <a href="#s5">4 만든 방법<small>2:00</small></a>
+  <a href="#s6">5 어려웠던 점<small>2:25</small></a>
+  <a href="#s7">6 마무리<small>2:35</small></a>
+  <a href="#tips">시간 조절</a>
+</nav>
+
+<main>
+  <header>
+    <h1>오름 감귤연구소 「연구 노트」 발표 대본</h1>
+    <div class="who">임지수 · 수료식 12/23(수) · 3분 이내</div>
+  </header>
+
+  <div class="how">
+    <span><span class="key">→</span> 누르고 나서 말하기</span>
+    <span><span class="key start">시작</span> 누르지 않고 바로 말하기</span>
+    <span>오른쪽 시간 = 그 장이 끝나야 할 때</span>
+  </div>
+
+  <section id="s1">
+    <div class="hd"><div class="num">1장</div><div class="ttl">문제<small>감귤 기념품, 왜 기억에 안 남을까?</small></div><div class="tm">끝<b>0:20</b></div></div>
+    <div class="line"><span class="key start">시작</span><div class="say"><span class="br">안녕하세요, <b>임지수</b>입니다.</span><span class="br">감귤 기념품, 기억나세요?</span><span class="br">관광객 <b>50명</b>에게 물었습니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><b>40%</b>가 어디서나 비슷해서</span><span class="br">식상하다고 했습니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say">만족한다는 답은 <b>12%</b>뿐이었습니다.</div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br">오름 탐방도 "기회가 되면 하겠다"가</span><span class="br"><b>44%</b>였습니다.</span></div></div>
+  </section>
+
+  <section id="s2">
+    <div class="hd"><div class="num">2장</div><div class="ttl">해결<small>오름 감귤연구소</small></div><div class="tm">끝<b>0:45</b></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br">그래서 오름을 맛으로 수집하는 브랜드,</span><span class="br"><b>오름 감귤연구소</b>를 만들었습니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br">오름마다 다른 맛의 청에 오름 라벨을 붙여서,</span><span class="br">한 병 <b>8,900원</b>에 공항과 오름 입구에서 팝니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br">앱 <b>「연구 노트」</b>로</span><span class="br">QR 스탬프, 맞춤 코스, 남은 재고를 봅니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><b>로그인 없이</b> QR만 찍어도</span><span class="br">첫 스탬프를 받습니다.</span></div></div>
+  </section>
+
+  <section id="s3">
+    <div class="hd"><div class="num">3장</div><div class="ttl">시연 소개<small>연구 노트, 네 단계</small></div><div class="tm">끝<b>0:55</b></div></div>
+    <div class="line"><span class="key">→</span><div class="say">실제 앱 화면으로 보여 드리겠습니다.</div></div>
+    <div class="line"><span class="key">→</span><div class="say">맞춤 코스부터 내 기록까지, <b>네 단계</b>입니다.</div></div>
+    <div class="line"><span class="key">→</span><div class="say">누구나 이 주소로 열 수 있습니다.</div></div>
+  </section>
+
+  <section id="s4">
+    <div class="hd"><div class="num">시연</div><div class="ttl">앱 화면 네 장<small>한 장에 → 한 번</small></div><div class="tm">끝<b>1:45</b></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><span class="tag">① 맞춤 코스</span></span><span class="br">누구와 왔는지, 비가 오는지 고르고</span><span class="br">"추천 받기"를 누르면 <b>오늘의 코스</b>가 나옵니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><span class="tag">② QR 스탬프</span></span><span class="br">가운데 스탬프 버튼에서 오름을 고르고 "이 QR 찍기".</span><span class="br">세 곳을 모으면 <b>배지와 쿠폰</b>을 받습니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><span class="tag">③ 사기·받기</span></span><span class="br">판매처마다 <b>남은 재고</b>를 보고,</span><span class="br">"택배로 보내기"로 숙소나 공항으로 받습니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><span class="tag">④ 내 기록</span></span><span class="br">로그인하면 탐방과 주문 기록이 남아서,</span><span class="br"><b>다른 기기</b>에서도 그대로 보입니다.</span></div></div>
+    <p class="tip">화면 속 주황 동그라미가 누르는 곳이에요. 손으로 가리키며 말해요.</p>
+  </section>
+
+  <section id="s5">
+    <div class="hd"><div class="num">4장</div><div class="ttl">어떻게 만들었나<small>AI와 대화하며 만들었습니다</small></div><div class="tm">끝<b>2:00</b></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br">이 앱은 코드를 직접 쓰지 않고,</span><span class="br">AI 코딩 도구 <b>Claude Code</b>에게 말로 설명하고</span><span class="br">결과를 확인하면서 만들었습니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br">화면은 <b>HTML</b> 한 파일,</span><span class="br">로그인과 기록은 <b>Supabase</b>,</span><span class="br">웹 주소는 <b>Vercel</b>,</span><span class="br">안드로이드 앱은 <b>GitHub</b>가 자동으로 만들어 줍니다.</span></div></div>
+  </section>
+
+  <section id="s6" class="must">
+    <div class="hd"><div class="num">5장</div><div class="ttl">어려웠던 점과 배운 점<small>꼭 말해야 하는 부분 · 천천히</small></div><div class="tm">끝<b>2:25</b></div></div>
+    <div class="line"><span class="key">→</span><div class="say">만들면서 어려웠던 점은 두 가지였습니다.</div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><span class="tag">첫째</span>AI에게 막연하게 말하면</span><span class="br">원하는 결과가 안 나왔습니다.</span><span class="br">"2분 20초 안에"처럼 시간과 조건을 숫자로 말할수록</span><span class="br">결과가 좋아졌습니다.</span><span class="br"><b>구체적일수록 결과가 좋다</b>는 걸 배웠습니다.</span></div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br"><span class="tag">둘째</span>만든 제 눈에는 문제가 잘 안 보였습니다.</span><span class="br">AI에게 담당자 역할을 맡겨 검토를 받았더니</span><span class="br">고칠 곳이 일곱 군데 나왔습니다.</span><span class="br"><b>AI를 검토자로도 쓸 수 있다</b>는 걸 배웠습니다.</span></div></div>
+    <p class="tip">눈을 들어 앞을 보고 말해요.</p>
+  </section>
+
+  <section id="s7">
+    <div class="hd"><div class="num">6장</div><div class="ttl">마무리<small>다음 연구는</small></div><div class="tm">끝<b>2:35</b></div></div>
+    <div class="line"><span class="key">→</span><div class="say">다음 연구도 제주 현장에서 이어 가겠습니다.</div></div>
+    <div class="line"><span class="key">→</span><div class="say"><span class="br">지금 이 <b>QR</b>을 찍으면 앱을 받을 수 있습니다.</span><span class="br"><b>감사합니다.</b></span></div></div>
+    <p class="tip">인사하고, QR 화면은 그대로 둬요.</p>
+  </section>
+
+  <div class="end" id="tips">
+    <h3>시간이 모자라면</h3>
+    <ul>
+      <li>3장 "누구나 이 주소로…"와 6장 "다음 연구도…"는 말하지 않고 → 만 눌러요. 약 6초가 줄어요.</li>
+      <li>5장의 "2분 20초 안에처럼"을 빼도 돼요.</li>
+    </ul>
+    <h3>시간이 남으면</h3>
+    <ul><li>시연 ②에서 휴대폰으로 실제 앱의 QR 화면을 10초 안에서 들어 보여 줘요.</li></ul>
+    <h3>준비</h3>
+    <ul>
+      <li><code>pitch.html</code>을 열고 <b>F</b>로 전체 화면. "음성과 함께 재생"과 영상은 틀지 않아요.</li>
+      <li>휴대폰 스톱워치로 한 번 재 봐요. 2분 30초~2분 45초면 좋아요.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+  // 지금 보고 있는 장을 위쪽 바로가기에 표시
+  const links=[...document.querySelectorAll('#nav a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section,#tips').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
